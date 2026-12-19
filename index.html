@@ -427,7 +427,7 @@ document.getElementById("addPersonBtn")?.addEventListener("click",()=>{
 <div class="section-head"><div><div class="kicker">THE PEOPLE</div><h2>Meet the batch.</h2></div><p class="section-copy">Explore the member profiles and the contact information supplied for this project.</p></div>
 <div class="tools"><label class="search"><input id="search" type="search" placeholder="Search by name or student ID…" aria-label="Search team members"></label><span class="count" id="count">05 MEMBERS</span></div>
 <div class="grid" id="grid"></div>
-<p class="note">Only five member records were included in the supplied information. Social links shown as generic Facebook or LinkedIn homepages were not treated as personal profiles. Add the remaining member details when they are available.</p>
+<p class="note">Member profiles are loaded directly from the live batch database.</p>
 </div></section>
 <section class="section" id="about"><div class="wrap about">
 <div><div class="kicker">A LITTLE ABOUT US</div><h2>One batch.<br>Many possibilities.</h2><p class="section-copy">The Phoenix-15 is a CSE student batch built on friendship, learning, creativity, and shared ambition. This page brings our batch members together and celebrates the journey we share.</p></div>
@@ -488,7 +488,7 @@ const seedPeople = [
  {name:"Sadia Islam",role:"Student",id:"2021-0173",wa:"+8801611000004",email:"sadia@example.com",facebook:"https://www.facebook.com/",linkedin:"https://www.linkedin.com/"},
  {name:"New person",role:"Student",id:"—",wa:"",email:"",facebook:"",linkedin:""}
 ];
-let people = [...seedPeople], editingId = null, currentUser = null, editingPhotoUrl = "";
+let people = [], editingId = null, currentUser = null, editingPhotoUrl = "";
 const grid=document.getElementById("grid"),search=document.getElementById("search"),count=document.getElementById("count");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const idCollator=new Intl.Collator("en",{numeric:true,sensitivity:"base"});
