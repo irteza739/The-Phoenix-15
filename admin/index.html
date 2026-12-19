@@ -461,11 +461,16 @@ function attachTilt(){
  });
 }
 async function loadMembers(){
- if(!db)return;
+ // Always render the actual Supabase records; never show demo/seed members.
+ if(!db){people=[];render();return;}
  const {data,error}=await db.from("members").select("*").order("created_at",{ascending:true});
- if(!error && data && data.length){people=data.map(p=>({dbid:p.id,name:p.name,role:p.role||"Student",id:p.student_id||"—",wa:p.whatsapp||"",email:p.email||"",facebook:p.facebook||"",linkedin:p.linkedin||"",photo_url:p.photo_url||""}));render();}
- else if(!error && (!data || data.length===0)){people=[...seedPeople];render();}
- else if(error){console.error("Phoenix-15 member loading failed:",error.message);people=[...seedPeople];render();}
+ if(error){
+  console.error("Phoenix-15 member loading failed:",error.message);
+  people=[];render();
+  return;
+ }
+ people=(data||[]).map(p=>({dbid:p.id,name:p.name,role:p.role||"Student",id:p.student_id||"—",wa:p.whatsapp||"",email:p.email||"",facebook:p.facebook||"",linkedin:p.linkedin||"",photo_url:p.photo_url||""}));
+ render();
 }
 search.addEventListener("input",render);render();
 document.getElementById("m_photo").addEventListener("change",e=>{const file=e.target.files[0],preview=document.getElementById("photoPreview");if(!file){preview.style.display=editingPhotoUrl?"block":"none";preview.src=editingPhotoUrl;return;}if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>10*1024*1024){say("Choose a JPG, PNG or WEBP image smaller than 10 MB.");e.target.value="";return;}preview.src=URL.createObjectURL(file);preview.style.display="block";});
@@ -576,7 +581,7 @@ document.getElementById("memberEditorForm").addEventListener("submit",async e=>{
  const result=editingId?await db.from("members").update(row).eq("id",editingId):await db.from("members").insert(row);
  if(result.error){say("Save failed: "+result.error.message);return;}
  editingId=null;editingPhotoUrl="";e.target.reset();document.getElementById("photoPreview").removeAttribute("src");document.getElementById("photoPreview").style.display="none";document.getElementById("saveMember").textContent="Add member";
- say("Member saved successfully. Public page updated.");notifyPublicUpdate("members");await refreshAdminList();await loadMembers();
+ say("Member saved to the database. The public Members page will refresh automatically.");notifyPublicUpdate("members");await refreshAdminList();await loadMembers();
 });
 async function deleteMember(id){
  if(!confirm("Delete this member profile?"))return;
