@@ -704,7 +704,7 @@ document.querySelector(".terminal")?.addEventListener("pointerleave",function(){
 (()=>{
  const configs=[
   {sectionId:'home',canvasId:'codeRain',font:16,speed:.88},
-  {sectionId:'members',canvasId:'membersCodeRain',font:16,speed:.82}
+  {sectionId:'members',canvasId:'membersCodeRain',font:21,speed:.72}
  ];
  const glyphs='01アイウエオカキクケコサシスセソタチツテトナニネノハヒフヘホマミムメモヤユヨラリルレロワヲン{}[]<>/\\*+-=';
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -1804,6 +1804,16 @@ header nav#nav a[href="#about"]{
 }
 @media(prefers-reduced-motion:reduce){
  #home #codeRain{display:none!important}
+}
+</style>
+
+
+<style id="phoenix-members-rain-thin-final">
+/* Make the Matrix rain across the whole Meet the Batch section finer and less dense. */
+#members #membersCodeRain{
+  display:block!important;
+  opacity:.20!important;
+  filter:saturate(.78)!important;
 }
 </style>
 
