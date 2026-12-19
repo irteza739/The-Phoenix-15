@@ -617,4 +617,22 @@ document.addEventListener("DOMContentLoaded",()=>{
  });
 });
 </script>
+
+<style id="phoenix-member-card-rain-fix">
+/* Let the existing code-rain animation show through member cards without
+   sacrificing readable text or profile photos. */
+#grid .card{
+  background:linear-gradient(
+    135deg,
+    rgba(20,36,66,.70),
+    rgba(9,18,36,.74)
+  ) !important;
+  -webkit-backdrop-filter:blur(2px);
+  backdrop-filter:blur(2px);
+}
+#grid .card:before{
+  background:linear-gradient(135deg,rgba(100,229,237,.07),transparent 72%);
+}
+</style>
+
 </body></html>
