@@ -391,7 +391,7 @@ document.getElementById("addPersonBtn")?.addEventListener("click",()=>{
 <div id="pageProgress" aria-hidden="true"></div>
 <button id="backToTop" type="button" aria-label="Back to top">↑</button>
 <header><div class="wrap nav">
-<a class="brand" href="#home"><img class="university-logo" src="university-logo.webp" alt="Gopalganj Science and Technology University logo"><span>The Phoenix-15.</span></a>
+<a class="brand" href="#home"><img class="university-logo" src="university-logo.webp" alt="Gopalganj Science and Technology University logo"><span>The Phoenix-15</span></a>
 <nav id="nav"><a href="#home">Home</a><a href="#members">Members</a><a href="#about">About</a></nav>
 <div style="display:flex;align-items:center;gap:10px"><button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button></div>
 </div></header>
@@ -400,7 +400,7 @@ document.getElementById("addPersonBtn")?.addEventListener("click",()=>{
 <div>
 <div class="eyebrow"><span class="dot"></span> CSE STUDENT TEAM · 2026</div>
 <h1 class="phoenix-hero-title"><span>The Phoenix-15.</span></h1>
-<div class="hero-tagline">Ready To Rise<span>.</span></div>
+<div class="hero-tagline">Ready To Rise</div>
 <p class="intro">Meet The Phoenix-15 — a team of learners growing through code, creativity, and collaboration. Get to know the people behind the name.</p>
 <div class="actions"><a class="btn primary" href="#members">Meet the Batch <span aria-hidden="true" style="margin-left:9px">↓</span></a><a class="btn secondary" href="#about">About our batch</a></div>
 <div class="stats"><div class="stat"><strong id="profileTotal">05</strong><small>PROFILES PROVIDED</small></div><div class="stat"><strong>CSE</strong><small>FIELD OF STUDY</small></div><div class="stat"><strong>2026</strong><small>TEAM PROJECT</small></div></div>
@@ -1660,5 +1660,55 @@ header nav#nav a[href="#about"]{
  pointer-events:auto!important;
 }
 </style>
+
+
+<style id="phoenix-terminal-3d-motion-final">
+/* Smooth, floating 3D terminal with gentle pointer-responsive tilt. */
+#home .terminal{
+  --tilt-x:0deg;--tilt-y:0deg;
+  transform:perspective(1250px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(0)!important;
+  transform-style:preserve-3d!important;
+  animation:phoenixTerminalFloat 6s ease-in-out infinite!important;
+  transition:transform .22s ease-out,box-shadow .3s ease!important;
+  will-change:transform;
+}
+#home .terminal:hover{
+  animation-play-state:paused!important;
+  transform:perspective(1250px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(-7px)!important;
+  box-shadow:0 2px 0 rgba(255,255,255,.14) inset,0 34px 80px rgba(0,0,0,.58),0 0 48px rgba(100,229,237,.2)!important;
+}
+@keyframes phoenixTerminalFloat{
+  0%,100%{translate:0 0}
+  50%{translate:0 -9px}
+}
+#home .terminal .termhead{transform:translateZ(22px)!important}
+#home .terminal .code{transform:translateZ(34px)!important}
+@media(max-width:760px){
+  #home .terminal{animation:phoenixTerminalFloatMobile 7s ease-in-out infinite!important}
+  @keyframes phoenixTerminalFloatMobile{0%,100%{translate:0 0}50%{translate:0 -5px}}
+  #home .terminal .termhead,#home .terminal .code{transform:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #home .terminal{animation:none!important;transform:none!important;transition:none!important}
+}
+</style>
+<script id="phoenix-terminal-pointer-3d">
+(()=>{
+ const panel=document.querySelector("#home .terminal");
+ if(!panel || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+ panel.addEventListener("pointermove",e=>{
+   if(e.pointerType==="touch") return;
+   const r=panel.getBoundingClientRect();
+   const x=(e.clientX-r.left)/r.width-.5;
+   const y=(e.clientY-r.top)/r.height-.5;
+   panel.style.setProperty("--tilt-y",(x*9)+"deg");
+   panel.style.setProperty("--tilt-x",(-y*7)+"deg");
+ });
+ panel.addEventListener("pointerleave",()=>{
+   panel.style.setProperty("--tilt-x","0deg");
+   panel.style.setProperty("--tilt-y","0deg");
+ });
+})();
+</script>
 
 </body></html>
