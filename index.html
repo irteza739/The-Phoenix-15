@@ -1253,4 +1253,35 @@ header{background:rgba(7,11,22,.82)!important}
 @media(prefers-reduced-motion:reduce){#grid .card,#grid .card .avatar{transition:none!important}}
 </style>
 
+
+<style id="phoenix-home-fullpage-rain">
+/* Match the dedicated admin page: full-screen cyan and purple code rain. */
+#siteCodeRain{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:0!important;pointer-events:none!important;opacity:.38!important;display:block!important}
+body>*:not(#codeRain):not(#siteCodeRain):not(#pageProgress):not(#backToTop):not(#adminModal){position:relative;z-index:1}
+</style>
+<canvas id="siteCodeRain" aria-hidden="true"></canvas>
+<script id="phoenix-home-fullpage-rain">
+(()=>{
+ const canvas=document.getElementById('siteCodeRain');
+ if(!canvas||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const ctx=canvas.getContext('2d');
+ const chars='01アイウエオカキクケコ{}[]<>/\\*+-= Phoenix15';
+ let width=0,height=0,columns=[],font=14,last=0;
+ function resize(){
+  const dpr=Math.min(devicePixelRatio||1,2);width=innerWidth;height=innerHeight;
+  canvas.width=Math.floor(width*dpr);canvas.height=Math.floor(height*dpr);
+  canvas.style.width=width+'px';canvas.style.height=height+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+  columns=Array.from({length:Math.ceil(width/font)},()=>Math.random()*-height/font);
+ }
+ function draw(time){
+  requestAnimationFrame(draw);if(time-last<42)return;last=time;
+  ctx.fillStyle='rgba(8,13,27,0.085)';ctx.fillRect(0,0,width,height);ctx.font=font+'px monospace';
+  columns.forEach((y,i)=>{const ch=chars[Math.floor(Math.random()*chars.length)];const purple=Math.random()>.72;
+   ctx.fillStyle=purple?'rgba(165,139,255,.9)':'rgba(100,229,237,.9)';ctx.fillText(ch,i*font,y*font);
+   if(y*font>height&&Math.random()>.975)columns[i]=0;else columns[i]=y+0.72+Math.random()*.35;
+  });
+ }
+ addEventListener('resize',resize,{passive:true});resize();requestAnimationFrame(draw);
+})();
+</script>
 </body></html>
