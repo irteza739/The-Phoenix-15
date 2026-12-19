@@ -1224,4 +1224,33 @@ header{background:rgba(7,11,22,.82)!important}
 #home .terminal,#grid .card{border-color:rgba(100,229,237,.28)}
 </style>
 
+
+<!-- Phoenix straight member-card interaction -->
+<style id="phoenix-straight-member-card-interaction">
+/* Member cards and portraits stay upright; interaction only lifts upward. */
+#grid .card,#grid .card:hover{
+ transform:translateY(0)!important;rotate:none!important;
+ perspective:none!important;transform-style:flat!important;
+}
+#grid .card .identity,#grid .card .details,#grid .card .cardtop{transform:none!important}
+#grid .card .avatar,#grid .card:hover .avatar,#grid .card .avatar img{
+ transform:none!important;rotate:none!important;perspective:none!important;
+}
+#grid .card .avatar{
+ transition:transform .28s ease,box-shadow .28s ease!important;
+ transform-origin:center bottom!important;
+}
+#grid .card:hover .avatar{
+ transform:translateY(-8px) scale(1.025)!important;
+ box-shadow:0 18px 38px #0009,0 0 24px #64e5ed2a!important;
+}
+#grid .card{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease!important}
+#grid .card:hover{transform:translateY(-6px)!important}
+@media(max-width:760px){
+ #grid .card:hover{transform:translateY(-4px)!important}
+ #grid .card:hover .avatar{transform:translateY(-5px) scale(1.015)!important}
+}
+@media(prefers-reduced-motion:reduce){#grid .card,#grid .card .avatar{transition:none!important}}
+</style>
+
 </body></html>
