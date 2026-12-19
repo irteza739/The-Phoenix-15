@@ -1279,11 +1279,31 @@ body>*:not(#codeRain):not(#siteCodeRain):not(#pageProgress):not(#backToTop):not(
   requestAnimationFrame(draw);if(time-last<42)return;last=time;
   ctx.fillStyle='rgba(8,13,27,0.085)';ctx.fillRect(0,0,width,height);ctx.font='bold '+font+'px monospace';
   columns.forEach((y,i)=>{const ch=chars[Math.floor(Math.random()*chars.length)];const purple=Math.random()>.72;
-   ctx.fillStyle=purple?'rgba(41,141,175,.78)':'rgba(36,150,149,.78)';ctx.shadowColor=purple?'#298daf':'#249695';ctx.shadowBlur=7;ctx.fillText(ch,i*font,y*font);ctx.shadowBlur=0;
+   ctx.fillStyle=purple?'rgba(165,139,255,.78)':'rgba(100,229,237,.78)';ctx.shadowColor=purple?'#a58bff':'#64e5ed';ctx.shadowBlur=7;ctx.fillText(ch,i*font,y*font);ctx.shadowBlur=0;
    if(y*font>height&&Math.random()>.975)columns[i]=0;else columns[i]=y+0.82+Math.random()*.42;
   });
  }
  addEventListener('resize',resize,{passive:true});resize();requestAnimationFrame(draw);
 })();
 </script>
+
+<!-- Phoenix hero: restore the cyan/purple reference design -->
+<style id="phoenix-hero-reference-finish">
+#siteCodeRain{opacity:.5!important}
+#home h1{letter-spacing:-.085em!important}
+#home h1 span,#home h1 span:last-child{
+ background:linear-gradient(105deg,#64e5ed 0%,#3aaed0 52%,#a58bff 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important
+}
+#home .team-name{letter-spacing:-.075em!important}
+#home .eyebrow{color:#64e5ed!important;border-color:rgba(100,229,237,.32)!important;background:rgba(100,229,237,.09)!important}
+#home .dot{background:#64e5ed!important;box-shadow:0 0 14px rgba(100,229,237,.75)!important}
+#home .btn.primary{background:linear-gradient(110deg,#64e5ed,#3aaed0)!important;color:#071522!important;box-shadow:0 12px 32px rgba(100,229,237,.22)!important}
+#home .btn.secondary{border:1px solid rgba(100,229,237,.32)!important;background:rgba(255,255,255,.055)!important;color:#e8f4ff!important;backdrop-filter:blur(14px)}
+#home .terminal{border:1px solid rgba(100,229,237,.42)!important;box-shadow:0 1px 0 rgba(255,255,255,.16) inset,0 28px 65px rgba(0,0,0,.48),0 0 36px rgba(100,229,237,.14)!important}
+#home .terminal .code .violet{color:#a58bff!important}
+#home .terminal .code .green{color:#64e5ed!important}
+#home .terminal .termhead{border-bottom-color:rgba(100,229,237,.2)!important}
+</style>
+
 </body></html>
