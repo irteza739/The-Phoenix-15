@@ -609,6 +609,12 @@ document.addEventListener("DOMContentLoaded",()=>{
    if(target){event.preventDefault();history.replaceState(null,"","#members");target.scrollIntoView({behavior:"smooth",block:"start"});}
   });
  });
+ document.querySelectorAll('a[href="#about"]').forEach(link=>{
+  link.addEventListener("click",event=>{
+   const target=document.getElementById("about");
+   if(target){event.preventDefault();history.replaceState(null,"","#about");target.scrollIntoView({behavior:"smooth",block:"start"});}
+  });
+ });
 });
 </script>
 </body></html>
