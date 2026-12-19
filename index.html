@@ -10,63 +10,69 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#080d1b;--panel:#101a2d;--panel2:#0c1425;--text:#f3f6ff;--muted:#98a7c2;--line:rgba(160,185,235,.15);--cyan:#64e5ed;--violet:#a58bff;--green:#8af0c5;--radius:24px}
+:root{color-scheme:dark;--bg:#080d1b;--panel:#101a2d;--text:#f3f6ff;--muted:#98a7c2;--line:rgba(160,185,235,.15);--cyan:#64e5ed;--violet:#a58bff;--green:#8af0c5;--radius:24px}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 12% 5%,rgba(91,111,255,.2),transparent 38%),radial-gradient(ellipse at 90% 22%,rgba(44,217,218,.13),transparent 34%),radial-gradient(ellipse at 55% 95%,rgba(139,91,255,.12),transparent 42%)}
 body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.2;background-image:radial-gradient(rgba(190,210,255,.45) .6px,transparent .6px);background-size:28px 28px}
 a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-header{position:sticky;top:0;z-index:20;background:rgba(8,13,27,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:-.04em}.logo{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#081020;font-weight:900;font-size:19px;box-shadow:0 8px 30px #64e5ed30}
-nav{display:flex;gap:28px}nav a{font-size:13px;color:var(--muted);text-decoration:none;font-weight:700}nav a:hover{color:var(--cyan)}
-.menu{display:none;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);padding:9px 12px}
+header{position:sticky;top:0;z-index:20;background:rgba(8,13,27,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:-.04em}.logo{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#081020;font-weight:900;font-size:19px}
+nav{display:flex;gap:28px}nav a{font-size:13px;color:var(--muted);text-decoration:none;font-weight:700}nav a:hover{color:var(--cyan)}.menu{display:none;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);padding:9px 12px}
 .hero{padding:94px 0 78px;display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
-.eyebrow,.mono{font:12px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;border:1px solid #64e5ed40;background:#64e5ed0d;padding:9px 14px;border-radius:99px}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green)}
-h1{font-size:clamp(48px,7vw,88px);line-height:1.02;letter-spacing:-.075em;margin:22px 0}
-h1 span{background:linear-gradient(100deg,var(--cyan),#a5b4ff 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
-.intro{max-width:520px;color:var(--muted);font-size:17px;margin:0 0 30px}
-.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:13px;text-decoration:none;font-size:13px;font-weight:800;border:1px solid transparent;transition:.2s}
-.btn.primary{background:linear-gradient(110deg,var(--cyan),#9ee5ce);color:#06111d;box-shadow:0 12px 32px #64e5ed24}.btn.secondary{border-color:var(--line);background:#ffffff08;color:var(--text)}.btn:hover{transform:translateY(-3px)}
-.terminal{border:1px solid #a58bff38;background:linear-gradient(145deg,#121c33eF,#0c1425f5);border-radius:26px;overflow:hidden;box-shadow:0 35px 100px #0008,0 0 65px #7c6cff16;transform:rotate(1deg)}
+.eyebrow,.mono{font:12px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}.eyebrow{display:inline-flex;align-items:center;gap:10px;border:1px solid #64e5ed40;background:#64e5ed0d;padding:9px 14px;border-radius:99px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green)}
+h1{font-size:clamp(48px,7vw,88px);line-height:1.02;letter-spacing:-.075em;margin:22px 0}h1 span{background:linear-gradient(100deg,var(--cyan),#a5b4ff 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro{max-width:520px;color:var(--muted);font-size:17px;margin:0 0 30px}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:13px;text-decoration:none;font-size:13px;font-weight:800;border:1px solid transparent;transition:.2s}.btn.primary{background:linear-gradient(110deg,var(--cyan),#9ee5ce);color:#06111d;box-shadow:0 12px 32px #64e5ed24}.btn.secondary{border-color:var(--line);background:#ffffff08;color:var(--text)}.btn:hover{transform:translateY(-3px)}
+.terminal{border:1px solid #a58bff38;background:linear-gradient(145deg,#121c33ef,#0c1425f5);border-radius:26px;overflow:hidden;box-shadow:0 35px 100px #0008,0 0 65px #7c6cff16;transform:rotate(1deg)}
 .termhead{height:48px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 17px;gap:8px}.ball{width:9px;height:9px;border-radius:50%;background:#ff777e}.ball:nth-child(2){background:#ffd16a}.ball:nth-child(3){background:#70e3ad}.filename{margin-left:9px;color:var(--muted);font:11px 'DM Mono',monospace}
-.code{padding:24px 26px 30px;font:13px/2 'DM Mono',monospace;color:#c4d2eb;white-space:pre-wrap}.code .cyan{color:var(--cyan)}.code .violet{color:#bca9ff}.code .green{color:var(--green)}.code .muted{color:#687b9b}
+.code{padding:24px 26px 30px;font:13px/2 'DM Mono',monospace;color:#c4d2eb;white-space:pre-wrap;overflow-wrap:anywhere}.code .cyan{color:var(--cyan)}.code .violet{color:#bca9ff}.code .green{color:var(--green)}.code .muted{color:#687b9b}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:46px}.stat{border-top:1px solid var(--line);padding-top:15px}.stat strong{display:block;font-size:25px;letter-spacing:-.05em}.stat small{color:var(--muted);font-size:11px}
-.section{padding:62px 0 82px;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:30px}
-.kicker{color:var(--cyan);font:11px 'DM Mono',monospace;letter-spacing:.15em;text-transform:uppercase}h2{font-size:clamp(32px,4vw,48px);letter-spacing:-.06em;line-height:1.1;margin:9px 0 0}.section-copy{color:var(--muted);font-size:13px;max-width:340px}
-.tools{display:flex;gap:12px;align-items:center;margin-bottom:22px}.search{flex:1;max-width:380px;position:relative}.search input{width:100%;background:#ffffff08;border:1px solid var(--line);border-radius:13px;padding:13px 15px 13px 42px;color:var(--text);font:13px Manrope;outline:none}.search input:focus{border-color:#64e5ed88;box-shadow:0 0 0 3px #64e5ed15}.search:before{content:"⌕";position:absolute;left:15px;top:5px;font-size:24px;color:var(--muted)}
-.count{font:11px 'DM Mono',monospace;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,#121d32e8,#0d1527ed);padding:24px;transition:transform .22s,border-color .22s,box-shadow .22s}
-.card:before{content:"";position:absolute;width:180px;height:180px;right:-100px;top:-110px;border-radius:50%;background:#64e5ed18;filter:blur(10px)}
-.card:hover{transform:translateY(-5px);border-color:#64e5ed55;box-shadow:0 22px 50px #0005}
-.cardtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.number{font:11px 'DM Mono',monospace;color:var(--cyan);letter-spacing:.12em}.tag{font-size:10px;color:var(--green);border:1px solid #8af0c544;background:#8af0c50d;padding:5px 10px;border-radius:99px}
-.identity{display:flex;align-items:center;gap:16px;margin-bottom:22px}.avatar{width:68px;height:68px;flex:none;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,#64e5ed30,#a58bff35);border:1px solid #a58bff55;color:var(--cyan);font-size:25px;font-weight:800;letter-spacing:-.06em}
-.name{font-size:22px;letter-spacing:-.05em;line-height:1.2;margin:0}.role{font-size:12px;color:var(--muted);margin-top:5px}
-.details{display:grid;gap:0;border-top:1px solid var(--line)}.detail{display:grid;grid-template-columns:100px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.detail .label{font:10px 'DM Mono',monospace;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}.detail .value{overflow-wrap:anywhere;color:#e4ecff}.detail a{text-decoration:none;border-bottom:1px solid #64e5ed55}.detail a:hover{color:var(--cyan)}
-.empty{grid-column:1/-1;padding:35px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--muted)}
-.note{margin-top:20px;color:#8291ad;font-size:11px;line-height:1.7}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}.aboutbox{padding:28px;border:1px solid var(--line);border-radius:22px;background:#ffffff06}.aboutbox p{color:var(--muted);font-size:14px;margin:0}.values{display:grid;gap:12px}.value{display:flex;align-items:center;gap:13px;padding:15px;border:1px solid var(--line);border-radius:15px;background:#ffffff05}.value b{font-size:13px}.value span{font-size:11px;color:var(--muted);display:block}.icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#64e5ed15;color:var(--cyan)}
-footer{border-top:1px solid var(--line);padding:27px 0 35px;display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:11px}.footbrand{font-weight:800;color:var(--text)}
+.section{padding:62px 0 82px;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:30px}.kicker{color:var(--cyan);font:11px 'DM Mono',monospace;letter-spacing:.15em;text-transform:uppercase}h2{font-size:clamp(32px,4vw,48px);letter-spacing:-.06em;line-height:1.1;margin:9px 0 0}.section-copy{color:var(--muted);font-size:13px;max-width:340px}
+.tools{display:flex;gap:12px;align-items:center;margin-bottom:22px}.search{flex:1;max-width:380px;position:relative}.search input{width:100%;background:#ffffff08;border:1px solid var(--line);border-radius:13px;padding:13px 15px 13px 42px;color:var(--text);font:13px Manrope;outline:none}.search input:focus{border-color:#64e5ed88;box-shadow:0 0 0 3px #64e5ed15}.search:before{content:"⌕";position:absolute;left:15px;top:5px;font-size:24px;color:var(--muted)}.count{font:11px 'DM Mono',monospace;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,#121d32e8,#0d1527ed);padding:24px;transition:transform .22s,border-color .22s,box-shadow .22s}.card:before{content:"";position:absolute;width:180px;height:180px;right:-100px;top:-110px;border-radius:50%;background:#64e5ed18;filter:blur(10px)}.card:hover{transform:translateY(-5px);border-color:#64e5ed55;box-shadow:0 22px 50px #0005}
+.cardtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.number{font:11px 'DM Mono',monospace;color:var(--cyan);letter-spacing:.12em}.tag{font-size:10px;color:var(--green);border:1px solid #8af0c544;background:#8af0c50d;padding:5px 10px;border-radius:99px}.identity{display:flex;align-items:center;gap:16px;margin-bottom:22px}.avatar{width:68px;height:68px;flex:none;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,#64e5ed30,#a58bff35);border:1px solid #a58bff55;color:var(--cyan);font-size:25px;font-weight:800;letter-spacing:-.06em}.name{font-size:22px;letter-spacing:-.05em;line-height:1.2;margin:0}.role{font-size:12px;color:var(--muted);margin-top:5px}
+.details{display:grid;gap:0;border-top:1px solid var(--line)}.detail{display:grid;grid-template-columns:100px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.detail .label{font:10px 'DM Mono',monospace;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}.detail .value{overflow-wrap:anywhere;color:#e4ecff}.detail a{text-decoration:none;border-bottom:1px solid #64e5ed55}.detail a:hover{color:var(--cyan)}.empty{grid-column:1/-1;padding:35px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--muted)}.note{margin-top:20px;color:#8291ad;font-size:11px;line-height:1.7}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}.values{display:grid;gap:12px}.value{display:flex;align-items:center;gap:13px;padding:15px;border:1px solid var(--line);border-radius:15px;background:#ffffff05}.value b{font-size:13px}.value span{font-size:11px;color:var(--muted);display:block}.icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#64e5ed15;color:var(--cyan)}
+footer{border-top:1px solid var(--line);padding:27px 0 35px;color:var(--muted);font-size:11px}.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.footbrand{font-weight:800;color:var(--text)}
 @media(max-width:760px){.hero{grid-template-columns:1fr;gap:35px;padding:66px 0 55px}.terminal{transform:none}.section-head{display:block}.section-copy{margin-top:12px}.about{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.stats{margin-top:35px}}
-@media(max-width:520px){.wrap{width:min(100% - 28px,1120px)}.nav{height:66px}nav{display:none;position:absolute;top:66px;left:0;right:0;padding:18px 22px;background:#0b1324;border-bottom:1px solid var(--line);flex-direction:column;gap:17px}nav.open{display:flex}.menu{display:block}.hero{padding-top:50px}h1{font-size:54px}.code{padding:18px;font-size:11px}.stats{gap:8px}.stat strong{font-size:21px}.card{padding:19px}.detail{grid-template-columns:85px 1fr}footer{flex-direction:column}}
+@media(max-width:520px){.wrap{width:min(100% - 28px,1120px)}.nav{height:66px}nav{display:none;position:absolute;top:66px;left:0;right:0;padding:18px 22px;background:#0b1324;border-bottom:1px solid var(--line);flex-direction:column;gap:17px}nav.open{display:flex}.menu{display:block}.hero{padding-top:50px}h1{font-size:54px}.code{padding:18px;font-size:11px}.stats{gap:8px}.stat strong{font-size:21px}.card{padding:19px}.detail{grid-template-columns:85px 1fr}footer .foot{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+/* Individual profile cards + subtle 3D depth */
+.grid{grid-template-columns:1fr;gap:24px;max-width:850px;margin:0 auto}
+.card{transform-style:preserve-3d;perspective:1000px;will-change:transform;box-shadow:0 18px 45px #0004, inset 0 1px #ffffff0c}
+.card:hover{box-shadow:0 28px 65px #0008,0 0 30px #64e5ed18}
+.card .identity,.card .details,.card .cardtop{transform:translateZ(12px)}
+.brand{gap:13px}.university-logo{width:48px;height:48px;object-fit:contain;border-radius:50%;background:#fff;border:2px solid #ffffff80;box-shadow:0 0 22px #64e5ed38}
+.admin-trigger{border:1px solid #64e5ed55;background:#64e5ed12;color:var(--cyan);padding:10px 14px;border-radius:12px;font:700 12px Manrope;cursor:pointer}
+.admin-trigger:hover{background:#64e5ed25}
+.admin-modal{position:fixed;inset:0;z-index:100;background:#020611d9;backdrop-filter:blur(12px);display:none;place-items:center;padding:18px}
+.admin-modal.show{display:grid}.admin-box{width:min(620px,100%);max-height:90vh;overflow:auto;background:#101a2d;border:1px solid #64e5ed55;border-radius:22px;padding:24px;box-shadow:0 30px 100px #000b}
+.admin-box h2{font-size:26px;margin:0 0 8px}.admin-box p{color:var(--muted);font-size:13px}
+.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.admin-form input{width:100%;min-width:0;background:#ffffff0b;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--text);font:13px Manrope}.admin-form input:focus{outline:1px solid var(--cyan)}
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.admin-actions button,.admin-row button{border:0;border-radius:10px;padding:11px 15px;font-weight:800;cursor:pointer}.save-btn{background:var(--cyan);color:#06111d}.plain-btn{background:#ffffff12;color:var(--text);border:1px solid var(--line)!important}.danger-btn{background:#ff777e20;color:#ff9ca1}
+.admin-status{padding:11px 13px;border:1px solid var(--line);border-radius:10px;margin-top:14px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.admin-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+.admin-row div{display:flex;gap:7px}.admin-row button{padding:8px 10px}
+.admin-only{display:none}.admin-only.show{display:block}
+@media(max-width:520px){.university-logo{width:40px;height:40px}.brand span:last-child{font-size:13px}.admin-form{grid-template-columns:1fr}.admin-box{padding:18px}.nav{gap:10px}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
-<a class="brand" href="#home"><span class="logo">P</span><span>The Phoenix-15</span></a>
+<a class="brand" href="#home"><img class="university-logo" src="university-logo.webp" alt="Gopalganj Science and Technology University logo"><span>The Phoenix-15</span></a>
 <nav id="nav"><a href="#home">Home</a><a href="#members">Members</a><a href="#about">About</a></nav>
-<button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+<div style="display:flex;align-items:center;gap:10px"><button class="admin-trigger" id="openAdmin">Admin</button><button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button></div>
 </div></header>
 <main>
 <section class="wrap hero" id="home">
 <div>
-<div class="eyebrow"><span class="dot"></span> CSE STUDENT TEAM</div>
-<h1>Built to learn.<br><span>Ready to rise.</span></h1>
-<p class="intro">We are The Phoenix-15 — a team of learners growing through code, creativity, and collaboration. Get to know the people behind the name.</p>
-<div class="actions"><a class="btn primary" href="#members">Meet the members <span aria-hidden="true"> ↗</span></a><a class="btn secondary" href="#about">Our team</a></div>
-<div class="stats"><div class="stat"><strong>04</strong><small>PROFILES LISTED</small></div><div class="stat"><strong>CSE</strong><small>FIELD OF STUDY</small></div><div class="stat"><strong>01</strong><small>TEAM · PHOENIX-15</small></div></div>
+<div class="eyebrow"><span class="dot"></span> CSE STUDENT TEAM · 2026</div>
+<h1>The Phoenix-<span>15.</span><br><span>Ready to rise.</span></h1>
+<p class="intro">Meet The Phoenix-15 — a team of learners growing through code, creativity, and collaboration. Get to know the people behind the name.</p>
+<div class="actions"><a class="btn primary" href="#members">Meet the team <span aria-hidden="true"> ↗</span></a><a class="btn secondary" href="#about">About our team</a></div>
+<div class="stats"><div class="stat"><strong id="profileTotal">05</strong><small>PROFILES PROVIDED</small></div><div class="stat"><strong>CSE</strong><small>FIELD OF STUDY</small></div><div class="stat"><strong>2026</strong><small>TEAM PROJECT</small></div></div>
 </div>
 <div class="terminal" aria-label="Code-themed team illustration"><div class="termhead"><i class="ball"></i><i class="ball"></i><i class="ball"></i><span class="filename">phoenix15.c</span></div>
 <div class="code"><span class="violet">#include</span> <span class="green">&lt;stdio.h&gt;</span>
@@ -74,50 +80,173 @@ footer{border-top:1px solid var(--line);padding:27px 0 35px;display:flex;justify
 <span class="violet">#define</span> TEAM <span class="green">"The Phoenix-15"</span>
 
 <span class="cyan">int</span> main(<span class="cyan">void</span>) {
-  <span class="cyan">char</span> *mission = <span class="green">"Learn. Build. Rise."</span>;
-  <span class="cyan">int</span> members = <span class="violet">4</span>;
+  <span class="cyan">const char</span> *dept = <span class="green">"CSE"</span>;
+  <span class="cyan">int</span> year = <span class="violet">2026</span>;
 
-  printf(<span class="green">"%s\\n"</span>, TEAM);
-  printf(<span class="green">"%s\\n"</span>, mission);
+  printf(<span class="green">"%s | %s %d\n"</span>, TEAM, dept, year);
 
-  <span class="muted">// growing together, one line at a time</span>
+  <span class="muted">// every member, one by one</span>
+  <span class="cyan">for</span> (<span class="cyan">int</span> i = 1; i &lt;= 15; i++) {
+    printf(<span class="green">"member %02d: ready\n"</span>, i);
+  }
   <span class="cyan">return</span> 0;
 }<span class="green">▌</span></div></div>
 </section>
 <section class="section" id="members"><div class="wrap">
-<div class="section-head"><div><div class="kicker">THE PEOPLE</div><h2>Meet the team.</h2></div><p class="section-copy">A closer look at the members currently listed in the project repository.</p></div>
-<div class="tools"><label class="search"><input id="search" type="search" placeholder="Search by name or student ID…" aria-label="Search team members"></label><span class="count" id="count">04 MEMBERS</span></div>
+<div class="section-head"><div><div class="kicker">THE PEOPLE</div><h2>Meet the team.</h2></div><p class="section-copy">Explore the member profiles and the contact information supplied for this project.</p></div>
+<div class="tools"><label class="search"><input id="search" type="search" placeholder="Search by name or student ID…" aria-label="Search team members"></label><span class="count" id="count">05 MEMBERS</span></div>
 <div class="grid" id="grid"></div>
-<p class="note">Contact details are shown as supplied in the project data. Some social profile links and email entries in the source were generic placeholders, so they are not presented as verified personal profiles.</p>
+<p class="note">Only five member records were included in the supplied information. Social links shown as generic Facebook or LinkedIn homepages were not treated as personal profiles. Add the remaining member details when they are available.</p>
 </div></section>
 <section class="section" id="about"><div class="wrap about">
-<div><div class="kicker">A LITTLE ABOUT US</div><h2>One team.<br>Many possibilities.</h2><p class="section-copy">The Phoenix-15 is presented in the repository as a CSE student team. This page brings the available member information together in one place.</p></div>
+<div><div class="kicker">A LITTLE ABOUT US</div><h2>One team.<br>Many possibilities.</h2><p class="section-copy">The Phoenix-15 is presented as a CSE student team. This page brings the available member information, project identity, and code-themed introduction together in one place.</p></div>
 <div class="values"><div class="value"><div class="icon">⌘</div><div><b>Curiosity</b><span>Keep asking, exploring, and learning.</span></div></div><div class="value"><div class="icon">✦</div><div><b>Creativity</b><span>Turn ideas into useful things.</span></div></div><div class="value"><div class="icon">↗</div><div><b>Collaboration</b><span>Make progress by building together.</span></div></div></div>
 </div></section>
 </main>
-<footer><div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><span class="footbrand">The Phoenix-15</span><span>© 2026 · Built with purpose.</span></div></footer>
+<div class="admin-modal" id="adminModal" role="dialog" aria-modal="true" aria-label="Administrator panel">
+ <div class="admin-box">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2>Administrator Panel</h2><button class="plain-btn" id="closeAdmin" type="button">✕</button></div>
+  <p>Private member management for The Phoenix-15. Only the authorized admin account can add, edit or delete profiles.</p>
+  <form id="adminLogin">
+   <div class="admin-form" style="grid-template-columns:1fr">
+    <input id="adminEmail" type="email" placeholder="Admin email" autocomplete="username" required>
+    <input id="adminPassword" type="password" placeholder="Password" autocomplete="current-password" required>
+   </div>
+   <div class="admin-actions"><button class="save-btn" type="submit">Secure Admin Login</button></div>
+  </form>
+  <div class="admin-only" id="memberEditor">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px"><h3 style="margin:0">Manage members</h3><button class="plain-btn" id="adminLogout" type="button">Log out</button></div>
+   <form id="memberEditorForm" class="admin-form">
+    <input id="m_name" placeholder="Full name" required><input id="m_role" placeholder="Role (e.g. Student)">
+    <input id="m_studentId" placeholder="Student ID"><input id="m_whatsapp" placeholder="WhatsApp number">
+    <input id="m_email" type="email" placeholder="Email"><input id="m_facebook" type="url" placeholder="Facebook profile URL">
+    <input id="m_linkedin" type="url" placeholder="LinkedIn profile URL">
+    <div class="admin-actions" style="grid-column:1/-1"><button class="save-btn" id="saveMember" type="submit">Add member</button><button class="plain-btn" id="newMember" type="button">Clear form</button></div>
+   </form>
+   <h3 style="margin:24px 0 6px">Existing profiles</h3><div id="adminList"></div>
+  </div>
+  <div class="admin-status" id="adminStatus">Admin login is protected. Visitors cannot edit website content.</div>
+ </div>
+</div>
+<footer><div class="wrap foot"><span class="footbrand">The Phoenix-15</span><span>© 2026 · Built with purpose.</span><span>Learn · Build · Rise</span></div></footer>
 <script>
-const people = [
-{name:"Irtiza Khan",role:"Student",id:"25CSE012",wa:"+8801814217465",email:"irteza739@gmail.com"},
-{name:"Nusrat Jahan",role:"Student",id:"2021-0152",wa:"+8801811000002",email:""},
-{name:"Tanvir Ahmed",role:"Student",id:"2021-0167",wa:"+8801911000003",email:""},
-{name:"Sadia Islam",role:"Student",id:"2021-0173",wa:"+8801611000004",email:""}
+/*
+  Supabase configuration: fill these two values after creating your project.
+  Never put a service_role key here. The anon/publishable key is safe only with RLS enabled.
+*/
+const SUPABASE_URL = "https://zmtaeowtzdhxmrdkdfdn.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_MA8QHe5nK2eOmGe0qCLLtw_YX8t8oOE";
+const supabaseReady = SUPABASE_URL.startsWith("https://") &&
+  !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
+const db = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+const seedPeople = [
+ {name:"Irtiza Khan",role:"Student",id:"25CSE012",wa:"+8801814217465",email:"irteza739@gmail.com",facebook:"https://www.facebook.com/",linkedin:"https://www.linkedin.com/"},
+ {name:"Nusrat Jahan",role:"Student",id:"2021-0152",wa:"+8801811000002",email:"nusrat@example.com",facebook:"https://www.facebook.com/",linkedin:"https://www.linkedin.com/"},
+ {name:"Tanvir Ahmed",role:"Student",id:"2021-0167",wa:"+8801911000003",email:"tanvir@example.com",facebook:"https://www.facebook.com/",linkedin:"https://www.linkedin.com/"},
+ {name:"Sadia Islam",role:"Student",id:"2021-0173",wa:"+8801611000004",email:"sadia@example.com",facebook:"https://www.facebook.com/",linkedin:"https://www.linkedin.com/"},
+ {name:"New person",role:"Student",id:"—",wa:"",email:"",facebook:"",linkedin:""}
 ];
+let people = [...seedPeople], editingId = null, currentUser = null;
 const grid=document.getElementById("grid"),search=document.getElementById("search"),count=document.getElementById("count");
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function social(url,label){return url&&url!=="https://www.facebook.com/"&&url!=="https://www.linkedin.com/"?'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+label+' ↗</a>':'Not provided'}
 function render(){
  const q=search.value.trim().toLowerCase();
  const matches=people.filter(p=>(p.name+" "+p.id).toLowerCase().includes(q));
  count.textContent=String(matches.length).padStart(2,"0")+" MEMBERS";
+ document.getElementById("profileTotal").textContent=String(people.length).padStart(2,"0");
  if(!matches.length){grid.innerHTML='<div class="empty">No team members match that search.</div>';return}
  grid.innerHTML=matches.map(p=>{
   const i=people.indexOf(p)+1,initials=p.name.split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase();
   const phone=p.wa?'<a href="https://wa.me/'+p.wa.replace(/\D/g,"")+'" target="_blank" rel="noopener">'+esc(p.wa)+' ↗</a>':'Not provided';
   const email=p.email?'<a href="mailto:'+encodeURIComponent(p.email)+'">'+esc(p.email)+'</a>':'Not provided';
-  return '<article class="card"><div class="cardtop"><span class="number">MEMBER / '+String(i).padStart(2,"0")+'</span><span class="tag">● '+esc(p.role)+'</span></div><div class="identity"><div class="avatar">'+esc(initials)+'</div><div><h3 class="name">'+esc(p.name)+'</h3><div class="role">The Phoenix-15 · CSE</div></div></div><div class="details"><div class="detail"><span class="label">Student ID</span><span class="value">'+esc(p.id)+'</span></div><div class="detail"><span class="label">WhatsApp</span><span class="value">'+phone+'</span></div><div class="detail"><span class="label">Email</span><span class="value">'+email+'</span></div></div></article>'
+  return '<article class="card" data-tilt><div class="cardtop"><span class="number">MEMBER / '+String(i).padStart(2,"0")+'</span><span class="tag">● '+esc(p.role||"Student")+'</span></div><div class="identity"><div class="avatar">'+esc(initials)+'</div><div><h3 class="name">'+esc(p.name)+'</h3><div class="role">The Phoenix-15 · CSE</div></div></div><div class="details"><div class="detail"><span class="label">Name</span><span class="value">'+esc(p.name)+'</span></div><div class="detail"><span class="label">Student ID</span><span class="value">'+esc(p.id||"—")+'</span></div><div class="detail"><span class="label">WhatsApp</span><span class="value">'+phone+'</span></div><div class="detail"><span class="label">Email</span><span class="value">'+email+'</span></div><div class="detail"><span class="label">Facebook</span><span class="value">'+social(p.facebook,"Facebook")+'</span></div><div class="detail"><span class="label">LinkedIn</span><span class="value">'+social(p.linkedin,"LinkedIn")+'</span></div></div></article>'
  }).join("");
+ attachTilt();
+}
+function attachTilt(){
+ document.querySelectorAll("[data-tilt]").forEach(card=>{
+  card.addEventListener("mousemove",e=>{
+   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+   const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   card.style.transform=`perspective(1100px) rotateX(${-y*4}deg) rotateY(${x*5}deg) translateY(-3px)`;
+  });
+  card.addEventListener("mouseleave",()=>card.style.transform="");
+ });
+}
+async function loadMembers(){
+ if(!db)return;
+ const {data,error}=await db.from("members").select("*").order("created_at",{ascending:true});
+ if(!error && data){people=data.map(p=>({dbid:p.id,name:p.name,role:p.role||"Student",id:p.student_id||"—",wa:p.whatsapp||"",email:p.email||"",facebook:p.facebook||"",linkedin:p.linkedin||""}));render();}
 }
 search.addEventListener("input",render);render();
+
+const modal=document.getElementById("adminModal"),status=document.getElementById("adminStatus");
+const loginForm=document.getElementById("adminLogin"),editor=document.getElementById("memberEditor");
+const adminList=document.getElementById("adminList");
+function say(message){status.textContent=message}
+function openModal(){modal.classList.add("show");document.body.style.overflow="hidden"}
+function closeModal(){modal.classList.remove("show");document.body.style.overflow=""}
+document.getElementById("openAdmin").addEventListener("click",async()=>{
+ openModal();
+ if(!supabaseReady){say("Admin backend is not configured yet. Set your Supabase URL and anon key in index.html, then complete SUPABASE_SETUP.sql. Until then, editing is disabled.");return;}
+ const {data}=await db.auth.getSession();currentUser=data.session?.user||null;showAdminState();
+});
+document.getElementById("closeAdmin").addEventListener("click",closeModal);
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+function showAdminState(){
+ loginForm.style.display=currentUser?"none":"block";
+ editor.classList.toggle("show",!!currentUser);
+ document.getElementById("adminLogout").style.display=currentUser?"inline-flex":"none";
+ if(currentUser){say("Signed in as "+currentUser.email+". Checking admin permission…");refreshAdminList();}
+ else say("Sign in with the administrator account. Only an account explicitly authorized in the database can make changes.");
+}
+loginForm.addEventListener("submit",async e=>{
+ e.preventDefault();say("Signing in…");
+ const {error}=await db.auth.signInWithPassword({email:document.getElementById("adminEmail").value,password:document.getElementById("adminPassword").value});
+ if(error){say("Login failed: "+error.message);return;}
+ const {data:{user}}=await db.auth.getUser();
+ const {data:allowed,error:permError}=await db.from("admins").select("user_id").eq("user_id",user.id).maybeSingle();
+ if(permError||!allowed){await db.auth.signOut();currentUser=null;say("Access denied. This account is not on the admin allow-list.");return;}
+ currentUser=user;showAdminState();
+});
+document.getElementById("adminLogout").addEventListener("click",async()=>{await db.auth.signOut();currentUser=null;showAdminState();});
+async function refreshAdminList(){
+ const {data:allowed}=await db.from("admins").select("user_id").eq("user_id",currentUser.id).maybeSingle();
+ if(!allowed){await db.auth.signOut();currentUser=null;showAdminState();say("Access denied: administrator permission is required.");return;}
+ const {data,error}=await db.from("members").select("*").order("created_at",{ascending:true});
+ if(error){say("Could not load members: "+error.message);return;}
+ adminList.innerHTML=(data||[]).map(p=>`<div class="admin-row"><span>${esc(p.name)} · ${esc(p.student_id||"—")}</span><div><button class="plain-btn" data-edit="${p.id}">Edit</button><button class="danger-btn" data-delete="${p.id}">Delete</button></div></div>`).join("")||"<p>No members yet. Add your first member above.</p>";
+ adminList.querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>editMember((data||[]).find(p=>p.id===b.dataset.edit))));
+ adminList.querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>deleteMember(b.dataset.delete)));
+}
+function editMember(p){
+ editingId=p.id;
+ const fields={name:p.name,role:p.role,studentId:p.student_id,whatsapp:p.whatsapp,email:p.email,facebook:p.facebook,linkedin:p.linkedin};
+ Object.entries(fields).forEach(([k,v])=>document.getElementById("m_"+k).value=v||"");
+ document.getElementById("saveMember").textContent="Update member";
+}
+document.getElementById("newMember").addEventListener("click",()=>{
+ editingId=null;["name","role","studentId","whatsapp","email","facebook","linkedin"].forEach(k=>document.getElementById("m_"+k).value="");
+ document.getElementById("saveMember").textContent="Add member";
+});
+document.getElementById("memberEditorForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!currentUser||!db)return;
+ const row={name:document.getElementById("m_name").value.trim(),role:document.getElementById("m_role").value.trim()||"Student",student_id:document.getElementById("m_studentId").value.trim(),whatsapp:document.getElementById("m_whatsapp").value.trim(),email:document.getElementById("m_email").value.trim(),facebook:document.getElementById("m_facebook").value.trim(),linkedin:document.getElementById("m_linkedin").value.trim()};
+ say("Saving member…");
+ const result=editingId?await db.from("members").update(row).eq("id",editingId):await db.from("members").insert(row);
+ if(result.error){say("Save failed: "+result.error.message);return;}
+ editingId=null;e.target.reset();document.getElementById("saveMember").textContent="Add member";
+ say("Member saved successfully.");await refreshAdminList();await loadMembers();
+});
+async function deleteMember(id){
+ if(!confirm("Delete this member profile?"))return;
+ const {error}=await db.from("members").delete().eq("id",id);
+ if(error){say("Delete failed: "+error.message);return;}
+ say("Member deleted.");await refreshAdminList();await loadMembers();
+}
+if(db){db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;});loadMembers();}
 const menu=document.getElementById("menu"),nav=document.getElementById("nav");
 menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open))});
 nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false")}));
