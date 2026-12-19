@@ -480,6 +480,16 @@ const SUPABASE_ANON_KEY = "sb_publishable_MA8QHe5nK2eOmGe0qCLLtw_YX8t8oOE";
 const supabaseReady = SUPABASE_URL.startsWith("https://") &&
   !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
 const db = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+function notifyPublicUpdate(type){
+ try{
+  if("BroadcastChannel" in window){
+   const channel=new BroadcastChannel("phoenix15-public-updates");
+   channel.postMessage({type});
+   channel.close();
+  }
+ }catch(error){console.warn("Phoenix-15 update notification failed:",error);}
+ try{localStorage.setItem("phoenix15-public-update",JSON.stringify({type,at:Date.now()}));}catch(error){}
+}
 
 // Member profiles are loaded exclusively from public.members in Supabase.
 let people = [], editingId = null, currentUser = null, editingPhotoUrl = "";
@@ -623,13 +633,13 @@ document.getElementById("memberEditorForm").addEventListener("submit",async e=>{
  const result=editingId?await db.from("members").update(row).eq("id",editingId):await db.from("members").insert(row);
  if(result.error){say("Save failed: "+result.error.message);return;}
  editingId=null;editingPhotoUrl="";e.target.reset();document.getElementById("photoPreview").removeAttribute("src");document.getElementById("photoPreview").style.display="none";document.getElementById("saveMember").textContent="Add member";
- say("Member saved successfully.");await refreshAdminList();await loadMembers();
+ say("Member saved successfully. The public Members page is syncing.");notifyPublicUpdate("members");await refreshAdminList();await loadMembers();
 });
 async function deleteMember(id){
  if(!confirm("Delete this member profile?"))return;
  const {error}=await db.from("members").delete().eq("id",id);
  if(error){say("Delete failed: "+error.message);return;}
- say("Member deleted.");await refreshAdminList();await loadMembers();
+ say("Member deleted.");notifyPublicUpdate("members");await refreshAdminList();await loadMembers();
 }
 if(db){
  db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;});
