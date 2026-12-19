@@ -414,6 +414,16 @@ const SUPABASE_ANON_KEY = "sb_publishable_MA8QHe5nK2eOmGe0qCLLtw_YX8t8oOE";
 const supabaseReady = SUPABASE_URL.startsWith("https://") &&
   !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
 const db = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+function notifyPublicUpdate(type){
+ try{
+  if("BroadcastChannel" in window){
+   const channel=new BroadcastChannel("phoenix15-public-updates");
+   channel.postMessage({type});
+   channel.close();
+  }
+ }catch(error){console.warn("Public update broadcast failed:",error);}
+ try{localStorage.setItem("phoenix15-public-update",JSON.stringify({type,at:Date.now()}));}catch(error){}
+}
 
 const seedPeople = [
  {name:"Irtiza Khan",role:"Student",id:"25CSE012",wa:"+8801814217465",email:"irteza739@gmail.com",facebook:"https://www.facebook.com/",linkedin:"https://www.linkedin.com/"},
@@ -504,7 +514,7 @@ async function loadAchievements(){
   if(!confirm("Delete this achievement?"))return;
   const {error}=await db.from("achievements").delete().eq("id",button.dataset.achievementDelete);
   if(error){say("Delete failed: "+error.message);return;}
-  say("Achievement deleted.");await loadAchievements();
+  say("Achievement deleted.");notifyPublicUpdate("achievements");await loadAchievements();
  }));
 }
 document.getElementById("achievementPhoto").addEventListener("change",event=>{const file=event.target.files[0],preview=document.getElementById("achievementPhotoPreview");if(!file){preview.removeAttribute("src");preview.style.display="none";return;}if(!["image/jpeg","image/png","image/webp"].includes(file.type)){say("Choose a JPG, PNG or WEBP image.");event.target.value="";preview.style.display="none";return;}preview.src=URL.createObjectURL(file);preview.style.display="block";});
@@ -530,7 +540,7 @@ document.getElementById("achievementForm").addEventListener("submit",async event
  say("Sharing achievement…");
  const {error}=await db.from("achievements").insert(row);
  if(error){say("Achievement save failed: "+error.message+" — check the achievements table and its Supabase admin policies.");return;}
- event.target.reset();say("Achievement shared successfully.");await loadAchievements();
+ event.target.reset();say("Achievement shared successfully. Public page updated.");notifyPublicUpdate("achievements");await loadAchievements();
 });
 async function refreshAdminList(){
  const {data:allowed}=await db.from("admins").select("user_id").eq("user_id",currentUser.id).maybeSingle();
@@ -566,13 +576,13 @@ document.getElementById("memberEditorForm").addEventListener("submit",async e=>{
  const result=editingId?await db.from("members").update(row).eq("id",editingId):await db.from("members").insert(row);
  if(result.error){say("Save failed: "+result.error.message);return;}
  editingId=null;editingPhotoUrl="";e.target.reset();document.getElementById("photoPreview").removeAttribute("src");document.getElementById("photoPreview").style.display="none";document.getElementById("saveMember").textContent="Add member";
- say("Member saved successfully.");await refreshAdminList();await loadMembers();
+ say("Member saved successfully. Public page updated.");notifyPublicUpdate("members");await refreshAdminList();await loadMembers();
 });
 async function deleteMember(id){
  if(!confirm("Delete this member profile?"))return;
  const {error}=await db.from("members").delete().eq("id",id);
  if(error){say("Delete failed: "+error.message);return;}
- say("Member deleted.");await refreshAdminList();await loadMembers();
+ say("Member deleted.");notifyPublicUpdate("members");await refreshAdminList();await loadMembers();
 }
 if(db){db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;});loadMembers();}
 const menu=document.getElementById("menu"),nav=document.getElementById("nav");
