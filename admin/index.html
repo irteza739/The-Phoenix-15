@@ -381,6 +381,14 @@ body:has(#adminModal) #codeRain{
   </form>
   <div class="admin-only" id="memberEditor">
    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px"><h3 style="margin:0">Manage members</h3><button class="plain-btn" id="adminLogout" type="button">Log out</button></div>
+   <h3 style="margin:24px 0 6px;color:var(--cyan)">🏆 Achievement Manager — Share a batch achievement</h3>
+   <form id="achievementForm" class="admin-form">
+    <input id="achievementTitle" placeholder="Achievement title" required>
+    <input id="achievementDate" type="date" aria-label="Achievement date">
+    <textarea id="achievementDescription" placeholder="Describe your batch achievement..." required style="grid-column:1/-1;min-height:90px;resize:vertical;background:#ffffff0b;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--text);font:13px Manrope"></textarea>
+    <div class="admin-actions" style="grid-column:1/-1"><button class="save-btn" type="submit">Share achievement</button></div>
+   </form>
+   <h3 style="margin:24px 0 6px;color:var(--cyan)">Existing achievements</h3><div id="adminAchievements"></div>
    <form id="memberEditorForm" class="admin-form">
     <input id="m_name" placeholder="Full name" required><input id="m_role" placeholder="Role (e.g. Student)">
     <input id="m_studentId" placeholder="Student ID"><input id="m_whatsapp" placeholder="WhatsApp number">
@@ -485,9 +493,36 @@ loginForm.addEventListener("submit",async e=>{
  currentUser=user;showAdminState();
 });
 document.getElementById("adminLogout").addEventListener("click",async()=>{await db.auth.signOut();currentUser=null;showAdminState();});
+async function loadAchievements(){
+ const box=document.getElementById("adminAchievements");
+ if(!box||!db)return;
+ const {data,error}=await db.from("achievements").select("*").order("created_at",{ascending:false});
+ if(error){box.innerHTML='<p>Could not load achievements: '+esc(error.message)+'</p>';return;}
+ box.innerHTML=(data||[]).map(a=>'<div class="admin-row"><span>'+esc(a.title)+(a.achievement_date?' · '+esc(a.achievement_date):'')+'</span><button class="danger-btn" data-achievement-delete="'+esc(a.id)+'" type="button">Delete</button></div>').join("")||"<p>No achievements yet.</p>";
+ box.querySelectorAll("[data-achievement-delete]").forEach(button=>button.addEventListener("click",async()=>{
+  if(!confirm("Delete this achievement?"))return;
+  const {error}=await db.from("achievements").delete().eq("id",button.dataset.achievementDelete);
+  if(error){say("Delete failed: "+error.message);return;}
+  say("Achievement deleted.");await loadAchievements();
+ }));
+}
+document.getElementById("achievementForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(!currentUser||!db){say("Please sign in as an authorized administrator first.");return;}
+ const row={
+  title:document.getElementById("achievementTitle").value.trim(),
+  description:document.getElementById("achievementDescription").value.trim(),
+  achievement_date:document.getElementById("achievementDate").value||null
+ };
+ say("Sharing achievement…");
+ const {error}=await db.from("achievements").insert(row);
+ if(error){say("Achievement save failed: "+error.message+" — check the achievements table and its Supabase admin policies.");return;}
+ event.target.reset();say("Achievement shared successfully.");await loadAchievements();
+});
 async function refreshAdminList(){
  const {data:allowed}=await db.from("admins").select("user_id").eq("user_id",currentUser.id).maybeSingle();
  if(!allowed){await db.auth.signOut();currentUser=null;showAdminState();say("Access denied: administrator permission is required.");return;}
+ await loadAchievements();
  const {data,error}=await db.from("members").select("*").order("created_at",{ascending:true});
  if(error){say("Could not load members: "+error.message);return;}
  adminList.innerHTML=(data||[]).map(p=>`<div class="admin-row"><span>${esc(p.name)} · ${esc(p.student_id||"—")}</span><div><button class="plain-btn" data-edit="${p.id}">Edit</button><button class="danger-btn" data-delete="${p.id}">Delete</button></div></div>`).join("")||"<p>No members yet. Add your first member above.</p>";
