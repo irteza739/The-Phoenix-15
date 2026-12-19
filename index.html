@@ -601,4 +601,14 @@ document.querySelector(".terminal")?.addEventListener("pointerleave",function(){
  resize();requestAnimationFrame(draw);
 })();
 </script>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+ document.querySelectorAll('a[href="#members"]').forEach(link=>{
+  link.addEventListener("click",event=>{
+   const target=document.getElementById("members");
+   if(target){event.preventDefault();history.replaceState(null,"","#members");target.scrollIntoView({behavior:"smooth",block:"start"});}
+  });
+ });
+});
+</script>
 </body></html>
