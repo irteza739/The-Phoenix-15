@@ -15,7 +15,7 @@
 body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 12% 5%,rgba(91,111,255,.2),transparent 38%),radial-gradient(ellipse at 90% 22%,rgba(44,217,218,.13),transparent 34%),radial-gradient(ellipse at 55% 95%,rgba(139,91,255,.12),transparent 42%)}
 body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.2;background-image:radial-gradient(rgba(190,210,255,.45) .6px,transparent .6px);background-size:28px 28px}
 a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-header{position:sticky;top:0;z-index:20;background:rgba(8,13,27,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+header{position:fixed;top:0;left:0;right:0;width:100%;margin:0;z-index:20;background:rgba(8,13,27,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
 .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:-.04em}.logo{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#081020;font-weight:900;font-size:19px}
 nav{display:flex;gap:28px}nav a{font-size:13px;color:var(--muted);text-decoration:none;font-weight:700}nav a:hover{color:var(--cyan)}.menu{display:none;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);padding:9px 12px}
 .hero{padding:94px 0 78px;display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
@@ -111,7 +111,7 @@ body{perspective:1200px}
 <style id="phoenix-quality-upgrade">
 :root{--glass:rgba(15,26,46,.76);--edge:rgba(135,211,235,.2)}
 html{scroll-behavior:smooth;scroll-padding-top:100px}
-body{background-color:#070b16}
+body{background-color:#070b16;padding-top:76px}
 ::selection{background:#64e5ed55;color:#fff}
 #pageProgress{position:fixed;z-index:120;top:0;left:0;width:0;height:3px;background:linear-gradient(90deg,#64e5ed,#a58bff,#8af0c5);box-shadow:0 0 16px #64e5edaa}
 header{background:rgba(7,11,22,.76);border-bottom-color:#9bbce52a;box-shadow:0 12px 40px #0002}
@@ -228,7 +228,7 @@ body:before,body:after{z-index:-2}
 }
 @media(max-width:420px){#grid .card{padding-left:16px;padding-right:16px}#grid .name{font-size:27px}}
 /* Keep the top brand and navigation aligned in the header */
-header .nav{position:relative;top:-6px}
+header .nav{position:relative;top:0}
 </style>
 
 </head>
