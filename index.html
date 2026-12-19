@@ -142,7 +142,7 @@ body:before{animation:ambientDrift 16s ease-in-out infinite alternate}
     <input id="m_studentId" placeholder="Student ID"><input id="m_whatsapp" placeholder="WhatsApp number">
     <input id="m_email" type="email" placeholder="Email"><input id="m_facebook" type="url" placeholder="Facebook profile URL">
     <input id="m_linkedin" type="url" placeholder="LinkedIn profile URL">
-    <div class="photo-upload"><label for="m_photo">Profile picture (JPG, PNG, WEBP — max 5 MB)</label><input id="m_photo" type="file" accept="image/jpeg,image/png,image/webp"><img id="photoPreview" class="photo-preview" alt="Selected profile picture preview"></div>
+    <div class="photo-upload"><label for="m_photo">Profile picture (JPG, PNG, WEBP — max 10 MB)</label><input id="m_photo" type="file" accept="image/jpeg,image/png,image/webp"><img id="photoPreview" class="photo-preview" alt="Selected profile picture preview"></div>
     <div class="admin-actions" style="grid-column:1/-1"><button class="save-btn" id="saveMember" type="submit">Add member</button><button class="plain-btn" id="newMember" type="button">Clear form</button></div>
    </form>
    <h3 style="margin:24px 0 6px">Existing profiles</h3><div id="adminList"></div>
@@ -203,7 +203,7 @@ async function loadMembers(){
  if(!error && data){people=data.map(p=>({dbid:p.id,name:p.name,role:p.role||"Student",id:p.student_id||"—",wa:p.whatsapp||"",email:p.email||"",facebook:p.facebook||"",linkedin:p.linkedin||"",photo_url:p.photo_url||""}));render();}
 }
 search.addEventListener("input",render);render();
-document.getElementById("m_photo").addEventListener("change",e=>{const file=e.target.files[0],preview=document.getElementById("photoPreview");if(!file){preview.style.display=editingPhotoUrl?"block":"none";preview.src=editingPhotoUrl;return;}if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){say("Choose a JPG, PNG or WEBP image smaller than 5 MB.");e.target.value="";return;}preview.src=URL.createObjectURL(file);preview.style.display="block";});
+document.getElementById("m_photo").addEventListener("change",e=>{const file=e.target.files[0],preview=document.getElementById("photoPreview");if(!file){preview.style.display=editingPhotoUrl?"block":"none";preview.src=editingPhotoUrl;return;}if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>10*1024*1024){say("Choose a JPG, PNG or WEBP image smaller than 10 MB.");e.target.value="";return;}preview.src=URL.createObjectURL(file);preview.style.display="block";});
 
 const modal=document.getElementById("adminModal"),status=document.getElementById("adminStatus");
 const loginForm=document.getElementById("adminLogin"),editor=document.getElementById("memberEditor");
@@ -260,7 +260,7 @@ document.getElementById("memberEditorForm").addEventListener("submit",async e=>{
  e.preventDefault();if(!currentUser||!db)return;
  const row={name:document.getElementById("m_name").value.trim(),role:document.getElementById("m_role").value.trim()||"Student",student_id:document.getElementById("m_studentId").value.trim(),whatsapp:document.getElementById("m_whatsapp").value.trim(),email:document.getElementById("m_email").value.trim(),facebook:document.getElementById("m_facebook").value.trim(),linkedin:document.getElementById("m_linkedin").value.trim(),photo_url:editingPhotoUrl};
  const photoFile=document.getElementById("m_photo").files[0];
- if(photoFile){if(!["image/jpeg","image/png","image/webp"].includes(photoFile.type)||photoFile.size>5*1024*1024){say("Choose a JPG, PNG or WEBP image smaller than 5 MB.");return;}}
+ if(photoFile){if(!["image/jpeg","image/png","image/webp"].includes(photoFile.type)||photoFile.size>5*1024*1024){say("Choose a JPG, PNG or WEBP image smaller than 10 MB.");return;}}
  say("Saving member…");
  if(photoFile){const ext=photoFile.type==="image/png"?"png":photoFile.type==="image/webp"?"webp":"jpg";const path="profiles/"+crypto.randomUUID()+"."+ext;const {error:uploadError}=await db.storage.from("member-photos").upload(path,photoFile,{cacheControl:"3600",upsert:false,contentType:photoFile.type});if(uploadError){say("Photo upload failed: "+uploadError.message+". Check that the member-photos bucket and storage policies are created.");return;}row.photo_url=db.storage.from("member-photos").getPublicUrl(path).data.publicUrl;}
  const result=editingId?await db.from("members").update(row).eq("id",editingId):await db.from("members").insert(row);
