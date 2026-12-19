@@ -1083,4 +1083,55 @@ body:before{animation:phoenixAura 22s ease-in-out infinite alternate}
 })();
 </script>
 
+
+<style id="phoenix-terminal-box-3d-not-code">
+/* User clarification: animate the OUTER terminal box; keep the code itself still. */
+#home .terminal{
+ position:relative!important;
+ transform-style:preserve-3d!important;
+ transform-origin:center center!important;
+ animation:phoenixOuterBoxFloat 6s ease-in-out infinite!important;
+ will-change:transform;
+}
+#home .terminal .code{
+ animation:none!important;
+ transform:none!important;
+ transition:none!important;
+}
+#home .terminal .termhead{transform:translateZ(12px)!important}
+@keyframes phoenixOuterBoxFloat{
+ 0%,100%{transform:perspective(1400px) rotateX(2deg) rotateY(-4deg) translate3d(0,0,0)}
+ 50%{transform:perspective(1400px) rotateX(-1deg) rotateY(4deg) translate3d(0,-10px,18px)}
+}
+@media(max-width:760px){
+ #home .terminal{animation:phoenixOuterBoxFloatMobile 7s ease-in-out infinite!important}
+ @keyframes phoenixOuterBoxFloatMobile{
+  0%,100%{transform:perspective(1000px) rotateX(1deg) rotateY(-1.5deg) translateY(0)}
+  50%{transform:perspective(1000px) rotateX(-1deg) rotateY(1.5deg) translateY(-5px)}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #home .terminal{animation:none!important;transform:none!important}
+}
+</style>
+<script id="phoenix-terminal-outer-box-motion">
+(()=>{
+ const panel=document.querySelector("#home .terminal");
+ if(!panel||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const fine=matchMedia("(pointer:fine)").matches;
+ if(!fine)return;
+ panel.addEventListener("pointermove",e=>{
+  if(e.pointerType!=="mouse")return;
+  const r=panel.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  panel.style.animationPlayState="paused";
+  panel.style.transform="perspective(1400px) rotateX("+(-y*8+1)+"deg) rotateY("+(x*10)+"deg) translate3d(0,-6px,20px)";
+ });
+ panel.addEventListener("pointerleave",()=>{
+  panel.style.transform="";
+  panel.style.animationPlayState="";
+ });
+})();
+</script>
+
 </body></html>
