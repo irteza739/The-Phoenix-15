@@ -1268,7 +1268,7 @@ body>*:not(#codeRain):not(#siteCodeRain):not(#pageProgress):not(#backToTop):not(
  if(!canvas||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const ctx=canvas.getContext('2d');
  const chars='01アイウエオカキクケコ{}[]<>/\\*+-= Phoenix15';
- let width=0,height=0,columns=[],font=30,last=0;
+ let width=0,height=0,columns=[],font=17,last=0;
  function resize(){
   const dpr=Math.min(devicePixelRatio||1,2);width=innerWidth;height=innerHeight;
   canvas.width=Math.floor(width*dpr);canvas.height=Math.floor(height*dpr);
