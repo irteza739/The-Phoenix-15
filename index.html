@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070b16">
 <meta name="description" content="Meet The Phoenix-15 — a CSE student team. Explore member profiles and contact details.">
-<title>The Phoenix-15 | Meet the Batch</title>
+<title>The Phoenix-15. | Meet the Batch</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -391,15 +391,15 @@ document.getElementById("addPersonBtn")?.addEventListener("click",()=>{
 <div id="pageProgress" aria-hidden="true"></div>
 <button id="backToTop" type="button" aria-label="Back to top">↑</button>
 <header><div class="wrap nav">
-<a class="brand" href="#home"><img class="university-logo" src="university-logo.webp" alt="Gopalganj Science and Technology University logo"><span>The Phoenix-15</span></a>
-<nav id="nav"><a href="#home">Home</a><a href="#members">Member</a><a href="#about">About</a></nav>
+<a class="brand" href="#home"><img class="university-logo" src="university-logo.webp" alt="Gopalganj Science and Technology University logo"><span>The Phoenix-15.</span></a>
+<nav id="nav"><a href="#home">Home</a><a href="#members">Members</a><a href="#about">About</a></nav>
 <div style="display:flex;align-items:center;gap:10px"><button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button></div>
 </div></header>
 <main>
 <section class="wrap hero" id="home"><canvas id="codeRain" aria-hidden="true"></canvas>
 <div>
 <div class="eyebrow"><span class="dot"></span> CSE STUDENT TEAM · 2026</div>
-<h1 class="phoenix-hero-title"><span>The Phoenix-15</span></h1>
+<h1 class="phoenix-hero-title"><span>The Phoenix-15.</span></h1>
 <div class="hero-tagline">Ready To Rise<span>.</span></div>
 <p class="intro">Meet The Phoenix-15 — a team of learners growing through code, creativity, and collaboration. Get to know the people behind the name.</p>
 <div class="actions"><a class="btn primary" href="#members">Meet the Batch <span aria-hidden="true" style="margin-left:9px">↓</span></a><a class="btn secondary" href="#about">About our batch</a></div>
@@ -1619,6 +1619,9 @@ body:after{position:absolute!important;inset:0 0 auto!important;height:100%!impo
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*{animation:none!important;transition:none!important}}
 
+/* Correct final navigation labels and force About to remain visible. */
+#nav a[href="#members"]{display:inline-flex!important}
+#nav a[href="#about"]{display:inline-flex!important;visibility:visible!important;opacity:1!important}
 /* Final hero hierarchy: Ready To Rise matches the Phoenix title size. */
 #home .hero-tagline{
   display:block!important;
