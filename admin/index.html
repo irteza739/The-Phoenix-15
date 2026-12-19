@@ -385,7 +385,7 @@ body:has(#adminModal) #codeRain{
    <form id="achievementForm" class="admin-form">
     <input id="achievementTitle" placeholder="Achievement title" required>
     <input id="achievementDate" type="date" aria-label="Achievement date">
-    <div class="photo-upload" style="grid-column:1/-1"><label for="achievementPhoto">Achievement picture (JPG, PNG, WEBP — max 5 MB, optional)</label><input id="achievementPhoto" type="file" accept="image/jpeg,image/png,image/webp"><img id="achievementPhotoPreview" class="photo-preview" alt="Achievement picture preview"></div>
+    <div class="photo-upload" style="grid-column:1/-1"><label for="achievementPhoto">Achievement picture (JPG, PNG, WEBP — any size, optional)</label><input id="achievementPhoto" type="file" accept="image/jpeg,image/png,image/webp"><img id="achievementPhotoPreview" class="photo-preview" alt="Achievement picture preview"></div>
     <textarea id="achievementDescription" placeholder="Describe your batch achievement..." required style="grid-column:1/-1;min-height:90px;resize:vertical;background:#ffffff0b;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--text);font:13px Manrope"></textarea>
     <div class="admin-actions" style="grid-column:1/-1"><button class="save-btn" type="submit">Share achievement</button></div>
    </form>
@@ -507,7 +507,7 @@ async function loadAchievements(){
   say("Achievement deleted.");await loadAchievements();
  }));
 }
-document.getElementById("achievementPhoto").addEventListener("change",event=>{const file=event.target.files[0],preview=document.getElementById("achievementPhotoPreview");if(!file){preview.removeAttribute("src");preview.style.display="none";return;}if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){say("Choose a JPG, PNG or WEBP image smaller than 5 MB.");event.target.value="";preview.style.display="none";return;}preview.src=URL.createObjectURL(file);preview.style.display="block";});
+document.getElementById("achievementPhoto").addEventListener("change",event=>{const file=event.target.files[0],preview=document.getElementById("achievementPhotoPreview");if(!file){preview.removeAttribute("src");preview.style.display="none";return;}if(!["image/jpeg","image/png","image/webp"].includes(file.type)){say("Choose a JPG, PNG or WEBP image.");event.target.value="";preview.style.display="none";return;}preview.src=URL.createObjectURL(file);preview.style.display="block";});
 document.getElementById("achievementForm").addEventListener("submit",async event=>{
  event.preventDefault();
  if(!currentUser||!db){say("Please sign in as an authorized administrator first.");return;}
@@ -519,7 +519,7 @@ document.getElementById("achievementForm").addEventListener("submit",async event
  };
  const photo=document.getElementById("achievementPhoto").files[0];
  if(photo){
-  if(!["image/jpeg","image/png","image/webp"].includes(photo.type)||photo.size>5*1024*1024){say("Choose a JPG, PNG or WEBP image smaller than 5 MB.");return;}
+  if(!["image/jpeg","image/png","image/webp"].includes(photo.type)){say("Choose a JPG, PNG or WEBP image.");return;}
   say("Uploading achievement picture…");
   const ext=photo.type==="image/png"?"png":photo.type==="image/webp"?"webp":"jpg";
   const path="achievements/"+crypto.randomUUID()+"."+ext;
