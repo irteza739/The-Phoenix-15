@@ -725,4 +725,24 @@ body>header,body>main,body>footer{display:block!important;visibility:visible!imp
 main .hero,main .section,main .wrap,header .nav,footer .wrap{visibility:visible!important;opacity:1!important}
 .reveal-ready .reveal{opacity:1!important;transform:none!important}
 </style>
+
+<style id="phoenix-bottom-white-background-fix">
+/* Ensure the document canvas stays dark even below the footer and on short pages. */
+html{
+  min-height:100%!important;
+  background-color:#080d1b!important;
+  background-image:
+    radial-gradient(ellipse at 12% 5%,rgba(91,111,255,.20),transparent 38%),
+    radial-gradient(ellipse at 90% 22%,rgba(44,217,218,.13),transparent 34%),
+    radial-gradient(ellipse at 55% 95%,rgba(139,91,255,.12),transparent 42%)!important;
+  background-attachment:fixed!important;
+}
+body{
+  min-height:100vh!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  color:#f3f6ff!important;
+}
+body:before,body:after{pointer-events:none!important}
+</style>
 </body></html>
