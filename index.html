@@ -721,7 +721,7 @@ document.querySelector(".terminal")?.addEventListener("pointerleave",function(){
     speed:speed*(.72+Math.random()*.78),chars:Array.from({length},randomGlyph)};
   }
   function resize(){
-   dpr=Math.min(devicePixelRatio||1,2);
+   dpr=Math.min(devicePixelRatio||1,1.35);
    width=canvas.getBoundingClientRect().width;
    height=section.getBoundingClientRect().height;
    canvas.width=Math.max(1,Math.floor(width*dpr));
@@ -731,7 +731,7 @@ document.querySelector(".terminal")?.addEventListener("pointerleave",function(){
   }
   function draw(time){
    frame=requestAnimationFrame(draw);
-   if(time-last<32)return;
+   if(time-last<48)return;
    last=time;ctx.clearRect(0,0,width,height);
    ctx.font='bold '+font+'px "DM Mono",monospace';ctx.textBaseline='top';
    columns.forEach((stream,i)=>{
@@ -741,10 +741,10 @@ document.querySelector(".terminal")?.addEventListener("pointerleave",function(){
      if(y < -font || y > height+font)continue;
      const fade=1-n/stream.length;
      if(n===0){
-      ctx.fillStyle='rgba(100,229,237,.96)';ctx.shadowColor='#64e5ed';ctx.shadowBlur=13;
+      ctx.fillStyle='rgba(100,229,237,.96)';ctx.shadowColor='#64e5ed';ctx.shadowBlur=5;
      }else if((i*7+n*3)%100<28){
       ctx.fillStyle='rgba(165,139,255,'+Math.max(.12,fade*.76)+')';
-      ctx.shadowColor='#a58bff';ctx.shadowBlur=n<4?8:3;
+      ctx.shadowColor='#a58bff';ctx.shadowBlur=n<4?4:1;
      }else{
       ctx.fillStyle='rgba(100,229,237,'+Math.max(.12,fade*.78)+')';
       ctx.shadowColor='#64e5ed';ctx.shadowBlur=n<4?8:3;
@@ -1565,40 +1565,5 @@ body:before{animation:none!important}
  #home #codeRain,#members #membersCodeRain{display:none!important}
 }
 </style>
-<script id="phoenix-rain-performance">
-/* Reduce canvas work while preserving the same cyan/purple rain on both sections. */
-(()=> {
- const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(reduce)return;
- const canvases=['codeRain','membersCodeRain'];
- canvases.forEach(id=>{
-  const canvas=document.getElementById(id);
-  if(!canvas)return;
-  const ctx=canvas.getContext('2d');
-  let w=0,h=0,dpr=1,cols=[],raf=0,last=0;
-  const glyphs='01アイウエオカキクケコ{}[]<>/\\*+-=';
-  function resize(){
-   const section=canvas.parentElement;
-   w=section.clientWidth;h=section.clientHeight;dpr=Math.min(devicePixelRatio||1,1.35);
-   canvas.width=Math.max(1,Math.floor(w*dpr));canvas.height=Math.max(1,Math.floor(h*dpr));
-   ctx.setTransform(dpr,0,0,dpr,0,0);
-   cols=Array.from({length:Math.ceil(w/19)},()=>({y:Math.random()*-h/19,s:.55+Math.random()*.5}));
-  }
-  function draw(t){
-   raf=requestAnimationFrame(draw);if(t-last<48)return;last=t;
-   ctx.clearRect(0,0,w,h);ctx.font='13px monospace';ctx.shadowBlur=0;
-   for(let i=0;i<cols.length;i++){
-    const c=cols[i],y=c.y*19;
-    if(y>0&&y<h){
-     ctx.fillStyle=(i%5===0)?'rgba(165,139,255,.52)':'rgba(100,229,237,.55)';
-     ctx.fillText(glyphs[(Math.random()*glyphs.length)|0],i*19,y);
-    }
-    c.y+=c.s;if(c.y*19>h+40){c.y=-Math.random()*25;c.s=.55+Math.random()*.5}
-   }
-  }
-  const ro=new ResizeObserver(resize);ro.observe(canvas.parentElement);resize();raf=requestAnimationFrame(draw);
-  addEventListener('pagehide',()=>{cancelAnimationFrame(raf);ro.disconnect()},{once:true});
- });
-})();
-</script>
+
 </body></html>
