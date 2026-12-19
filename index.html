@@ -393,8 +393,8 @@ function render(){
  count.textContent=String(matches.length).padStart(2,"0")+" MEMBERS";
  document.getElementById("profileTotal").textContent=String(people.length).padStart(2,"0");
  if(!matches.length){grid.innerHTML='<div class="empty">No team members match that search.</div>';return}
- grid.innerHTML=matches.map(p=>{
-  const i=people.indexOf(p)+1,initial=(p.name.trim()[0]||"?").toUpperCase();
+ grid.innerHTML=matches.map((p,index)=>{
+  const i=index+1,initial=(p.name.trim()[0]||"?").toUpperCase();
   const phone=p.wa?'<a href="https://wa.me/'+p.wa.replace(/\\D/g,"")+'" target="_blank" rel="noopener">'+esc(p.wa)+' ↗</a>':'Not provided';
   const email=p.email?'<a href="mailto:'+encodeURIComponent(p.email)+'">'+esc(p.email)+'</a>':'Not provided';
   return '<article class="card" data-tilt><div class="cardtop"><span class="number">MEMBER '+String(i).padStart(2,"0")+'</span><span class="tag">● '+esc(p.role||"Student")+'</span></div><div class="identity"><div class="avatar '+(p.photo_url?"has-photo":"")+'">' +(p.photo_url?'<img src="'+esc(p.photo_url)+'" alt="'+esc(p.name)+' profile picture" loading="lazy">' : esc(initial))+'</div><div class="member-heading"><h3 class="name">'+esc(p.name)+'</h3><div class="role">The Phoenix-15 · '+esc(p.role||"CSE Student")+'</div></div></div><div class="details"><div class="detail"><span class="label">Name</span><span class="value">'+esc(p.name)+'</span></div><div class="detail"><span class="label">Student ID</span><span class="value">'+esc(p.id||"—")+'</span></div><div class="detail"><span class="label">WhatsApp</span><span class="value">'+phone+'</span></div><div class="detail"><span class="label">Email</span><span class="value">'+email+'</span></div><div class="detail"><span class="label">Facebook</span><span class="value">'+social(p.facebook,"Facebook")+'</span></div><div class="detail"><span class="label">LinkedIn</span><span class="value">'+social(p.linkedin,"LinkedIn")+'</span></div></div></article>'
