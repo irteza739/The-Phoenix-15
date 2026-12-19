@@ -538,19 +538,27 @@ document.getElementById("achievementForm").addEventListener("submit",async e=>{
 });
 
 async function loadMembers(){
- // Preserve the four complete original profiles and add all saved submissions.
+ // Render the built-in profiles immediately so the page never stays blank
+ // while Supabase is connecting or when its public SELECT policy is missing.
  const savedProfiles=seedPeople.filter(p=>p.name && p.id && p.id!=="—");
- if(!db){people=[...savedProfiles];render();return;}
- const {data,error}=await db.from("members").select("*").order("created_at",{ascending:true});
- if(error){
-  console.error("Phoenix-15 member loading failed:",error.message);
-  people=[...savedProfiles];render();return;
- }
- const submitted=(data||[]).map(p=>({dbid:p.id,name:p.name,role:p.role||"Student",id:p.student_id||"—",wa:p.whatsapp||"",email:p.email||"",facebook:p.facebook||"",linkedin:p.linkedin||"",photo_url:p.photo_url||""}));
- const key=p=>String(p.id&&p.id!=="—"?p.id:p.name||"").trim().toLowerCase();
- const submittedKeys=new Set(submitted.map(key));
- people=[...savedProfiles.filter(p=>!submittedKeys.has(key(p))),...submitted];
+ people=[...savedProfiles];
  render();
+ if(!db)return;
+ try{
+  const {data,error}=await db.from("members").select("*").order("created_at",{ascending:true});
+  if(error){
+   console.error("Phoenix-15 member loading failed:",error.message);
+   return; // Keep the built-in profiles visible if Supabase denies the read.
+  }
+  const submitted=(data||[]).map(p=>({dbid:p.id,name:p.name,role:p.role||"Student",id:p.student_id||"—",wa:p.whatsapp||"",email:p.email||"",facebook:p.facebook||"",linkedin:p.linkedin||"",photo_url:p.photo_url||""}));
+  const key=p=>String(p.id&&p.id!=="—"?p.id:p.name||"").trim().toLowerCase();
+  const submittedKeys=new Set(submitted.map(key));
+  people=[...savedProfiles.filter(p=>!submittedKeys.has(key(p))),...submitted];
+  render();
+ }catch(error){
+  console.error("Phoenix-15 member loading exception:",error);
+  // Built-in profiles were already rendered above.
+ }
 }
 search.addEventListener("input",render);render();
 document.getElementById("m_photo").addEventListener("change",e=>{const file=e.target.files[0],preview=document.getElementById("photoPreview");if(!file){preview.style.display=editingPhotoUrl?"block":"none";preview.src=editingPhotoUrl;return;}if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>10*1024*1024){say("Choose a JPG, PNG or WEBP image smaller than 10 MB.");e.target.value="";return;}preview.src=URL.createObjectURL(file);preview.style.display="block";});
