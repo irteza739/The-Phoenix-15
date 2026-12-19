@@ -626,30 +626,31 @@ document.querySelector(".terminal")?.addEventListener("pointerleave",function(){
 </script>
 
 <script id="phoenix-code-rain">
-/* Classic Matrix digital rain: dense green streams behind the page content. */
+/* Phoenix palette Matrix rain: soft emerald/mint green, full-width on Home. */
 (()=>{
  const configs=[
-  {sectionId:'home',canvasId:'codeRain',font:16,speed:.95},
-  {sectionId:'members',canvasId:'membersCodeRain',font:16,speed:.88}
+  {sectionId:'home',canvasId:'codeRain',font:16,speed:.88,fullWidth:true},
+  {sectionId:'members',canvasId:'membersCodeRain',font:16,speed:.82,fullWidth:false}
  ];
  const glyphs='01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン{}[]<>/\\*+-=';
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const cleanups=[];
- configs.forEach(({sectionId,canvasId,font,speed})=>{
+ configs.forEach(({sectionId,canvasId,font,speed,fullWidth})=>{
   const section=document.getElementById(sectionId),canvas=document.getElementById(canvasId);
   if(!section||!canvas)return;
   const ctx=canvas.getContext('2d',{alpha:true});
   let width=0,height=0,dpr=1,columns=[],frame=0,last=0;
   const randomGlyph=()=>glyphs[Math.floor(Math.random()*glyphs.length)];
   function makeColumn(randomStart=true){
-   const length=12+Math.floor(Math.random()*25);
-   return {y:randomStart?-(Math.random()*(height/font+length)):-(Math.random()*24),
-    length,speed:speed*(.72+Math.random()*.82),
+   const length=10+Math.floor(Math.random()*22);
+   return {y:randomStart?-(Math.random()*(height/font+length)):-(Math.random()*20),
+    length,speed:speed*(.72+Math.random()*.78),
     chars:Array.from({length},randomGlyph)};
   }
   function resize(){
    dpr=Math.min(devicePixelRatio||1,2);
-   width=section.clientWidth;height=section.offsetHeight;
+   width=canvas.getBoundingClientRect().width;
+   height=section.getBoundingClientRect().height;
    canvas.width=Math.max(1,Math.floor(width*dpr));
    canvas.height=Math.max(1,Math.floor(height*dpr));
    ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -657,7 +658,7 @@ document.querySelector(".terminal")?.addEventListener("pointerleave",function(){
   }
   function draw(time){
    frame=requestAnimationFrame(draw);
-   if(time-last<30)return;
+   if(time-last<32)return;
    last=time;ctx.clearRect(0,0,width,height);
    ctx.font='bold '+font+'px "DM Mono",monospace';ctx.textBaseline='top';
    columns.forEach((stream,i)=>{
@@ -667,20 +668,20 @@ document.querySelector(".terminal")?.addEventListener("pointerleave",function(){
      if(y < -font || y > height+font)continue;
      const fade=1-n/stream.length;
      if(n===0){
-      ctx.fillStyle='rgba(235,255,245,.98)';ctx.shadowColor='#65ffad';ctx.shadowBlur=16;
+      ctx.fillStyle='rgba(224,255,239,.92)';ctx.shadowColor='#82e9b7';ctx.shadowBlur=11;
      }else{
-      ctx.fillStyle='rgba(25,255,112,'+Math.max(.12,fade*.9)+')';
-      ctx.shadowColor='#00f36b';ctx.shadowBlur=n<5?10:3;
+      ctx.fillStyle='rgba(104,218,163,'+Math.max(.09,fade*.62)+')';
+      ctx.shadowColor='#58d99b';ctx.shadowBlur=n<4?7:2;
      }
      ctx.fillText(stream.chars[n],x,y);
-     if(Math.random()>.975)stream.chars[n]=randomGlyph();
+     if(Math.random()>.978)stream.chars[n]=randomGlyph();
     }
     ctx.shadowBlur=0;stream.y+=stream.speed;
     if(stream.y-stream.length>height/font+2)columns[i]=makeColumn(false);
    });
   }
-  const observer=new ResizeObserver(resize);observer.observe(section);resize();
-  frame=requestAnimationFrame(draw);
+  const observer=new ResizeObserver(resize);observer.observe(section);
+  observer.observe(canvas);resize();frame=requestAnimationFrame(draw);
   cleanups.push(()=>{cancelAnimationFrame(frame);observer.disconnect()});
  });
  addEventListener('pagehide',()=>cleanups.forEach(fn=>fn()),{once:true});
@@ -961,5 +962,64 @@ body:before{animation:phoenixAura 22s ease-in-out infinite alternate}
 }
 @media(prefers-reduced-motion:reduce){#home #codeRain{display:none!important}}
 </style>
+
+
+<style id="phoenix-home-rain-and-terminal-depth-fix">
+/* Full viewport Matrix rain, with Phoenix emerald green and visible side coverage. */
+#home{position:relative;isolation:isolate;overflow:visible!important}
+#home #codeRain{
+ position:absolute!important;left:50%!important;right:auto!important;top:0!important;
+ width:100vw!important;max-width:none!important;height:100%!important;
+ transform:translateX(-50%)!important;display:block!important;z-index:0!important;
+ opacity:.43!important;filter:none!important;pointer-events:none!important;
+ mask-image:linear-gradient(180deg,transparent 0%,#000 12%,#000 86%,transparent 100%)!important;
+}
+#home>div{position:relative;z-index:2!important}
+#home:before{z-index:1!important;pointer-events:none}
+#home .terminal{
+ position:relative;transform-style:preserve-3d;
+ transform:perspective(1250px) rotateY(-7deg) rotateX(3deg) translateZ(24px);
+ transform-origin:center center;
+ border:1px solid rgba(112,226,178,.38);
+ background:linear-gradient(145deg,rgba(22,39,62,.96),rgba(7,17,32,.98));
+ box-shadow:0 1px 0 rgba(255,255,255,.16) inset,
+  0 12px 0 -8px rgba(89,214,164,.20),
+  0 28px 65px rgba(0,0,0,.48),18px 24px 55px rgba(0,0,0,.22),
+  0 0 35px rgba(104,218,163,.10);
+ transition:transform .45s cubic-bezier(.2,.75,.25,1),box-shadow .45s,border-color .45s;
+}
+#home .terminal .termhead{transform:translateZ(20px);background:linear-gradient(90deg,rgba(104,218,163,.10),rgba(100,229,237,.07))}
+#home .terminal .code{position:relative;transform:translateZ(34px);text-shadow:0 1px 14px rgba(104,218,163,.10)}
+#home .terminal:hover{
+ transform:perspective(1250px) rotateY(-2deg) rotateX(1deg) translate3d(0,-7px,30px);
+ border-color:rgba(112,226,178,.62);
+ box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 35px 78px rgba(0,0,0,.52),0 0 48px rgba(104,218,163,.16);
+}
+#home .terminal .green{color:#91e6bd}
+#home .terminal .cyan{color:#82dfe2}
+#home .terminal .violet{color:#b6a6ef}
+@media(max-width:760px){
+ #home{overflow:hidden!important}
+ #home #codeRain{opacity:.30!important}
+ #home .terminal{transform:perspective(1000px) rotateY(-2deg) rotateX(1deg)!important}
+ #home .terminal .termhead,#home .terminal .code{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ #home #codeRain{display:none!important}
+ #home .terminal{transform:none!important;transition:none!important}
+}
+</style>
+<script id="phoenix-terminal-3d-hover-fix">
+(()=>{
+ const panel=document.querySelector("#home .terminal");
+ if(!panel||matchMedia("(prefers-reduced-motion: reduce)").matches||!matchMedia("(pointer:fine)").matches)return;
+ panel.addEventListener("pointermove",e=>{
+  if(e.pointerType!=="mouse")return;
+  const r=panel.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  panel.style.transform="perspective(1250px) rotateX("+(-y*7+2)+"deg) rotateY("+(x*9-3)+"deg) translate3d(0,-5px,30px)";
+ });
+ panel.addEventListener("pointerleave",()=>{panel.style.transform=""});
+})();
+</script>
 
 </body></html>
