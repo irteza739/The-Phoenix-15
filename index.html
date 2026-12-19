@@ -392,17 +392,17 @@ document.getElementById("addPersonBtn")?.addEventListener("click",()=>{
 <button id="backToTop" type="button" aria-label="Back to top">↑</button>
 <header><div class="wrap nav">
 <a class="brand" href="#home"><img class="university-logo" src="university-logo.webp" alt="Gopalganj Science and Technology University logo"><span>The Phoenix-15</span></a>
-<nav id="nav"><a href="#home">Home</a><a href="#members">Members</a></nav>
-<div style="display:flex;align-items:center;gap:10px"><a class="top-about" href="#about">About</a><button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button></div>
+<nav id="nav"><a href="#home">Home</a><a href="#members">Meet the Batch <span aria-hidden="true">↓</span></a><a href="#about">About our batch</a></nav>
+<div style="display:flex;align-items:center;gap:10px"><button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button></div>
 </div></header>
 <main>
 <section class="wrap hero" id="home"><canvas id="codeRain" aria-hidden="true"></canvas>
 <div>
 <div class="eyebrow"><span class="dot"></span> CSE STUDENT TEAM · 2026</div>
-<h1 class="phoenix-hero-title"><span>Phoenix-15</span></h1>
-<div class="hero-tagline">READY TO RISE<span>.</span></div>
+<h1 class="phoenix-hero-title"><span>The Phoenix-15 Hobby</span></h1>
+<div class="hero-tagline">Ready to Rise<span>.</span></div>
 <p class="intro">Meet The Phoenix-15 — a team of learners growing through code, creativity, and collaboration. Get to know the people behind the name.</p>
-<div class="actions"><a class="btn primary" href="#members">Meet the team</a><a class="btn secondary" href="#about">About our batch</a></div>
+<div class="actions"><a class="btn primary" href="#members">Meet the Batch <span aria-hidden="true" style="margin-left:9px">↓</span></a><a class="btn secondary" href="#about">About our batch</a></div>
 <div class="stats"><div class="stat"><strong id="profileTotal">05</strong><small>PROFILES PROVIDED</small></div><div class="stat"><strong>CSE</strong><small>FIELD OF STUDY</small></div><div class="stat"><strong>2026</strong><small>TEAM PROJECT</small></div></div>
 </div>
 <div class="terminal" aria-label="Code-themed team illustration"><div class="termhead"><i class="ball"></i><i class="ball"></i><i class="ball"></i><span class="filename">phoenix15.c</span></div>
@@ -1249,27 +1249,7 @@ body:before{animation:phoenixAura 22s ease-in-out infinite alternate}
  #home .terminal .code{font-size:10px!important;padding:16px 13px 20px!important}
 }
 </style>
-<script id="phoenix-terminal-frame-motion-enforcer">
-(()=>{
- const box=document.querySelector("#home .terminal");
- if(!box)return;
- /* Use Web Animations so earlier pointer handlers cannot cancel the frame motion. */
- if(box.__phoenixFrameAnimation)box.__phoenixFrameAnimation.cancel();
- const mobile=matchMedia("(max-width:760px)");
- const keyframes=()=>mobile.matches?[
-  {transform:"perspective(900px) translateY(0) rotateY(-1.5deg)"},
-  {transform:"perspective(900px) translateY(-7px) rotateY(1.5deg)"},
-  {transform:"perspective(900px) translateY(0) rotateY(-1.5deg)"}
- ]:[
-  {transform:"perspective(1100px) translate3d(0,0,0) rotateX(2deg) rotateY(-5deg)"},
-  {transform:"perspective(1100px) translate3d(0,-13px,24px) rotateX(-2deg) rotateY(5deg)"},
-  {transform:"perspective(1100px) translate3d(0,0,0) rotateX(2deg) rotateY(-5deg)"}
- ];
- const start=()=>{box.__phoenixFrameAnimation=box.animate(keyframes(),{duration:5200,iterations:Infinity,easing:"ease-in-out",fill:"both"})};
- start();
- mobile.addEventListener?.("change",()=>{box.__phoenixFrameAnimation?.cancel();start()});
-})();
-</script>
+
 
 
 <!-- Phoenix cyan-purple theme override -->
@@ -1337,31 +1317,8 @@ h1 span{background:linear-gradient(100deg,#abb2b9,#249695 68%,#298daf)!important
 #siteCodeRain{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:0!important;pointer-events:none!important;opacity:.38!important;display:block!important}
 body>*:not(#codeRain):not(#siteCodeRain):not(#pageProgress):not(#backToTop):not(#adminModal){position:relative;z-index:1}
 </style>
-<canvas id="siteCodeRain" aria-hidden="true"></canvas>
-<script id="phoenix-home-fullpage-rain">
-(()=>{
- const canvas=document.getElementById('siteCodeRain');
- if(!canvas||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const ctx=canvas.getContext('2d');
- const chars='01アイウエオカキクケコ{}[]<>/\\*+-= Phoenix15';
- let width=0,height=0,columns=[],font=17,last=0;
- function resize(){
-  const dpr=Math.min(devicePixelRatio||1,2);width=innerWidth;height=innerHeight;
-  canvas.width=Math.floor(width*dpr);canvas.height=Math.floor(height*dpr);
-  canvas.style.width=width+'px';canvas.style.height=height+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
-  columns=Array.from({length:Math.ceil(width/font)},()=>Math.random()*-height/font);
- }
- function draw(time){
-  requestAnimationFrame(draw);if(time-last<42)return;last=time;
-  ctx.fillStyle='rgba(8,13,27,0.085)';ctx.fillRect(0,0,width,height);ctx.font='bold '+font+'px monospace';
-  columns.forEach((y,i)=>{const ch=chars[Math.floor(Math.random()*chars.length)];const purple=Math.random()>.72;
-   ctx.fillStyle=purple?'rgba(165,139,255,.78)':'rgba(100,229,237,.78)';ctx.shadowColor=purple?'#a58bff':'#64e5ed';ctx.shadowBlur=7;ctx.fillText(ch,i*font,y*font);ctx.shadowBlur=0;
-   if(y*font>height&&Math.random()>.975)columns[i]=0;else columns[i]=y+0.82+Math.random()*.42;
-  });
- }
- addEventListener('resize',resize,{passive:true});resize();requestAnimationFrame(draw);
-})();
-</script>
+
+
 
 <!-- Phoenix hero: restore the cyan/purple reference design -->
 <style id="phoenix-hero-reference-finish">
@@ -1574,4 +1531,74 @@ document.getElementById("footerAdminLink")?.addEventListener("click",event=>{
 });
 </script>
 
+
+<style id="phoenix-user-refinement">
+/* Calm, consistent navigation and typography */
+#nav{display:flex!important;align-items:center;gap:clamp(14px,2.4vw,30px)!important}
+#nav a{font-size:12px!important;font-weight:700!important;letter-spacing:.015em!important;text-transform:none!important;color:#a9bacb!important;white-space:nowrap}
+#nav a:hover,#nav a.active{color:#64e5ed!important}
+#nav a span{display:inline-block;margin-left:5px;color:#64e5ed;font-size:14px;transition:transform .2s}
+#nav a:hover span{transform:translateY(3px)}
+.top-about{display:none!important}
+#home h1.phoenix-hero-title{white-space:normal!important;font-size:clamp(42px,6.5vw,78px)!important;letter-spacing:-.065em!important;font-weight:800!important;line-height:1.05!important;margin:25px 0 10px!important}
+#home h1.phoenix-hero-title span{font-weight:800!important;letter-spacing:inherit!important}
+#home .hero-tagline{font-size:clamp(18px,2.2vw,25px)!important;font-weight:750!important;letter-spacing:.035em!important;text-transform:none!important;color:#c6d4e4!important;margin:0 0 23px 2px!important}
+#home .hero-tagline span{color:#64e5ed!important}
+#home .terminal{transform:none!important;animation:none!important;transition:none!important;will-change:auto!important}
+#home .terminal:hover{transform:none!important}
+#home .terminal:after{display:none!important}
+.university-logo{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;mix-blend-mode:multiply!important;filter:drop-shadow(0 0 7px rgba(100,229,237,.18))!important}
+#home #codeRain{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:0!important;pointer-events:none!important;opacity:.20!important}
+#home>div{position:relative;z-index:1}
+#members #membersCodeRain{opacity:.18!important}
+#siteCodeRain{display:none!important}
+body:before{animation:none!important}
+#home .terminal,#grid .card{backface-visibility:hidden}
+@media(max-width:760px){
+ #nav{display:none!important;position:absolute!important;top:70px!important;left:0!important;right:0!important;padding:18px 22px!important;background:#0a192b!important;flex-direction:column!important;align-items:flex-start!important;gap:16px!important}
+ #nav.open{display:flex!important}
+ #home h1.phoenix-hero-title{font-size:clamp(36px,9vw,58px)!important}
+ #home .hero-tagline{font-size:17px!important}
+ #home .terminal{transform:none!important;animation:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #home #codeRain,#members #membersCodeRain{display:none!important}
+}
+</style>
+<script id="phoenix-rain-performance">
+/* Reduce canvas work while preserving the same cyan/purple rain on both sections. */
+(()=> {
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce)return;
+ const canvases=['codeRain','membersCodeRain'];
+ canvases.forEach(id=>{
+  const canvas=document.getElementById(id);
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  let w=0,h=0,dpr=1,cols=[],raf=0,last=0;
+  const glyphs='01アイウエオカキクケコ{}[]<>/\\*+-=';
+  function resize(){
+   const section=canvas.parentElement;
+   w=section.clientWidth;h=section.clientHeight;dpr=Math.min(devicePixelRatio||1,1.35);
+   canvas.width=Math.max(1,Math.floor(w*dpr));canvas.height=Math.max(1,Math.floor(h*dpr));
+   ctx.setTransform(dpr,0,0,dpr,0,0);
+   cols=Array.from({length:Math.ceil(w/19)},()=>({y:Math.random()*-h/19,s:.55+Math.random()*.5}));
+  }
+  function draw(t){
+   raf=requestAnimationFrame(draw);if(t-last<48)return;last=t;
+   ctx.clearRect(0,0,w,h);ctx.font='13px monospace';ctx.shadowBlur=0;
+   for(let i=0;i<cols.length;i++){
+    const c=cols[i],y=c.y*19;
+    if(y>0&&y<h){
+     ctx.fillStyle=(i%5===0)?'rgba(165,139,255,.52)':'rgba(100,229,237,.55)';
+     ctx.fillText(glyphs[(Math.random()*glyphs.length)|0],i*19,y);
+    }
+    c.y+=c.s;if(c.y*19>h+40){c.y=-Math.random()*25;c.s=.55+Math.random()*.5}
+   }
+  }
+  const ro=new ResizeObserver(resize);ro.observe(canvas.parentElement);resize();raf=requestAnimationFrame(draw);
+  addEventListener('pagehide',()=>{cancelAnimationFrame(raf);ro.disconnect()},{once:true});
+ });
+})();
+</script>
 </body></html>
