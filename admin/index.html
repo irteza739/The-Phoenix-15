@@ -303,8 +303,7 @@ html,body{min-height:100%;height:auto!important}
 body:has(#adminModal){overflow-y:auto!important;overflow-x:hidden!important}
 body:has(#adminModal) #adminModal{height:auto!important;min-height:100vh!important;max-height:none!important;overflow:visible!important;align-items:start!important;padding:32px 18px 60px!important}
 body:has(#adminModal) #adminModal .admin-box{max-height:none!important;overflow:visible!important;margin:0 auto!important}
-/* Hide the fixed decorative canvas on the admin page to prevent scroll streaks. */
-body:has(#adminModal) #codeRain{display:none!important}
+/* Keep code rain visible on the admin page. */
 </style>
 </head>
 <body>
@@ -603,8 +602,14 @@ document.querySelector(".terminal")?.addEventListener("pointerleave",function(){
  function draw(time){
   requestAnimationFrame(draw);
   if(time-last<42)return;last=time;
-  ctx.fillStyle='rgba(8,13,27,0.085)';
-  ctx.fillRect(0,0,width,height);
+  if(/\\/admin\\/?$/.test(location.pathname)){
+   // On the admin page, clear old glyph trails each frame so they cannot
+   // form distracting streaks while the page is scrolled.
+   ctx.clearRect(0,0,width,height);
+  }else{
+   ctx.fillStyle='rgba(8,13,27,0.085)';
+   ctx.fillRect(0,0,width,height);
+  }
   ctx.font=font+'px monospace';
   columns.forEach((y,i)=>{
    const ch=chars[Math.floor(Math.random()*chars.length)];
