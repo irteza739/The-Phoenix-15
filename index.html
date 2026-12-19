@@ -538,27 +538,28 @@ document.getElementById("achievementForm").addEventListener("submit",async e=>{
 });
 
 async function loadMembers(){
- // Render the built-in profiles immediately so the page never stays blank
- // while Supabase is connecting or when its public SELECT policy is missing.
- // Keep all five original profile cards, including the fifth entry from the supplied batch data.
- const savedProfiles=seedPeople.filter(p=>p.name);
- people=[...savedProfiles];
+ // The public Members page must show only records actually stored in Supabase.
+ // Never mix demo/seed profiles with the live database member list.
+ people=[];
  render();
- if(!db)return;
+ if(!db){
+  console.error("Phoenix-15: Supabase client is unavailable.");
+  return;
+ }
  try{
   const {data,error}=await db.from("members").select("*").order("created_at",{ascending:true});
   if(error){
    console.error("Phoenix-15 member loading failed:",error.message);
-   return; // Keep the built-in profiles visible if Supabase denies the read.
+   people=[];
+   render();
+   return;
   }
-  const submitted=(data||[]).map(p=>({dbid:p.id,name:p.name,role:p.role||"Student",id:p.student_id||"—",wa:p.whatsapp||"",email:p.email||"",facebook:p.facebook||"",linkedin:p.linkedin||"",photo_url:p.photo_url||""}));
-  const key=p=>String(p.id&&p.id!=="—"?p.id:p.name||"").trim().toLowerCase();
-  const submittedKeys=new Set(submitted.map(key));
-  people=[...savedProfiles.filter(p=>!submittedKeys.has(key(p))),...submitted];
+  people=(data||[]).map(p=>({dbid:p.id,name:p.name,role:p.role||"Student",id:p.student_id||"—",wa:p.whatsapp||"",email:p.email||"",facebook:p.facebook||"",linkedin:p.linkedin||"",photo_url:p.photo_url||""}));
   render();
  }catch(error){
   console.error("Phoenix-15 member loading exception:",error);
-  // Built-in profiles were already rendered above.
+  people=[];
+  render();
  }
 }
 search.addEventListener("input",render);render();
