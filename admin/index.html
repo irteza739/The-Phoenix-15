@@ -305,6 +305,21 @@ body:has(#adminModal) #adminModal{height:auto!important;min-height:100vh!importa
 body:has(#adminModal) #adminModal .admin-box{max-height:none!important;overflow:visible!important;margin:0 auto!important}
 /* Keep code rain visible on the admin page. */
 </style>
+
+<style id="phoenix-admin-code-rain-visible">
+/* Explicitly keep the animated Code Rain visible on the dedicated admin page. */
+body:has(#adminModal) #codeRain{
+  display:block!important;
+  visibility:visible!important;
+  opacity:.38!important;
+  position:fixed!important;
+  inset:0!important;
+  width:100vw!important;
+  height:100vh!important;
+  z-index:0!important;
+  pointer-events:none!important;
+}
+</style>
 </head>
 <body>
 <canvas id="codeRain" aria-hidden="true"></canvas>
