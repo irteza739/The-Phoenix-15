@@ -1639,6 +1639,15 @@ body:after{position:absolute!important;inset:0 0 auto!important;height:100%!impo
 /* Keep About in the top navigation and beside Meet the Batch in the hero. */
 #nav a[href="#about"]{display:inline-flex!important}
 #home .actions a[href="#about"]{display:inline-flex!important}
+
+/* Final override: an older, more-specific rule was hiding the About link. */
+header nav#nav a[href="#about"]{
+ display:inline-flex!important;
+ visibility:visible!important;
+ opacity:1!important;
+ position:relative!important;
+ pointer-events:auto!important;
+}
 </style>
 
 </body></html>
