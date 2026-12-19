@@ -311,6 +311,81 @@ nav#nav a.admin-trigger{position:relative;z-index:10000;display:inline-flex;alig
 .achievement-empty{color:var(--muted);font-size:12px}
 </style>
 
+
+<style id="phoenix-dec20-requested-design">
+:root{--bg:#070b16!important}
+html,body{background:#070b16!important}
+body:before{
+ background:
+  radial-gradient(ellipse 58% 54% at 7% 4%,rgba(35,77,145,.34),transparent 70%),
+  radial-gradient(ellipse 48% 45% at 8% 100%,rgba(35,190,170,.19),transparent 72%),
+  radial-gradient(ellipse 44% 40% at 96% 4%,rgba(104,91,190,.16),transparent 72%),
+  #070b16!important;
+ animation:none!important
+}
+body:after{opacity:0!important;display:none!important}
+header{background:rgba(7,11,22,.84)!important;border-bottom:1px solid rgba(100,229,237,.12)!important;backdrop-filter:blur(18px)}
+.university-logo{display:none!important}
+.brand{gap:0!important}
+.brand span{color:#64e5ed!important;font-size:16px!important;font-weight:800!important;letter-spacing:-.035em!important}
+nav#nav a[href="#about"]{display:none!important}
+.addperson{
+ display:inline-flex;align-items:center;justify-content:center;
+ border:1px solid rgba(100,229,237,.35);border-radius:999px;
+ padding:10px 18px;background:rgba(100,229,237,.08);color:#dffbff;
+ font:700 12px Manrope,sans-serif;cursor:pointer;transition:.2s
+}
+.addperson:hover{background:rgba(100,229,237,.16);border-color:#64e5ed;transform:translateY(-1px)}
+#home{grid-template-columns:minmax(0,1fr) minmax(0,.92fr)!important;gap:60px!important}
+#home .eyebrow,#home .stats,#home .btn.secondary{display:none!important}
+#home h1{
+ color:#f4f7fb!important;font-size:clamp(58px,8.2vw,100px)!important;
+ line-height:.99!important;letter-spacing:-.065em!important;font-weight:800!important;
+ margin:0 0 25px!important;filter:none!important;text-shadow:none!important
+}
+#home h1 b{
+ font-weight:800!important;
+ background:linear-gradient(100deg,#2dd4bf 0%,#38bdf8 58%,#5b6fff 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important
+}
+#home .intro{max-width:480px!important;color:#a1aec2!important;font-size:16px!important;line-height:1.8!important}
+#home .actions{display:flex!important;justify-content:flex-start!important}
+#home .btn.primary{
+ border-radius:999px!important;padding:13px 25px!important;
+ background:linear-gradient(110deg,#2dd4bf,#38bdf8)!important;
+ color:#06111d!important;font:700 12px 'DM Mono',monospace!important;
+ box-shadow:0 10px 30px rgba(45,212,191,.2)!important
+}
+#home .terminal{
+ transform:none!important;animation:none!important;transition:none!important;
+ border:1px solid rgba(100,229,237,.2)!important;border-radius:16px!important;
+ background:#0d1117!important;box-shadow:0 0 34px rgba(100,229,237,.09)!important;
+ backdrop-filter:none!important;perspective:none!important;transform-style:flat!important
+}
+#home .terminal:before,#home .terminal:after{display:none!important}
+#home .termhead{transform:none!important;background:#0d1117!important;border-bottom:1px solid rgba(255,255,255,.08)!important}
+#home .code{transform:none!important;animation:none!important;text-shadow:none!important}
+#home #codeRain,#siteCodeRain{display:none!important;visibility:hidden!important;opacity:0!important}
+@media(max-width:760px){
+ #home{grid-template-columns:1fr!important;gap:34px!important}
+ #home h1{font-size:clamp(54px,12vw,72px)!important}
+ #home .terminal{transform:none!important}
+}
+@media(max-width:520px){
+ .addperson{padding:8px 12px;font-size:11px}
+ .brand span{font-size:14px!important}
+}
+</style>
+<script id="phoenix-add-person-open-panel">
+document.getElementById("addPersonBtn")?.addEventListener("click",()=>{
+ if(typeof openAdminPanel==="function")openAdminPanel();
+ else{
+  const modal=document.getElementById("adminModal");
+  if(modal){modal.classList.add("show");document.body.style.overflow="hidden";}
+ }
+});
+</script>
+
 </head>
 <body>
 <div id="pageProgress" aria-hidden="true"></div>
@@ -318,15 +393,15 @@ nav#nav a.admin-trigger{position:relative;z-index:10000;display:inline-flex;alig
 <header><div class="wrap nav">
 <a class="brand" href="#home"><img class="university-logo" src="university-logo.webp" alt="Gopalganj Science and Technology University logo"><span>The Phoenix-15</span></a>
 <nav id="nav"><a href="#home">Home</a><a href="#members">Members</a><a href="#about">About</a></nav>
-<div style="display:flex;align-items:center;gap:10px"><button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button></div>
+<div style="display:flex;align-items:center;gap:10px"><button class="addperson" id="addPersonBtn" type="button">+ Add person</button><button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button></div>
 </div></header>
 <main>
 <section class="wrap hero" id="home"><canvas id="codeRain" aria-hidden="true"></canvas>
 <div>
 <div class="eyebrow"><span class="dot"></span> CSE STUDENT TEAM · 2026</div>
-<h1><span class="team-name">The Phoenix-15.</span><br><span>Ready to rise.</span></h1>
+<h1>The<br>Phoenix<b>-15.</b></h1>
 <p class="intro">Meet The Phoenix-15 — a team of learners growing through code, creativity, and collaboration. Get to know the people behind the name.</p>
-<div class="actions"><a class="btn primary" href="#members">Meet the batch <span aria-hidden="true"> ↗</span></a><a class="btn secondary" href="#about">About our batch</a></div>
+<div class="actions"><a class="btn primary" href="#members">Meet the team</a><a class="btn secondary" href="#about">About our batch</a></div>
 <div class="stats"><div class="stat"><strong id="profileTotal">05</strong><small>PROFILES PROVIDED</small></div><div class="stat"><strong>CSE</strong><small>FIELD OF STUDY</small></div><div class="stat"><strong>2026</strong><small>TEAM PROJECT</small></div></div>
 </div>
 <div class="terminal" aria-label="Code-themed team illustration"><div class="termhead"><i class="ball"></i><i class="ball"></i><i class="ball"></i><span class="filename">phoenix15.c</span></div>
