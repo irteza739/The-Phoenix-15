@@ -114,6 +114,11 @@ body{perspective:1200px}
 @media(max-width:760px){.hero{perspective:none}.hero h1,.hero .eyebrow,.hero .intro,.hero .actions,.hero .stats{transform:none}.terminal{transform:none!important}.card{transform:none!important}.card:hover{transform:translateY(-4px)!important}}
 @media(prefers-reduced-motion:reduce){.card,.value,.terminal{transition:none!important;transform:none!important}}
 </style>
+<style id="phoenix-code-rain-visibility-fix">
+#codeRain{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:2!important;display:block!important;pointer-events:none!important;opacity:.20!important}
+header,main,footer{position:relative;z-index:3}
+.admin-modal{z-index:100!important}
+</style>
 </head>
 <body>
 <canvas id="codeRain" aria-hidden="true"></canvas>
