@@ -52,6 +52,7 @@ footer{border-top:1px solid var(--line);padding:27px 0 35px;color:var(--muted);f
 .admin-modal.show{display:grid}.admin-box{width:min(620px,100%);max-height:90vh;overflow:auto;background:#101a2d;border:1px solid #64e5ed55;border-radius:22px;padding:24px;box-shadow:0 30px 100px #000b}
 .admin-box h2{font-size:26px;margin:0 0 8px}.admin-box p{color:var(--muted);font-size:13px}
 .admin-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.admin-form input{width:100%;min-width:0;background:#ffffff0b;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--text);font:13px Manrope}.admin-form input:focus{outline:1px solid var(--cyan)}
+.photo-upload{grid-column:1/-1;display:grid;gap:9px;padding:13px;border:1px dashed #64e5ed66;border-radius:13px;background:#64e5ed08}.photo-upload label{font-size:12px;color:var(--cyan);font-weight:800}.photo-upload input{padding:9px}.photo-preview{width:88px;height:88px;object-fit:cover;border-radius:18px;border:1px solid #64e5ed66;display:none}.avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit}.avatar.has-photo{padding:0;overflow:hidden}
 .admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.admin-actions button,.admin-row button{border:0;border-radius:10px;padding:11px 15px;font-weight:800;cursor:pointer}.save-btn{background:var(--cyan);color:#06111d}.plain-btn{background:#ffffff12;color:var(--text);border:1px solid var(--line)!important}.danger-btn{background:#ff777e20;color:#ff9ca1}
 .admin-status{padding:11px 13px;border:1px solid var(--line);border-radius:10px;margin-top:14px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
 .admin-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
@@ -141,6 +142,7 @@ body:before{animation:ambientDrift 16s ease-in-out infinite alternate}
     <input id="m_studentId" placeholder="Student ID"><input id="m_whatsapp" placeholder="WhatsApp number">
     <input id="m_email" type="email" placeholder="Email"><input id="m_facebook" type="url" placeholder="Facebook profile URL">
     <input id="m_linkedin" type="url" placeholder="LinkedIn profile URL">
+    <div class="photo-upload"><label for="m_photo">Profile picture (JPG, PNG, WEBP — max 5 MB)</label><input id="m_photo" type="file" accept="image/jpeg,image/png,image/webp"><img id="photoPreview" class="photo-preview" alt="Selected profile picture preview"></div>
     <div class="admin-actions" style="grid-column:1/-1"><button class="save-btn" id="saveMember" type="submit">Add member</button><button class="plain-btn" id="newMember" type="button">Clear form</button></div>
    </form>
    <h3 style="margin:24px 0 6px">Existing profiles</h3><div id="adminList"></div>
@@ -167,7 +169,7 @@ const seedPeople = [
  {name:"Sadia Islam",role:"Student",id:"2021-0173",wa:"+8801611000004",email:"sadia@example.com",facebook:"https://www.facebook.com/",linkedin:"https://www.linkedin.com/"},
  {name:"New person",role:"Student",id:"—",wa:"",email:"",facebook:"",linkedin:""}
 ];
-let people = [...seedPeople], editingId = null, currentUser = null;
+let people = [...seedPeople], editingId = null, currentUser = null, editingPhotoUrl = "";
 const grid=document.getElementById("grid"),search=document.getElementById("search"),count=document.getElementById("count");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function social(url,label){return url&&url!=="https://www.facebook.com/"&&url!=="https://www.linkedin.com/"?'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+label+' ↗</a>':'Not provided'}
@@ -181,7 +183,7 @@ function render(){
   const i=people.indexOf(p)+1,initials=p.name.split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase();
   const phone=p.wa?'<a href="https://wa.me/'+p.wa.replace(/\D/g,"")+'" target="_blank" rel="noopener">'+esc(p.wa)+' ↗</a>':'Not provided';
   const email=p.email?'<a href="mailto:'+encodeURIComponent(p.email)+'">'+esc(p.email)+'</a>':'Not provided';
-  return '<article class="card" data-tilt><div class="cardtop"><span class="number">MEMBER / '+String(i).padStart(2,"0")+'</span><span class="tag">● '+esc(p.role||"Student")+'</span></div><div class="identity"><div class="avatar">'+esc(initials)+'</div><div><h3 class="name">'+esc(p.name)+'</h3><div class="role">The Phoenix-15 · CSE</div></div></div><div class="details"><div class="detail"><span class="label">Name</span><span class="value">'+esc(p.name)+'</span></div><div class="detail"><span class="label">Student ID</span><span class="value">'+esc(p.id||"—")+'</span></div><div class="detail"><span class="label">WhatsApp</span><span class="value">'+phone+'</span></div><div class="detail"><span class="label">Email</span><span class="value">'+email+'</span></div><div class="detail"><span class="label">Facebook</span><span class="value">'+social(p.facebook,"Facebook")+'</span></div><div class="detail"><span class="label">LinkedIn</span><span class="value">'+social(p.linkedin,"LinkedIn")+'</span></div></div></article>'
+  return '<article class="card" data-tilt><div class="cardtop"><span class="number">MEMBER / '+String(i).padStart(2,"0")+'</span><span class="tag">● '+esc(p.role||"Student")+'</span></div><div class="identity"><div class="avatar '+(p.photo_url?"has-photo":"")+'">' +(p.photo_url?'<img src="'+esc(p.photo_url)+'" alt="'+esc(p.name)+' profile picture" loading="lazy">' : esc(initials))+'</div><div><h3 class="name">'+esc(p.name)+'</h3><div class="role">The Phoenix-15 · CSE</div></div></div><div class="details"><div class="detail"><span class="label">Name</span><span class="value">'+esc(p.name)+'</span></div><div class="detail"><span class="label">Student ID</span><span class="value">'+esc(p.id||"—")+'</span></div><div class="detail"><span class="label">WhatsApp</span><span class="value">'+phone+'</span></div><div class="detail"><span class="label">Email</span><span class="value">'+email+'</span></div><div class="detail"><span class="label">Facebook</span><span class="value">'+social(p.facebook,"Facebook")+'</span></div><div class="detail"><span class="label">LinkedIn</span><span class="value">'+social(p.linkedin,"LinkedIn")+'</span></div></div></article>'
  }).join("");
  attachTilt();
 }
@@ -198,9 +200,10 @@ function attachTilt(){
 async function loadMembers(){
  if(!db)return;
  const {data,error}=await db.from("members").select("*").order("created_at",{ascending:true});
- if(!error && data){people=data.map(p=>({dbid:p.id,name:p.name,role:p.role||"Student",id:p.student_id||"—",wa:p.whatsapp||"",email:p.email||"",facebook:p.facebook||"",linkedin:p.linkedin||""}));render();}
+ if(!error && data){people=data.map(p=>({dbid:p.id,name:p.name,role:p.role||"Student",id:p.student_id||"—",wa:p.whatsapp||"",email:p.email||"",facebook:p.facebook||"",linkedin:p.linkedin||"",photo_url:p.photo_url||""}));render();}
 }
 search.addEventListener("input",render);render();
+document.getElementById("m_photo").addEventListener("change",e=>{const file=e.target.files[0],preview=document.getElementById("photoPreview");if(!file){preview.style.display=editingPhotoUrl?"block":"none";preview.src=editingPhotoUrl;return;}if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){say("Choose a JPG, PNG or WEBP image smaller than 5 MB.");e.target.value="";return;}preview.src=URL.createObjectURL(file);preview.style.display="block";});
 
 const modal=document.getElementById("adminModal"),status=document.getElementById("adminStatus");
 const loginForm=document.getElementById("adminLogin"),editor=document.getElementById("memberEditor");
@@ -243,21 +246,26 @@ async function refreshAdminList(){
 }
 function editMember(p){
  editingId=p.id;
- const fields={name:p.name,role:p.role,studentId:p.student_id,whatsapp:p.whatsapp,email:p.email,facebook:p.facebook,linkedin:p.linkedin};
+ editingPhotoUrl=p.photo_url||"";const fields={name:p.name,role:p.role,studentId:p.student_id,whatsapp:p.whatsapp,email:p.email,facebook:p.facebook,linkedin:p.linkedin};
+ const preview=document.getElementById("photoPreview");preview.src=editingPhotoUrl;preview.style.display=editingPhotoUrl?"block":"none";
  Object.entries(fields).forEach(([k,v])=>document.getElementById("m_"+k).value=v||"");
  document.getElementById("saveMember").textContent="Update member";
 }
 document.getElementById("newMember").addEventListener("click",()=>{
- editingId=null;["name","role","studentId","whatsapp","email","facebook","linkedin"].forEach(k=>document.getElementById("m_"+k).value="");
+ editingId=null;editingPhotoUrl="";["name","role","studentId","whatsapp","email","facebook","linkedin"].forEach(k=>document.getElementById("m_"+k).value="");
+ document.getElementById("m_photo").value="";document.getElementById("photoPreview").removeAttribute("src");document.getElementById("photoPreview").style.display="none";
  document.getElementById("saveMember").textContent="Add member";
 });
 document.getElementById("memberEditorForm").addEventListener("submit",async e=>{
  e.preventDefault();if(!currentUser||!db)return;
- const row={name:document.getElementById("m_name").value.trim(),role:document.getElementById("m_role").value.trim()||"Student",student_id:document.getElementById("m_studentId").value.trim(),whatsapp:document.getElementById("m_whatsapp").value.trim(),email:document.getElementById("m_email").value.trim(),facebook:document.getElementById("m_facebook").value.trim(),linkedin:document.getElementById("m_linkedin").value.trim()};
+ const row={name:document.getElementById("m_name").value.trim(),role:document.getElementById("m_role").value.trim()||"Student",student_id:document.getElementById("m_studentId").value.trim(),whatsapp:document.getElementById("m_whatsapp").value.trim(),email:document.getElementById("m_email").value.trim(),facebook:document.getElementById("m_facebook").value.trim(),linkedin:document.getElementById("m_linkedin").value.trim(),photo_url:editingPhotoUrl};
+ const photoFile=document.getElementById("m_photo").files[0];
+ if(photoFile){if(!["image/jpeg","image/png","image/webp"].includes(photoFile.type)||photoFile.size>5*1024*1024){say("Choose a JPG, PNG or WEBP image smaller than 5 MB.");return;}}
  say("Saving member…");
+ if(photoFile){const ext=photoFile.type==="image/png"?"png":photoFile.type==="image/webp"?"webp":"jpg";const path="profiles/"+crypto.randomUUID()+"."+ext;const {error:uploadError}=await db.storage.from("member-photos").upload(path,photoFile,{cacheControl:"3600",upsert:false,contentType:photoFile.type});if(uploadError){say("Photo upload failed: "+uploadError.message+". Check that the member-photos bucket and storage policies are created.");return;}row.photo_url=db.storage.from("member-photos").getPublicUrl(path).data.publicUrl;}
  const result=editingId?await db.from("members").update(row).eq("id",editingId):await db.from("members").insert(row);
  if(result.error){say("Save failed: "+result.error.message);return;}
- editingId=null;e.target.reset();document.getElementById("saveMember").textContent="Add member";
+ editingId=null;editingPhotoUrl="";e.target.reset();document.getElementById("photoPreview").removeAttribute("src");document.getElementById("photoPreview").style.display="none";document.getElementById("saveMember").textContent="Add member";
  say("Member saved successfully.");await refreshAdminList();await loadMembers();
 });
 async function deleteMember(id){
