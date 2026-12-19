@@ -635,4 +635,33 @@ document.addEventListener("DOMContentLoaded",()=>{
 }
 </style>
 
+
+<script id="phoenix-anchor-navigation-fix">
+/* Reliable in-page navigation with a fixed-header offset. */
+(()=>{
+  const destinations = {
+    "#members": document.getElementById("members"),
+    "#about": document.getElementById("about"),
+    "#home": document.getElementById("home")
+  };
+  document.addEventListener("click", event => {
+    const link = event.target.closest('a[href="#members"],a[href="#about"],a[href="#home"]');
+    if (!link) return;
+    const hash = link.getAttribute("href");
+    const target = destinations[hash];
+    if (!target) return;
+    event.preventDefault();
+    const nav = document.getElementById("nav");
+    const menu = document.getElementById("menu");
+    nav?.classList.remove("open");
+    menu?.setAttribute("aria-expanded","false");
+    history.replaceState(null, "", hash);
+    requestAnimationFrame(() => {
+      const top = target.getBoundingClientRect().top + window.scrollY - 88;
+      window.scrollTo({top: Math.max(0, top), behavior: "smooth"});
+    });
+  }, true);
+})();
+</script>
+
 </body></html>
