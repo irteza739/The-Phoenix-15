@@ -1774,4 +1774,37 @@ header nav#nav a[href="#about"]{
 })();
 </script>
 
+
+
+<style id="phoenix-home-rain-visible-final">
+/* Make Home Matrix rain clearly visible like Meet the Batch. */
+#home{
+ position:relative!important;
+ isolation:isolate!important;
+ overflow:hidden!important;
+}
+#home #codeRain{
+ display:block!important;
+ visibility:visible!important;
+ position:absolute!important;
+ inset:0!important;
+ width:100%!important;
+ height:100%!important;
+ z-index:0!important;
+ opacity:.58!important;
+ filter:none!important;
+ pointer-events:none!important;
+}
+#home>div{
+ position:relative!important;
+ z-index:2!important;
+}
+@media(max-width:760px){
+ #home #codeRain{opacity:.48!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #home #codeRain{display:none!important}
+}
+</style>
+
 </body></html>
