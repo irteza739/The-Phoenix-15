@@ -384,10 +384,12 @@ const seedPeople = [
 let people = [...seedPeople], editingId = null, currentUser = null, editingPhotoUrl = "";
 const grid=document.getElementById("grid"),search=document.getElementById("search"),count=document.getElementById("count");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const idCollator=new Intl.Collator("en",{numeric:true,sensitivity:"base"});
+function compareStudentIds(a,b){const x=String(a.id||"").trim(),y=String(b.id||"").trim();if(!x||x==="—")return 1;if(!y||y==="—")return -1;return idCollator.compare(x,y)}
 function social(url,label){return url&&url!=="https://www.facebook.com/"&&url!=="https://www.linkedin.com/"?'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+label+' ↗</a>':'Not provided'}
 function render(){
  const q=search.value.trim().toLowerCase();
- const matches=people.filter(p=>(p.name+" "+p.id).toLowerCase().includes(q));
+ const matches=people.filter(p=>(p.name+" "+p.id).toLowerCase().includes(q)).slice().sort(compareStudentIds);
  count.textContent=String(matches.length).padStart(2,"0")+" MEMBERS";
  document.getElementById("profileTotal").textContent=String(people.length).padStart(2,"0");
  if(!matches.length){grid.innerHTML='<div class="empty">No team members match that search.</div>';return}
@@ -457,7 +459,7 @@ async function refreshAdminList(){
  if(!allowed){await db.auth.signOut();currentUser=null;showAdminState();say("Access denied: administrator permission is required.");return;}
  const {data,error}=await db.from("members").select("*").order("created_at",{ascending:true});
  if(error){say("Could not load members: "+error.message);return;}
- adminList.innerHTML=(data||[]).map(p=>`<div class="admin-row"><span>${esc(p.name)} · ${esc(p.student_id||"—")}</span><div><button class="plain-btn" data-edit="${p.id}">Edit</button><button class="danger-btn" data-delete="${p.id}">Delete</button></div></div>`).join("")||"<p>No members yet. Add your first member above.</p>";
+ adminList.innerHTML=(data||[]).slice().sort((a,b)=>idCollator.compare(String(a.student_id||"~"),String(b.student_id||"~"))).map(p=>`<div class="admin-row"><span>${esc(p.name)} · ${esc(p.student_id||"—")}</span><div><button class="plain-btn" data-edit="${p.id}">Edit</button><button class="danger-btn" data-delete="${p.id}">Delete</button></div></div>`).join("")||"<p>No members yet. Add your first member above.</p>";
  adminList.querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>editMember((data||[]).find(p=>p.id===b.dataset.edit))));
  adminList.querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>deleteMember(b.dataset.delete)));
 }
