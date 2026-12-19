@@ -193,6 +193,42 @@ body:before,body:after{z-index:-2}
  .card .details{grid-column:1;grid-row:3}
 }
 </style>
+
+<style id="phoenix-reference-card-design">
+/* Reference-inspired wide member profile cards */
+#grid.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;max-width:1100px;margin:0 auto}
+#grid .card{position:relative;display:grid;grid-template-columns:minmax(200px,340px) minmax(0,1fr);align-items:center;gap:40px;padding:58px 40px 40px;border:1px solid rgba(125,180,255,.22);border-radius:28px;background:linear-gradient(135deg,rgba(20,36,66,.97),rgba(9,18,36,.98));box-shadow:0 18px 55px rgba(0,0,0,.34),0 0 32px rgba(65,190,230,.08);overflow:hidden}
+#grid .card:before{content:"";position:absolute;inset:-1px auto auto -1px;width:48%;height:100%;border-radius:inherit;background:linear-gradient(135deg,rgba(100,229,237,.10),transparent 72%);pointer-events:none}
+#grid .card:after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.035);border-radius:inherit;pointer-events:none}
+#grid .cardtop{position:absolute;top:18px;left:24px;right:24px;z-index:2;margin:0;transform:none;display:flex;justify-content:flex-start}
+#grid .number{display:inline-flex;align-items:center;padding:7px 13px;border:1px solid rgba(100,229,237,.34);border-radius:8px;background:rgba(100,229,237,.08);color:#75edf0;font:11px 'DM Mono',monospace;letter-spacing:.13em}
+#grid .tag{display:none}
+#grid .identity{grid-column:1;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;gap:20px;min-width:0;margin:0;transform:translateZ(18px)}
+#grid .avatar{width:100%;max-width:340px;height:auto;aspect-ratio:1/1.25;display:grid;place-items:center;border-radius:26px;padding:5px;background:linear-gradient(145deg,#64e5ed,#8e83ff 58%,#64e5ed);border:0;color:#eafcff;font-size:clamp(64px,9vw,110px);font-weight:800;box-shadow:0 15px 38px rgba(0,0,0,.34),0 0 32px rgba(100,229,237,.18);overflow:hidden}
+#grid .avatar:not(.has-photo){background:linear-gradient(145deg,rgba(100,229,237,.2),rgba(142,131,255,.24));border:1px solid rgba(100,229,237,.42)}
+#grid .avatar img{width:100%;height:100%;object-fit:cover;border-radius:22px}
+#grid .member-heading{min-width:0}
+#grid .name{font-size:clamp(27px,3.2vw,40px);line-height:1.15;letter-spacing:-.055em;overflow-wrap:anywhere}
+#grid .role{font:12px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#9baecb;margin-top:10px}
+#grid .details{grid-column:2;grid-row:1;align-self:center;display:grid;gap:10px;margin:0;padding:0;border:0;transform:translateZ(18px)}
+#grid .detail{display:grid;grid-template-columns:170px minmax(0,1fr);align-items:center;gap:14px;padding:16px 18px;border:1px solid rgba(140,180,225,.13);border-radius:14px;background:rgba(255,255,255,.025);font-size:14px;transition:background .2s,border-color .2s,transform .2s}
+#grid .detail:hover{background:rgba(100,229,237,.055);border-color:rgba(100,229,237,.35);transform:translateX(4px)}
+#grid .detail .label{font:11px 'DM Mono',monospace;letter-spacing:.12em;color:#8ea4c4;text-transform:uppercase}
+#grid .detail .value{min-width:0;color:#e9f1ff;font-size:15px;overflow-wrap:anywhere}
+#grid .detail a{color:#70e8ed;text-decoration:none;border-bottom:1px solid rgba(100,229,237,.4)}
+#grid .detail a:hover{color:#b3fbff}
+#grid .card .identity,#grid .card .details,#grid .card .cardtop{position:relative;z-index:1}
+@media(max-width:760px){
+ #grid .card{grid-template-columns:minmax(0,1fr);gap:24px;padding:58px 22px 24px}
+ #grid .identity{grid-column:1;grid-row:auto;align-items:center;text-align:center}
+ #grid .avatar{max-width:240px;aspect-ratio:1/1}
+ #grid .details{grid-column:1;grid-row:auto;width:100%}
+ #grid .detail{grid-template-columns:1fr;gap:5px;padding:13px 15px}
+ #grid .detail:hover{transform:translateY(-2px)}
+}
+@media(max-width:420px){#grid .card{padding-left:16px;padding-right:16px}#grid .name{font-size:27px}}
+</style>
+
 </head>
 <body>
 <canvas id="codeRain" aria-hidden="true"></canvas>
@@ -297,10 +333,10 @@ function render(){
  document.getElementById("profileTotal").textContent=String(people.length).padStart(2,"0");
  if(!matches.length){grid.innerHTML='<div class="empty">No team members match that search.</div>';return}
  grid.innerHTML=matches.map(p=>{
-  const i=people.indexOf(p)+1,initials=p.name.split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase();
-  const phone=p.wa?'<a href="https://wa.me/'+p.wa.replace(/\D/g,"")+'" target="_blank" rel="noopener">'+esc(p.wa)+' ↗</a>':'Not provided';
+  const i=people.indexOf(p)+1,initial=(p.name.trim()[0]||"?").toUpperCase();
+  const phone=p.wa?'<a href="https://wa.me/'+p.wa.replace(/\\D/g,"")+'" target="_blank" rel="noopener">'+esc(p.wa)+' ↗</a>':'Not provided';
   const email=p.email?'<a href="mailto:'+encodeURIComponent(p.email)+'">'+esc(p.email)+'</a>':'Not provided';
-  return '<article class="card" data-tilt><div class="cardtop"><span class="number">MEMBER / '+String(i).padStart(2,"0")+'</span><span class="tag">● '+esc(p.role||"Student")+'</span></div><div class="identity"><div class="avatar '+(p.photo_url?"has-photo":"")+'">' +(p.photo_url?'<img src="'+esc(p.photo_url)+'" alt="'+esc(p.name)+' profile picture" loading="lazy">' : esc(initials))+'</div><div><h3 class="name">'+esc(p.name)+'</h3><div class="role">The Phoenix-15 · CSE</div></div></div><div class="details"><div class="detail"><span class="label">Name</span><span class="value">'+esc(p.name)+'</span></div><div class="detail"><span class="label">Student ID</span><span class="value">'+esc(p.id||"—")+'</span></div><div class="detail"><span class="label">WhatsApp</span><span class="value">'+phone+'</span></div><div class="detail"><span class="label">Email</span><span class="value">'+email+'</span></div><div class="detail"><span class="label">Facebook</span><span class="value">'+social(p.facebook,"Facebook")+'</span></div><div class="detail"><span class="label">LinkedIn</span><span class="value">'+social(p.linkedin,"LinkedIn")+'</span></div></div></article>'
+  return '<article class="card" data-tilt><div class="cardtop"><span class="number">MEMBER '+String(i).padStart(2,"0")+'</span><span class="tag">● '+esc(p.role||"Student")+'</span></div><div class="identity"><div class="avatar '+(p.photo_url?"has-photo":"")+'">' +(p.photo_url?'<img src="'+esc(p.photo_url)+'" alt="'+esc(p.name)+' profile picture" loading="lazy">' : esc(initial))+'</div><div class="member-heading"><h3 class="name">'+esc(p.name)+'</h3><div class="role">The Phoenix-15 · '+esc(p.role||"CSE Student")+'</div></div></div><div class="details"><div class="detail"><span class="label">Name</span><span class="value">'+esc(p.name)+'</span></div><div class="detail"><span class="label">Student ID</span><span class="value">'+esc(p.id||"—")+'</span></div><div class="detail"><span class="label">WhatsApp</span><span class="value">'+phone+'</span></div><div class="detail"><span class="label">Email</span><span class="value">'+email+'</span></div><div class="detail"><span class="label">Facebook</span><span class="value">'+social(p.facebook,"Facebook")+'</span></div><div class="detail"><span class="label">LinkedIn</span><span class="value">'+social(p.linkedin,"LinkedIn")+'</span></div></div></article>'
  }).join("");
  attachTilt();
 }
