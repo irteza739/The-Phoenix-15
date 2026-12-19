@@ -285,6 +285,14 @@ body{padding-top:64px!important}
 }
 </style>
 
+
+<style id="phoenix-admin-page-fallback">
+/* Keep the login visible on the dedicated /admin/ route even if an earlier script fails. */
+body:has(#adminModal) .admin-modal{display:grid!important;z-index:9999}
+body:has(#adminModal) #adminModal{visibility:visible!important;opacity:1!important}
+body:has(#adminModal) #adminModal .admin-box{display:block!important}
+</style>
+
 </head>
 <body>
 <canvas id="codeRain" aria-hidden="true"></canvas>
