@@ -85,6 +85,10 @@ body:before{animation:ambientDrift 16s ease-in-out infinite alternate}
 body{perspective:1200px}
 .hero{perspective:1800px;transform-style:preserve-3d}
 .hero>div:first-child{transform-style:preserve-3d}
+/* Keep hero copy and its action buttons above decorative 3D layers. */
+.hero>div:first-child{transform:none!important;transform-style:flat;position:relative;z-index:5}
+.hero .actions{position:relative;z-index:10;transform:none!important}
+.hero .actions .btn{position:relative;z-index:11;pointer-events:auto}
 .hero .eyebrow{box-shadow:0 8px 30px #64e5ed16,inset 0 1px #ffffff20;transform:translateZ(28px)}
 .hero h1{filter:drop-shadow(0 12px 22px #0008);transform:translateZ(48px)}
 .hero .intro,.hero .actions,.hero .stats{transform:translateZ(25px)}
@@ -175,7 +179,7 @@ footer{background:linear-gradient(180deg,transparent,#080e1b80);padding-top:35px
 .card .details{grid-column:2;grid-row:2;align-self:stretch;margin:0;border-top:1px solid var(--line)}
 .card .detail{grid-template-columns:112px minmax(0,1fr);padding:14px 0}
 #codeRain{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.28}
-body>*:not(#codeRain){position:relative;z-index:1}
+body>*:not(#codeRain):not(#pageProgress):not(#backToTop):not(#adminModal){position:relative;z-index:1}
 body:before,body:after{z-index:-2}
 @media(max-width:760px){
  .grid{grid-template-columns:1fr;max-width:650px}
@@ -664,23 +668,6 @@ document.querySelector(".terminal")?.addEventListener("pointerleave",function(){
  resize();requestAnimationFrame(draw);
 })();
 </script>
-<script>
-document.addEventListener("DOMContentLoaded",()=>{
- document.querySelectorAll('a[href="#members"]').forEach(link=>{
-  link.addEventListener("click",event=>{
-   const target=document.getElementById("members");
-   if(target){event.preventDefault();history.replaceState(null,"","#members");target.scrollIntoView({behavior:"smooth",block:"start"});}
-  });
- });
- document.querySelectorAll('a[href="#about"]').forEach(link=>{
-  link.addEventListener("click",event=>{
-   const target=document.getElementById("about");
-   if(target){event.preventDefault();history.replaceState(null,"","#about");target.scrollIntoView({behavior:"smooth",block:"start"});}
-  });
- });
-});
-</script>
-
 <style id="phoenix-member-card-rain-fix">
 /* Let the existing code-rain animation show through member cards without
    sacrificing readable text or profile photos. */
