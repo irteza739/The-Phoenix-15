@@ -682,6 +682,30 @@ document.querySelector(".terminal")?.addEventListener("pointerleave",function(){
 #grid .card:before{
   background:linear-gradient(135deg,rgba(100,229,237,.07),transparent 72%);
 }
+/* Show Matrix rain in the gutters to the LEFT and RIGHT of member cards. */
+@media(min-width:761px){
+  #codeRain{
+    z-index:2 !important;
+    opacity:.78 !important;
+    -webkit-mask-image:linear-gradient(to right,
+      #000 0,
+      #000 calc(50% - 570px),
+      transparent calc(50% - 500px),
+      transparent calc(50% + 500px),
+      #000 calc(50% + 570px),
+      #000 100%);
+    mask-image:linear-gradient(to right,
+      #000 0,
+      #000 calc(50% - 570px),
+      transparent calc(50% - 500px),
+      transparent calc(50% + 500px),
+      #000 calc(50% + 570px),
+      #000 100%);
+  }
+}
+@media(max-width:760px){
+  #codeRain{z-index:0 !important;opacity:.35 !important}
+}
 </style>
 
 
