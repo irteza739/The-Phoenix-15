@@ -284,6 +284,10 @@ body{padding-top:64px!important}
 }
 </style>
 
+<style id="phoenix-admin-link-fix">
+header,.nav,nav#nav{position:relative;z-index:9999}
+nav#nav a.admin-trigger{position:relative;z-index:10000;display:inline-flex;align-items:center;justify-content:center;pointer-events:auto;touch-action:manipulation}
+</style>
 </head>
 <body>
 <canvas id="codeRain" aria-hidden="true"></canvas>
@@ -491,6 +495,7 @@ if(db){db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||n
 const menu=document.getElementById("menu"),nav=document.getElementById("nav");
 menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open))});
 nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false")}));
+document.querySelector("a.admin-trigger")?.addEventListener("click",e=>{e.preventDefault();window.location.href="/The-Phoenix-15/admin/?v=6";});
 </script>
 
 <script id="phoenix-3d-motion">
