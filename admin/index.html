@@ -617,7 +617,7 @@ document.querySelector(".terminal")?.addEventListener("pointerleave",function(){
  function draw(time){
   requestAnimationFrame(draw);
   if(time-last<42)return;last=time;
-  if(/\\/admin\\/?$/.test(location.pathname)){
+  if(/\/admin\/?$/.test(location.pathname)){
    // On the admin page, clear old glyph trails each frame so they cannot
    // form distracting streaks while the page is scrolled.
    ctx.clearRect(0,0,width,height);
