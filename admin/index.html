@@ -293,6 +293,11 @@ body:has(#adminModal) #adminModal{visibility:visible!important;opacity:1!importa
 body:has(#adminModal) #adminModal .admin-box{display:block!important}
 </style>
 
+<style id="phoenix-admin-route-layout">
+body:has(#adminModal)>header,body:has(#adminModal)>main,body:has(#adminModal)>footer{display:none!important}
+body:has(#adminModal) #adminModal{position:relative!important;inset:auto!important;min-height:100vh!important;padding:24px!important;background:transparent!important;backdrop-filter:none!important;display:grid!important}
+body:has(#adminModal) #adminModal .admin-box{width:min(680px,100%)!important;max-height:none!important;margin:auto!important}
+</style>
 </head>
 <body>
 <canvas id="codeRain" aria-hidden="true"></canvas>
@@ -341,7 +346,7 @@ body:has(#adminModal) #adminModal .admin-box{display:block!important}
 <div class="values"><div class="value"><div class="icon">⌘</div><div><b>Curiosity</b><span>Keep asking, exploring, and learning.</span></div></div><div class="value"><div class="icon">✦</div><div><b>Creativity</b><span>Turn ideas into useful things.</span></div></div><div class="value"><div class="icon">↗</div><div><b>Collaboration</b><span>Make progress by building together.</span></div></div></div>
 </div></section>
 </main>
-<div class="admin-modal" id="adminModal" role="dialog" aria-modal="true" aria-label="Administrator panel">
+<div class="admin-modal show" id="adminModal" style="display:grid" role="dialog" aria-modal="true" aria-label="Administrator panel">
  <div class="admin-box">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2>Administrator Panel</h2><button class="plain-btn" id="closeAdmin" type="button">✕</button></div>
   <p>Private member management for The Phoenix-15. Only the authorized admin account can add, edit or delete profiles.</p>
@@ -428,8 +433,8 @@ const modal=document.getElementById("adminModal"),status=document.getElementById
 const loginForm=document.getElementById("adminLogin"),editor=document.getElementById("memberEditor");
 const adminList=document.getElementById("adminList");
 function say(message){status.textContent=message}
-function openModal(){modal.classList.add("show");document.body.style.overflow="hidden"}
-function closeModal(){modal.classList.remove("show");document.body.style.overflow=""}
+function openModal(){modal.style.display="grid";modal.classList.add("show");document.body.style.overflow="hidden"}
+function closeModal(){modal.classList.remove("show");modal.style.display="none";document.body.style.overflow=""}
 async function openAdminPanel(){
  openModal();
  if(!supabaseReady){say("Admin backend is not configured yet. Set your Supabase URL and anon key in index.html, then complete SUPABASE_SETUP.sql. Until then, editing is disabled.");return;}
