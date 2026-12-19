@@ -1258,7 +1258,7 @@ h1 span{background:linear-gradient(100deg,#abb2b9,#249695 68%,#298daf)!important
 
 <style id="phoenix-home-fullpage-rain">
 /* Match the dedicated admin page: full-screen cyan and purple code rain. */
-#siteCodeRain{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:0!important;pointer-events:none!important;opacity:.62!important;display:block!important}
+#siteCodeRain{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:0!important;pointer-events:none!important;opacity:.38!important;display:block!important}
 body>*:not(#codeRain):not(#siteCodeRain):not(#pageProgress):not(#backToTop):not(#adminModal){position:relative;z-index:1}
 </style>
 <canvas id="siteCodeRain" aria-hidden="true"></canvas>
@@ -1268,7 +1268,7 @@ body>*:not(#codeRain):not(#siteCodeRain):not(#pageProgress):not(#backToTop):not(
  if(!canvas||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const ctx=canvas.getContext('2d');
  const chars='01アイウエオカキクケコ{}[]<>/\\*+-= Phoenix15';
- let width=0,height=0,columns=[],font=21,last=0;
+ let width=0,height=0,columns=[],font=30,last=0;
  function resize(){
   const dpr=Math.min(devicePixelRatio||1,2);width=innerWidth;height=innerHeight;
   canvas.width=Math.floor(width*dpr);canvas.height=Math.floor(height*dpr);
