@@ -320,7 +320,7 @@ body:has(#adminModal) #codeRain{
   pointer-events:none!important;
 }
 </style>
-</head>
+<style id="phoenix-admin-rain-depth">body:has(#adminModal) #codeRain{display:block!important;visibility:visible!important;opacity:.52!important;position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:0!important;pointer-events:none!important;mix-blend-mode:screen}body:has(#adminModal) #adminModal{z-index:2!important}body:has(#adminModal) #adminModal .admin-box{position:relative;z-index:2;background:rgba(16,26,45,.88)!important;backdrop-filter:blur(15px) saturate(135%);box-shadow:0 28px 100px rgba(0,0,0,.52),0 0 45px rgba(100,229,237,.09)}</style></head>
 <body>
 <canvas id="codeRain" aria-hidden="true"></canvas>
 <div id="pageProgress" aria-hidden="true"></div>
@@ -599,44 +599,74 @@ document.querySelector(".terminal")?.addEventListener("pointerleave",function(){
 </script>
 
 <script id="phoenix-code-rain">
-(()=> {
+(()=>{
  const canvas=document.getElementById('codeRain');
- if(!canvas || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const ctx=canvas.getContext('2d');
- const chars='01アイウエオカキクケコ{}[]<>/\\*+-= Phoenix15';
- let width=0,height=0,columns=[],font=14,last=0;
+ if(!canvas)return;
+ const ctx=canvas.getContext('2d',{alpha:true});
+ if(!ctx)return;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const chars='01アイウエオカキクケコ{}[]<>/\\*+-= PHOENIX15';
+ let width=0,height=0,dpr=1,streams=[],last=0,raf=0;
+ let pointerX=0,pointerY=0,targetX=0,targetY=0;
+ const fontBase=15;
  function resize(){
-  const dpr=Math.min(devicePixelRatio||1,2);
+  dpr=Math.min(devicePixelRatio||1,2);
   width=innerWidth;height=innerHeight;
   canvas.width=Math.floor(width*dpr);canvas.height=Math.floor(height*dpr);
   canvas.style.width=width+'px';canvas.style.height=height+'px';
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  const count=Math.ceil(width/font);
-  columns=Array.from({length:count},()=>Math.random()*-height/font);
- }
- function draw(time){
-  requestAnimationFrame(draw);
-  if(time-last<42)return;last=time;
-  if(/\/admin\/?$/.test(location.pathname)){
-   // On the admin page, clear old glyph trails each frame so they cannot
-   // form distracting streaks while the page is scrolled.
-   ctx.clearRect(0,0,width,height);
-  }else{
-   ctx.fillStyle='rgba(8,13,27,0.085)';
-   ctx.fillRect(0,0,width,height);
-  }
-  ctx.font=font+'px monospace';
-  columns.forEach((y,i)=>{
-   const ch=chars[Math.floor(Math.random()*chars.length)];
-   const purple=Math.random()>.72;
-   ctx.fillStyle=purple?'rgba(165,139,255,.9)':'rgba(100,229,237,.9)';
-   ctx.fillText(ch,i*font,y*font);
-   if(y*font>height && Math.random()>.975)columns[i]=0;
-   else columns[i]=y+0.72+Math.random()*.35;
+  const count=Math.ceil(width/(fontBase*1.45));
+  streams=Array.from({length:count},(_,i)=>{
+   const depth=.48+Math.random()*.72;
+   return {x:i*width/count+Math.random()*8,y:Math.random()*-height/fontBase,
+    depth,speed:(.34+Math.random()*.55)*depth,
+    length:7+Math.floor(Math.random()*17),hue:Math.random()>.72?'violet':'cyan'};
   });
  }
+ function draw(time){
+  raf=requestAnimationFrame(draw);
+  if(!reduce&&time-last<32)return;
+  last=time;
+  pointerX+=(targetX-pointerX)*.045;
+  pointerY+=(targetY-pointerY)*.045;
+  ctx.fillStyle='rgba(8,13,27,.105)';
+  ctx.fillRect(0,0,width,height);
+  streams.forEach(stream=>{
+   const size=fontBase*stream.depth;
+   const x=stream.x+pointerX*(1-stream.depth)*22;
+   const y=stream.y*size+pointerY*(1-stream.depth)*10;
+   ctx.font=size+'px monospace';
+   ctx.textBaseline='top';
+   const alpha=.28+stream.depth*.55;
+   const cyan=stream.hue==='cyan';
+   ctx.shadowBlur=stream.depth>.85?12:5;
+   ctx.shadowColor=cyan?'rgba(100,229,237,.65)':'rgba(165,139,255,.65)';
+   for(let k=stream.length;k>=0;k--){
+    const yy=y-k*size*1.22;
+    if(yy<-size||yy>height+size)continue;
+    const fade=1-k/(stream.length+1);
+    ctx.globalAlpha=alpha*fade*fade;
+    ctx.fillStyle=cyan?'#64e5ed':'#b39aff';
+    ctx.fillText(chars[Math.floor(Math.random()*chars.length)],x,yy);
+   }
+   ctx.globalAlpha=1;ctx.shadowBlur=0;
+   stream.y+=stream.speed;
+   if(stream.y*size>height+stream.length*size){
+    stream.y=-Math.random()*stream.length;
+    stream.speed=(.34+Math.random()*.55)*stream.depth;
+   }
+  });
+  ctx.globalAlpha=1;ctx.shadowBlur=0;
+ }
  addEventListener('resize',resize,{passive:true});
- resize();requestAnimationFrame(draw);
+ addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse')return;
+  targetX=(e.clientX/innerWidth-.5)*2;
+  targetY=(e.clientY/innerHeight-.5)*2;
+ },{passive:true});
+ resize();
+ if(reduce){draw(0);cancelAnimationFrame(raf);}
+ else raf=requestAnimationFrame(draw);
 })();
 </script>
 </body></html>
