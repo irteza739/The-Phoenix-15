@@ -428,7 +428,7 @@ async function openAdminPanel(){
 const openAdminButton=document.getElementById("openAdmin");
 if(openAdminButton)openAdminButton.addEventListener("click",openAdminPanel);
 // The dedicated /admin/ page opens the secure admin login automatically.
-if(/\\/admin\\/?$/.test(location.pathname))openAdminPanel();
+if(/\/admin\/?$/.test(location.pathname))openAdminPanel();
 document.getElementById("closeAdmin").addEventListener("click",closeModal);
 modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
 function showAdminState(){
