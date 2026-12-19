@@ -313,7 +313,6 @@ nav#nav a.admin-trigger{position:relative;z-index:10000;display:inline-flex;alig
 
 </head>
 <body>
-<canvas id="codeRain" aria-hidden="true"></canvas>
 <div id="pageProgress" aria-hidden="true"></div>
 <button id="backToTop" type="button" aria-label="Back to top">↑</button>
 <header><div class="wrap nav">
@@ -322,7 +321,7 @@ nav#nav a.admin-trigger{position:relative;z-index:10000;display:inline-flex;alig
 <div style="display:flex;align-items:center;gap:10px"><button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button></div>
 </div></header>
 <main>
-<section class="wrap hero" id="home">
+<section class="wrap hero" id="home"><canvas id="codeRain" aria-hidden="true"></canvas>
 <div>
 <div class="eyebrow"><span class="dot"></span> CSE STUDENT TEAM · 2026</div>
 <h1><span class="team-name">The Phoenix-15.</span><br><span>Ready to rise.</span></h1>
@@ -430,7 +429,7 @@ function render(){
   const i=index+1,initial=(p.name.trim()[0]||"?").toUpperCase();
   const phone=p.wa?'<a href="https://wa.me/'+p.wa.replace(/\\D/g,"")+'" target="_blank" rel="noopener">'+esc(p.wa)+' ↗</a>':'Not provided';
   const email=p.email?'<a href="mailto:'+encodeURIComponent(p.email)+'">'+esc(p.email)+'</a>':'Not provided';
-  return '<article class="card" data-tilt><canvas class="card-rain" aria-hidden="true"></canvas><div class="cardtop"><span class="number">MEMBER '+String(i).padStart(2,"0")+'</span><span class="tag">● '+esc(p.role||"Student")+'</span></div><div class="identity"><div class="avatar '+(p.photo_url?"has-photo":"")+'">' +(p.photo_url?'<img src="'+esc(p.photo_url)+'" alt="'+esc(p.name)+' profile picture" loading="lazy">' : esc(initial))+'</div><div class="member-heading"><h3 class="name">'+esc(p.name)+'</h3><div class="role">The Phoenix-15 · '+esc(p.role||"CSE Student")+'</div></div></div><div class="details"><div class="detail"><span class="label">Name</span><span class="value">'+esc(p.name)+'</span></div><div class="detail"><span class="label">Student ID</span><span class="value">'+esc(p.id||"—")+'</span></div><div class="detail"><span class="label">WhatsApp</span><span class="value">'+phone+'</span></div><div class="detail"><span class="label">Email</span><span class="value">'+email+'</span></div><div class="detail"><span class="label">Facebook</span><span class="value">'+social(p.facebook,"Facebook")+'</span></div><div class="detail"><span class="label">LinkedIn</span><span class="value">'+social(p.linkedin,"LinkedIn")+'</span></div></div></article>'
+  return '<article class="card" data-tilt><div class="cardtop"><span class="number">MEMBER '+String(i).padStart(2,"0")+'</span><span class="tag">● '+esc(p.role||"Student")+'</span></div><div class="identity"><div class="avatar '+(p.photo_url?"has-photo":"")+'">' +(p.photo_url?'<img src="'+esc(p.photo_url)+'" alt="'+esc(p.name)+' profile picture" loading="lazy">' : esc(initial))+'</div><div class="member-heading"><h3 class="name">'+esc(p.name)+'</h3><div class="role">The Phoenix-15 · '+esc(p.role||"CSE Student")+'</div></div></div><div class="details"><div class="detail"><span class="label">Name</span><span class="value">'+esc(p.name)+'</span></div><div class="detail"><span class="label">Student ID</span><span class="value">'+esc(p.id||"—")+'</span></div><div class="detail"><span class="label">WhatsApp</span><span class="value">'+phone+'</span></div><div class="detail"><span class="label">Email</span><span class="value">'+email+'</span></div><div class="detail"><span class="label">Facebook</span><span class="value">'+social(p.facebook,"Facebook")+'</span></div><div class="detail"><span class="label">LinkedIn</span><span class="value">'+social(p.linkedin,"LinkedIn")+'</span></div></div></article>'
  }).join("");
  attachTilt();
  attachCardRain();
@@ -446,29 +445,6 @@ function attachTilt(){
  });
 }
 
-function attachCardRain(){
- document.querySelectorAll("#grid .card-rain").forEach(canvas=>{
-  if(canvas.dataset.running)return;
-  canvas.dataset.running="1";
-  const ctx=canvas.getContext("2d"),chars="01{}[]<>/\\*+-=PHOENIX";
-  let w=0,h=0,cols=[],font=13;
-  function size(){
-   const r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
-   w=r.width;h=r.height;canvas.width=Math.max(1,Math.floor(w*dpr));canvas.height=Math.max(1,Math.floor(h*dpr));
-   ctx.setTransform(dpr,0,0,dpr,0,0);cols=Array.from({length:Math.ceil(w/font)},()=>Math.random()*-h/font);
-  }
-  size();new ResizeObserver(size).observe(canvas);
-  canvas._rainFrame=()=>{
-   ctx.fillStyle="rgba(7,13,27,.16)";ctx.fillRect(0,0,w,h);ctx.font=font+"px monospace";
-   cols.forEach((y,i)=>{ctx.fillStyle=Math.random()>.78?"rgba(165,139,255,.9)":"rgba(100,229,237,.9)";ctx.fillText(chars[Math.floor(Math.random()*chars.length)],i*font,y*font);cols[i]=y*font>h&&Math.random()>.96?0:y+.55+Math.random()*.45;});
-  };
- });
-}
-(function cardRainLoop(){
- requestAnimationFrame(cardRainLoop);
- if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
- document.querySelectorAll("#grid .card-rain").forEach(c=>c._rainFrame&&c._rainFrame());
-})();
 async function loadAchievements(){
  const feed=document.getElementById("achievementFeed");if(!feed||!db)return;
  const {data,error}=await db.from("achievements").select("*").order("created_at",{ascending:false});
@@ -642,40 +618,55 @@ document.querySelector(".terminal")?.addEventListener("pointerleave",function(){
 </script>
 
 <script id="phoenix-code-rain">
-/* Matrix rain is drawn only in the empty background of the Members section. */
+/* Matching Matrix rain in Home and in the open background around member cards. */
 (()=>{
- const section=document.getElementById('members');
- const canvas=document.getElementById('membersCodeRain');
- if(!section || !canvas || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const ctx=canvas.getContext('2d');
- const chars='01アイウエオカキクケコ{}[]<>/\\*+-= Phoenix15';
- let width=0,height=0,columns=[],font=15,last=0,frame=0;
- function resize(){
-  const dpr=Math.min(devicePixelRatio||1,2);
-  width=section.clientWidth;height=section.offsetHeight;
-  canvas.width=Math.max(1,Math.floor(width*dpr));
-  canvas.height=Math.max(1,Math.floor(height*dpr));
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  columns=Array.from({length:Math.ceil(width/font)},()=>Math.random()*-height/font);
- }
- function draw(time){
+ const configs=[
+  {sectionId:'home',canvasId:'codeRain',font:15,opacity:.76},
+  {sectionId:'members',canvasId:'membersCodeRain',font:15,opacity:.76}
+ ];
+ const chars='01アイウエオカキクケコ{}[]<>/\\*+-= PHOENIX15';
+ const cleanups=[];
+ configs.forEach(({sectionId,canvasId,font,opacity})=>{
+  const section=document.getElementById(sectionId);
+  const canvas=document.getElementById(canvasId);
+  if(!section||!canvas)return;
+  const ctx=canvas.getContext('2d');
+  let width=0,height=0,columns=[],last=0,frame=0,dpr=1;
+  function resize(){
+   dpr=Math.min(devicePixelRatio||1,2);
+   const rect=section.getBoundingClientRect();
+   width=section.clientWidth;
+   height=section.offsetHeight;
+   canvas.width=Math.max(1,Math.floor(width*dpr));
+   canvas.height=Math.max(1,Math.floor(height*dpr));
+   ctx.setTransform(dpr,0,0,dpr,0,0);
+   columns=Array.from({length:Math.ceil(width/font)},()=>Math.random()*-height/font);
+  }
+  function draw(time){
+   frame=requestAnimationFrame(draw);
+   if(time-last<42)return;
+   last=time;
+   ctx.clearRect(0,0,width,height);
+   ctx.font=font+'px "DM Mono",monospace';
+   columns.forEach((y,i)=>{
+    const ch=chars[Math.floor(Math.random()*chars.length)];
+    const head=Math.random()>.94;
+    ctx.fillStyle=head?'rgba(190,255,240,'+opacity+')':'rgba(70,220,190,'+(opacity*.72)+')';
+    ctx.shadowColor='rgba(55,255,190,.45)';
+    ctx.shadowBlur=head?10:3;
+    ctx.fillText(ch,i*font,y*font);
+    ctx.shadowBlur=0;
+    if(y*font>height&&Math.random()>.975)columns[i]=0;
+    else columns[i]=y+.48+Math.random()*.42;
+   });
+  }
+  const observer=new ResizeObserver(resize);
+  observer.observe(section);
+  resize();
   frame=requestAnimationFrame(draw);
-  if(time-last<48)return;last=time;
-  ctx.clearRect(0,0,width,height);
-  ctx.font=font+'px monospace';
-  columns.forEach((y,i)=>{
-   const ch=chars[Math.floor(Math.random()*chars.length)];
-   ctx.fillStyle=Math.random()>.76?'rgba(165,139,255,.78)':'rgba(100,229,237,.78)';
-   ctx.fillText(ch,i*font,y*font);
-   if(y*font>height && Math.random()>.97)columns[i]=0;
-   else columns[i]=y+.55+Math.random()*.35;
-  });
- }
- const observer=new ResizeObserver(resize);
- observer.observe(section);
- resize();
- frame=requestAnimationFrame(draw);
- addEventListener('pagehide',()=>{cancelAnimationFrame(frame);observer.disconnect()},{once:true});
+  cleanups.push(()=>{cancelAnimationFrame(frame);observer.disconnect()});
+ });
+ addEventListener('pagehide',()=>cleanups.forEach(fn=>fn()),{once:true});
 })();
 </script>
 <style id="phoenix-member-card-rain-fix">
@@ -766,5 +757,24 @@ html{
 }
 body{min-height:100vh!important;background:transparent!important}
 main,.section,footer{background-color:transparent!important}
+</style>
+
+<style id="phoenix-matrix-home-and-members">
+/* Home and Members share the same Matrix-style code rain. */
+#home,#members{position:relative;isolation:isolate;overflow:hidden}
+#home #codeRain,#members #membersCodeRain{
+ position:absolute;inset:0;width:100%;height:100%;
+ display:block!important;z-index:0;pointer-events:none;opacity:.72;
+}
+#home>div,#members>.wrap{position:relative;z-index:1}
+#grid .card{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:linear-gradient(135deg,rgba(20,36,66,.97),rgba(9,18,36,.98))!important;
+ -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+#grid .card-rain{display:none!important}
+@media(prefers-reduced-motion:reduce){
+ #home #codeRain,#members #membersCodeRain{display:none!important}
+}
 </style>
 </body></html>
