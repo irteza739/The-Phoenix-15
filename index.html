@@ -408,7 +408,9 @@ function attachTilt(){
 async function loadMembers(){
  if(!db)return;
  const {data,error}=await db.from("members").select("*").order("created_at",{ascending:true});
- if(!error && data){people=data.map(p=>({dbid:p.id,name:p.name,role:p.role||"Student",id:p.student_id||"—",wa:p.whatsapp||"",email:p.email||"",facebook:p.facebook||"",linkedin:p.linkedin||"",photo_url:p.photo_url||""}));render();}
+ if(!error && data && data.length){people=data.map(p=>({dbid:p.id,name:p.name,role:p.role||"Student",id:p.student_id||"—",wa:p.whatsapp||"",email:p.email||"",facebook:p.facebook||"",linkedin:p.linkedin||"",photo_url:p.photo_url||""}));render();}
+ else if(!error && (!data || data.length===0)){people=[...seedPeople];render();}
+ else if(error){console.error("Phoenix-15 member loading failed:",error.message);people=[...seedPeople];render();}
 }
 search.addEventListener("input",render);render();
 document.getElementById("m_photo").addEventListener("change",e=>{const file=e.target.files[0],preview=document.getElementById("photoPreview");if(!file){preview.style.display=editingPhotoUrl?"block":"none";preview.src=editingPhotoUrl;return;}if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>10*1024*1024){say("Choose a JPG, PNG or WEBP image smaller than 10 MB.");e.target.value="";return;}preview.src=URL.createObjectURL(file);preview.style.display="block";});
