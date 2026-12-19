@@ -618,51 +618,68 @@ document.querySelector(".terminal")?.addEventListener("pointerleave",function(){
 </script>
 
 <script id="phoenix-code-rain">
-/* Matching Matrix rain in Home and in the open background around member cards. */
+/* Classic Matrix rain: many simultaneous falling streams with glowing trails. */
 (()=>{
  const configs=[
-  {sectionId:'home',canvasId:'codeRain',font:15,opacity:.76},
-  {sectionId:'members',canvasId:'membersCodeRain',font:15,opacity:.76}
+  {sectionId:'home',canvasId:'codeRain',font:16,speed:.92,streams:1},
+  {sectionId:'members',canvasId:'membersCodeRain',font:16,speed:.82,streams:1}
  ];
- const chars='01アイウエオカキクケコ{}[]<>/\\*+-= PHOENIX15';
+ const glyphs='01アイウエオカキクケコサシスセソタチツテトナニヌネノ{}[]<>/\\*+-=';
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduced)return;
  const cleanups=[];
- configs.forEach(({sectionId,canvasId,font,opacity})=>{
+ configs.forEach(({sectionId,canvasId,font,speed})=>{
   const section=document.getElementById(sectionId);
   const canvas=document.getElementById(canvasId);
   if(!section||!canvas)return;
-  const ctx=canvas.getContext('2d');
-  let width=0,height=0,columns=[],last=0,frame=0,dpr=1;
+  const ctx=canvas.getContext('2d',{alpha:true});
+  let width=0,height=0,dpr=1,columns=[],frame=0,last=0;
+  function makeColumn(randomStart=true){
+   const length=8+Math.floor(Math.random()*20);
+   return {y:randomStart?-(Math.random()*height/font):-(Math.random()*30),
+    length,speed:speed*(.65+Math.random()*.9),chars:Array.from({length},()=>glyphs[Math.floor(Math.random()*glyphs.length)])};
+  }
   function resize(){
    dpr=Math.min(devicePixelRatio||1,2);
-   const rect=section.getBoundingClientRect();
-   width=section.clientWidth;
-   height=section.offsetHeight;
+   width=section.clientWidth;height=section.offsetHeight;
    canvas.width=Math.max(1,Math.floor(width*dpr));
    canvas.height=Math.max(1,Math.floor(height*dpr));
    ctx.setTransform(dpr,0,0,dpr,0,0);
-   columns=Array.from({length:Math.ceil(width/font)},()=>Math.random()*-height/font);
+   const count=Math.ceil(width/font);
+   columns=Array.from({length:count},()=>makeColumn(true));
   }
   function draw(time){
    frame=requestAnimationFrame(draw);
-   if(time-last<42)return;
+   if(time-last<32)return;
    last=time;
    ctx.clearRect(0,0,width,height);
-   ctx.font=font+'px "DM Mono",monospace';
-   columns.forEach((y,i)=>{
-    const ch=chars[Math.floor(Math.random()*chars.length)];
-    const head=Math.random()>.94;
-    ctx.fillStyle=head?'rgba(190,255,240,'+opacity+')':'rgba(70,220,190,'+(opacity*.72)+')';
-    ctx.shadowColor='rgba(55,255,190,.45)';
-    ctx.shadowBlur=head?10:3;
-    ctx.fillText(ch,i*font,y*font);
+   ctx.font='bold '+font+'px "DM Mono",monospace';
+   ctx.textBaseline='top';
+   columns.forEach((stream,i)=>{
+    const x=i*font;
+    for(let n=0;n<stream.length;n++){
+     const y=(stream.y-n)*font;
+     if(y < -font || y > height+font)continue;
+     const fade=1-n/stream.length;
+     if(n===0){
+      ctx.fillStyle='rgba(225,255,245,.98)';
+      ctx.shadowColor='#62ffbd';ctx.shadowBlur=14;
+     }else{
+      const alpha=Math.max(.08,fade*.82);
+      ctx.fillStyle='rgba(35,255,130,'+alpha+')';
+      ctx.shadowColor='#00e879';ctx.shadowBlur= n<4?8:2;
+     }
+     const ch=stream.chars[n]||glyphs[Math.floor(Math.random()*glyphs.length)];
+     ctx.fillText(ch,x,y);
+     if(Math.random()>.985)stream.chars[n]=glyphs[Math.floor(Math.random()*glyphs.length)];
+    }
     ctx.shadowBlur=0;
-    if(y*font>height&&Math.random()>.975)columns[i]=0;
-    else columns[i]=y+.48+Math.random()*.42;
+    stream.y+=stream.speed;
+    if(stream.y-stream.length>height/font+2)columns[i]=makeColumn(false);
    });
   }
   const observer=new ResizeObserver(resize);
-  observer.observe(section);
-  resize();
+  observer.observe(section);resize();
   frame=requestAnimationFrame(draw);
   cleanups.push(()=>{cancelAnimationFrame(frame);observer.disconnect()});
  });
@@ -775,6 +792,47 @@ main,.section,footer{background-color:transparent!important}
 #grid .card-rain{display:none!important}
 @media(prefers-reduced-motion:reduce){
  #home #codeRain,#members #membersCodeRain{display:none!important}
+}
+</style>
+
+<style id="phoenix-classic-matrix-premium-3d">
+/* Classic multi-column Matrix streams, consistent across Home and Members. */
+#home,#members{position:relative;isolation:isolate;overflow:hidden}
+#home #codeRain,#members #membersCodeRain{
+ display:block!important;position:absolute;inset:0;width:100%;height:100%;
+ z-index:0;pointer-events:none;opacity:.88;
+}
+#home>.wrap,#members>.wrap{position:relative;z-index:2}
+#home #codeRain{z-index:0}
+#grid .card{
+ transform-style:preserve-3d;
+ background:linear-gradient(145deg,rgba(17,34,59,.985),rgba(7,17,33,.99))!important;
+ border:1px solid rgba(115,220,205,.27);
+ box-shadow:0 1px 0 rgba(255,255,255,.12) inset,
+   0 2px 0 rgba(0,0,0,.5),0 16px 36px rgba(0,0,0,.42),
+   0 30px 70px rgba(0,0,0,.24);
+ transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s,box-shadow .28s;
+}
+#grid .card:hover{
+ border-color:rgba(87,255,174,.58);
+ box-shadow:0 1px 0 rgba(255,255,255,.17) inset,
+   0 3px 0 rgba(0,0,0,.45),0 25px 52px rgba(0,0,0,.52),
+   0 0 24px rgba(32,230,143,.12);
+}
+#grid .card:after{content:"";position:absolute;inset:0;border-radius:inherit;
+ pointer-events:none;z-index:0;
+ background:linear-gradient(125deg,rgba(255,255,255,.10),transparent 32%,transparent 72%,rgba(73,235,180,.06))}
+#grid .card>*{position:relative;z-index:1}
+#grid .card .identity,#grid .card .details,#grid .card .cardtop{transform:translateZ(22px)}
+#grid .card .avatar{box-shadow:0 12px 26px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.22)}
+.terminal{transform-style:preserve-3d;filter:drop-shadow(0 28px 32px rgba(0,0,0,.3))}
+@media(max-width:760px){
+ #home #codeRain,#members #membersCodeRain{opacity:.62}
+ #grid .card .identity,#grid .card .details,#grid .card .cardtop{transform:translateZ(8px)}
+}
+@media(prefers-reduced-motion:reduce){
+ #home #codeRain,#members #membersCodeRain{display:none!important}
+ #grid .card{transition:none}
 }
 </style>
 </body></html>
