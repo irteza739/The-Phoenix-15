@@ -1918,4 +1918,22 @@ header nav#nav a[href="#about"]{
 #memberEditor>h3{color:var(--cyan)}
 @keyframes achievementReveal{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
 </style>
+
+<style id="phoenix-scroll-progress-final">
+/* Thin top-edge indicator that fills from left to right while scrolling. */
+#pageProgress{
+  position:fixed!important;
+  top:0!important;
+  left:0!important;
+  right:auto!important;
+  width:0;
+  height:3px!important;
+  z-index:99999!important;
+  pointer-events:none!important;
+  border-radius:0 3px 3px 0;
+  background:linear-gradient(90deg,#64e5ed 0%,#a58bff 55%,#8af0c5 100%)!important;
+  box-shadow:0 0 12px rgba(100,229,237,.72),0 0 24px rgba(165,139,255,.3)!important;
+  transition:width .08s linear;
+}
+</style>
 </body></html>
