@@ -672,17 +672,13 @@ document.querySelector(".terminal")?.addEventListener("pointerleave",function(){
 })();
 </script>
 <style id="phoenix-member-card-rain-fix">
-/* Let the existing code-rain animation show through member cards without
-   sacrificing readable text or profile photos. */
+/* Keep code rain in the page background, outside member cards only. */
 #grid .card{
-  background:linear-gradient(
-    135deg,
-    rgba(20,36,66,.70),
-    rgba(9,18,36,.74)
-  ) !important;
-  -webkit-backdrop-filter:blur(2px);
-  backdrop-filter:blur(2px);
+  background:linear-gradient(135deg,rgba(20,36,66,.98),rgba(9,18,36,.99)) !important;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
 }
+#grid .card .card-rain{display:none !important;}
 #grid .card:before{
   background:linear-gradient(135deg,rgba(100,229,237,.07),transparent 72%);
 }
