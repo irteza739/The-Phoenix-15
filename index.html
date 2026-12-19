@@ -292,7 +292,7 @@ body{padding-top:64px!important}
 <header><div class="wrap nav">
 <a class="brand" href="#home"><img class="university-logo" src="university-logo.webp" alt="Gopalganj Science and Technology University logo"><span>The Phoenix-15</span></a>
 <nav id="nav"><a href="#home">Home</a><a href="#members">Members</a><a href="#about">About</a></nav>
-<div style="display:flex;align-items:center;gap:10px"><button class="admin-trigger" id="openAdmin">Admin</button><button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button></div>
+<div style="display:flex;align-items:center;gap:10px"><button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button></div>
 </div></header>
 <main>
 <section class="wrap hero" id="home">
@@ -419,11 +419,14 @@ const adminList=document.getElementById("adminList");
 function say(message){status.textContent=message}
 function openModal(){modal.classList.add("show");document.body.style.overflow="hidden"}
 function closeModal(){modal.classList.remove("show");document.body.style.overflow=""}
-document.getElementById("openAdmin").addEventListener("click",async()=>{
+async function openAdminPanel(){
  openModal();
  if(!supabaseReady){say("Admin backend is not configured yet. Set your Supabase URL and anon key in index.html, then complete SUPABASE_SETUP.sql. Until then, editing is disabled.");return;}
  const {data}=await db.auth.getSession();currentUser=data.session?.user||null;showAdminState();
-});
+}
+const openAdminButton=document.getElementById("openAdmin");
+if(openAdminButton)openAdminButton.addEventListener("click",openAdminPanel);
+if(/\\/admin\\/?$/.test(location.pathname))openAdminPanel();
 document.getElementById("closeAdmin").addEventListener("click",closeModal);
 modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
 function showAdminState(){
