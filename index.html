@@ -1711,4 +1711,67 @@ header nav#nav a[href="#about"]{
 })();
 </script>
 
+
+
+<style id="phoenix-terminal-motion-fast-scroll">
+/* More noticeable terminal motion: floating depth + breathing neon edge. */
+#home .terminal{
+  animation:phoenixTerminalStrong 3.8s ease-in-out infinite,
+            phoenixTerminalGlow 2.4s ease-in-out infinite alternate!important;
+  transform:perspective(1100px) rotateX(3deg) rotateY(-5deg)!important;
+  transform-style:preserve-3d!important;
+  will-change:transform,box-shadow;
+  border-color:rgba(100,229,237,.72)!important;
+  box-shadow:0 2px 0 rgba(255,255,255,.16) inset,
+    0 18px 0 -10px rgba(100,229,237,.42),
+    0 34px 75px rgba(0,0,0,.62),
+    0 0 34px rgba(100,229,237,.25)!important;
+}
+@keyframes phoenixTerminalStrong{
+  0%,100%{translate:0 0;rotate:0deg}
+  50%{translate:0 -13px;rotate:.35deg}
+}
+@keyframes phoenixTerminalGlow{
+  from{filter:drop-shadow(0 0 5px rgba(100,229,237,.12))}
+  to{filter:drop-shadow(0 0 19px rgba(165,139,255,.42))}
+}
+#home .terminal:hover{animation-play-state:paused!important;translate:0 -5px!important}
+#home .terminal .termhead{transform:translateZ(25px)!important}
+#home .terminal .code{transform:translateZ(42px)!important}
+@media(max-width:760px){
+ #home .terminal{transform:none!important;animation:phoenixTerminalStrongMobile 4s ease-in-out infinite,phoenixTerminalGlow 2.4s ease-in-out infinite alternate!important}
+ @keyframes phoenixTerminalStrongMobile{0%,100%{translate:0 0}50%{translate:0 -8px}}
+ #home .terminal .termhead,#home .terminal .code{transform:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #home .terminal{animation:none!important;transform:none!important;filter:none!important}
+}
+</style>
+<script id="phoenix-fast-anchor-scroll">
+(()=>{
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(reduce)return;
+ document.querySelectorAll('a[href^="#"]').forEach(link=>{
+  link.addEventListener("click",event=>{
+   const id=link.getAttribute("href");
+   if(!id || id==="#")return;
+   const target=document.querySelector(id);
+   if(!target)return;
+   event.preventDefault();
+   const top=target.getBoundingClientRect().top+window.scrollY-82;
+   const start=window.scrollY, distance=top-start, duration=420;
+   const began=performance.now();
+   const ease=t=>1-Math.pow(1-t,3);
+   function step(now){
+    const p=Math.min(1,(now-began)/duration);
+    window.scrollTo(0,start+distance*ease(p));
+    if(p<1)requestAnimationFrame(step);
+    else history.replaceState(null,"",id);
+   }
+   requestAnimationFrame(step);
+  },{passive:false});
+ });
+})();
+</script>
+
 </body></html>
