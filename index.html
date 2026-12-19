@@ -1394,4 +1394,125 @@ body>*:not(#codeRain):not(#siteCodeRain):not(#pageProgress):not(#backToTop):not(
 }
 </style>
 
+
+<style id="phoenix-15-premium-redesign">
+:root{
+ --bg:#08121f!important;--panel:#0d1a2b!important;--text:#e8f1fb!important;
+ --muted:#91a4b9!important;--line:rgba(126,174,201,.18)!important;
+ --cyan:#64e5ed!important;--violet:#a58bff!important;--green:#64e5ed!important;
+ --radius:22px;
+}
+html{scroll-behavior:smooth;background:#08121f}
+body{background:#08121f!important;color:#e8f1fb!important;font-family:Manrope,system-ui,sans-serif}
+body:before{background:
+ radial-gradient(ellipse at 8% 2%,rgba(28,65,111,.58),transparent 43%),
+ radial-gradient(ellipse at 88% 38%,rgba(27,101,121,.14),transparent 34%),
+ radial-gradient(ellipse at 55% 100%,rgba(85,65,145,.13),transparent 42%),
+ linear-gradient(145deg,#091421,#08121f 58%,#07111e)!important}
+body:after{opacity:.12;background-size:34px 34px}
+#siteCodeRain{opacity:.22!important;z-index:0!important}
+header{background:rgba(6,15,28,.82)!important;border-bottom:1px solid rgba(100,229,237,.16)!important;box-shadow:0 12px 40px rgba(0,0,0,.16)}
+.nav{height:82px}
+.brand{font-size:16px;letter-spacing:-.04em}
+.university-logo{width:45px;height:45px;border-radius:15px;background:#f5f8fc;border:1px solid rgba(100,229,237,.4);box-shadow:0 0 24px rgba(100,229,237,.15)}
+nav{gap:32px}
+nav a{font-size:12px;letter-spacing:.04em;text-transform:uppercase;transition:color .2s}
+.addperson,.admin-trigger{background:linear-gradient(110deg,rgba(100,229,237,.17),rgba(165,139,255,.13))!important;border:1px solid rgba(100,229,237,.38)!important;color:#bdfaff!important;border-radius:12px!important;padding:11px 15px!important;font-weight:800!important;box-shadow:0 8px 26px rgba(0,0,0,.16)}
+.hero{min-height:690px;padding-top:125px;padding-bottom:100px;gap:clamp(35px,6vw,90px)}
+.eyebrow{border-color:rgba(100,229,237,.3)!important;background:rgba(100,229,237,.07)!important;color:#8ff3f5!important;font-size:10px;letter-spacing:.17em}
+.dot{background:#64e5ed!important;box-shadow:0 0 15px #64e5ed!important}
+#home h1{font-size:clamp(58px,8vw,100px);line-height:.98;letter-spacing:-.085em;margin:27px 0}
+#home h1 b{color:#eaf5ff}
+#home .intro{font-size:16px;line-height:1.9;color:#9aadc2;max-width:490px}
+#home .btn{border-radius:12px;padding:14px 21px;letter-spacing:.01em}
+#home .btn.primary{background:linear-gradient(110deg,#64e5ed,#61b8d9)!important;color:#061522!important;box-shadow:0 12px 34px rgba(100,229,237,.2)!important}
+#home .btn.secondary{border-color:rgba(165,139,255,.32)!important;background:rgba(165,139,255,.07)!important}
+.stats{gap:22px;margin-top:54px}
+.stat{border-top:1px solid rgba(100,229,237,.24);padding-top:17px}
+.stat strong{font-size:29px;color:#eaf7ff}
+.stat small{font:10px 'DM Mono',monospace;letter-spacing:.1em;color:#8095ad}
+#home .terminal{border-radius:22px!important;background:linear-gradient(145deg,rgba(16,31,51,.97),rgba(7,17,31,.98))!important;border:1px solid rgba(100,229,237,.34)!important;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 32px 85px rgba(0,0,0,.52),0 0 48px rgba(100,229,237,.11)!important}
+#home .termhead{height:52px;background:rgba(255,255,255,.025);border-bottom:1px solid rgba(100,229,237,.16)!important}
+#home .code{font-size:12px;line-height:2.05;color:#c5d5e8}
+#home .code .green{color:#64e5ed!important}
+#home .code .violet{color:#b5a2ff!important}
+#home .code .cyan{color:#7beaf0!important}
+.section{position:relative;padding:100px 0 110px;border-top:1px solid rgba(100,229,237,.11)}
+#members{isolation:isolate;background:linear-gradient(180deg,rgba(8,18,31,.2),rgba(5,13,24,.36))}
+#members>.wrap{position:relative;z-index:2}
+#membersCodeRain{opacity:.16!important}
+.section-head{margin-bottom:35px}
+.kicker{color:#73e9ee;letter-spacing:.2em;font-size:10px}
+h2{color:#eff7ff;font-size:clamp(36px,4.5vw,54px);letter-spacing:-.07em}
+.section-copy{color:#91a4b9;line-height:1.85}
+.tools{margin-bottom:28px}
+.search input{border-radius:12px;background:rgba(11,25,42,.88);border-color:rgba(100,229,237,.2);padding:14px 15px 14px 43px}
+.search input:focus{border-color:rgba(100,229,237,.7);box-shadow:0 0 0 4px rgba(100,229,237,.08)}
+.count{color:#8ea8bd;letter-spacing:.1em}
+#grid{max-width:900px;gap:20px}
+#grid .card{background:linear-gradient(135deg,rgba(15,30,49,.96),rgba(9,20,35,.97))!important;border:1px solid rgba(100,229,237,.18)!important;border-radius:20px!important;padding:26px!important;box-shadow:0 18px 55px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.045)!important;overflow:hidden}
+#grid .card:before{width:240px;height:240px;right:-140px;top:-160px;background:rgba(100,229,237,.1);filter:blur(22px)}
+#grid .card:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background:linear-gradient(115deg,transparent 15%,rgba(100,229,237,.08) 50%,transparent 80%);transform:translateX(-100%);transition:transform .8s}
+#grid .card:hover:after{transform:translateX(100%)}
+#grid .card:hover{border-color:rgba(100,229,237,.48)!important;box-shadow:0 26px 65px rgba(0,0,0,.38),0 0 28px rgba(100,229,237,.08)!important}
+#grid .number{color:#72eaf0;letter-spacing:.16em}
+#grid .tag{color:#8df0f1!important;border-color:rgba(100,229,237,.3)!important;background:rgba(100,229,237,.07)!important}
+#grid .avatar{border-radius:18px;background:linear-gradient(135deg,rgba(100,229,237,.17),rgba(165,139,255,.2));border:1px solid rgba(100,229,237,.3);color:#aaf5f6}
+#grid .name{color:#f0f7ff;font-size:23px}
+#grid .role{color:#8fa5bb}
+#grid .details{border-top-color:rgba(126,174,201,.16)}
+#grid .detail{border-bottom-color:rgba(126,174,201,.13);padding:13px 0}
+#grid .detail .label{color:#7891a9;font-size:9px;letter-spacing:.14em}
+#grid .detail .value{color:#d7e5f3}
+#grid .detail a{border-bottom-color:rgba(100,229,237,.38);transition:color .2s}
+#grid .detail a:hover{color:#64e5ed}
+.note{color:#71879d;line-height:1.9}
+#about{background:linear-gradient(180deg,rgba(9,20,34,.55),rgba(8,18,31,.1))}
+#about .about{gap:clamp(30px,6vw,80px)}
+#about .section-copy{font-size:14px;line-height:2;max-width:510px}
+.values{gap:14px}
+.value{padding:18px;border-radius:16px;background:rgba(13,28,46,.68);border-color:rgba(100,229,237,.14);transition:transform .25s,border-color .25s}
+.value:hover{transform:translateX(5px);border-color:rgba(100,229,237,.4)}
+.value b{color:#e7f3ff}
+.value span{color:#8ea4b9;line-height:1.7}
+.icon{background:rgba(100,229,237,.1);border:1px solid rgba(100,229,237,.15);border-radius:12px}
+.achievement-item{padding:16px;border:1px solid rgba(100,229,237,.16);border-radius:14px;background:rgba(10,24,41,.7);margin:10px 0}
+footer{background:rgba(5,13,24,.65);border-top-color:rgba(100,229,237,.13);padding:32px 0 40px}
+.foot{color:#8298ad}
+.footbrand{color:#eaf5ff}
+#pageProgress{background:linear-gradient(90deg,#64e5ed,#a58bff)!important}
+#backToTop{background:rgba(11,28,46,.9)!important;border:1px solid rgba(100,229,237,.3)!important;color:#8ff1f3!important}
+.admin-modal{background:rgba(2,8,17,.84)!important}
+.admin-box{background:linear-gradient(145deg,#112239,#0a1728)!important;border-color:rgba(100,229,237,.3)!important}
+.admin-box input,.admin-box textarea{background:rgba(3,13,25,.65)!important;border-color:rgba(126,174,201,.2)!important}
+.save-btn{background:linear-gradient(110deg,#64e5ed,#67bddd)!important;color:#061522!important}
+@media(max-width:760px){
+ .hero{min-height:0;padding-top:115px;padding-bottom:75px;gap:36px}
+ #home h1{font-size:clamp(58px,14vw,82px)}
+ .section{padding:76px 0 84px}
+ .section-head{display:block}
+ .section-copy{margin-top:12px}
+ #grid{max-width:100%}
+ #grid .card{padding:21px!important}
+ .stats{margin-top:38px}
+}
+@media(max-width:520px){
+ .nav{height:70px}
+ .university-logo{width:39px;height:39px}
+ .brand{font-size:14px}
+ .addperson{padding:9px 10px!important;font-size:11px!important}
+ nav{background:#0a192b!important;top:70px;border-bottom-color:rgba(100,229,237,.2)!important}
+ .hero{padding-top:100px}
+ #home .terminal{border-radius:17px!important}
+ #home .code{font-size:10px!important;padding:17px 14px 22px!important}
+ #grid .detail{grid-template-columns:86px 1fr}
+ .admin-form{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ #siteCodeRain{display:none!important}
+ #grid .card:after{display:none}
+ .value:hover{transform:none}
+}
+</style>
+
 </body></html>
