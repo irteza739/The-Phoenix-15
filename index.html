@@ -1846,4 +1846,36 @@ header nav#nav a[href="#about"]{
 }
 </style>
 
+
+<style id="phoenix-home-rain-true-full-width">
+/* Expand the Home hero section itself to the full viewport width.
+   Keep the inner hero columns aligned to the original 1120px content width. */
+#home.hero{
+  width:100%!important;
+  max-width:none!important;
+  box-sizing:border-box!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  padding-left:max(20px,calc((100% - 1120px)/2))!important;
+  padding-right:max(20px,calc((100% - 1120px)/2))!important;
+  overflow:hidden!important;
+}
+#home #codeRain{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  display:block!important;
+  visibility:visible!important;
+  opacity:.16!important;
+  z-index:0!important;
+  pointer-events:none!important;
+}
+#home>div{position:relative!important;z-index:2!important}
+@media(max-width:760px){
+  #home.hero{padding-left:14px!important;padding-right:14px!important}
+  #home #codeRain{opacity:.13!important}
+}
+</style>
+
 </body></html>
