@@ -524,7 +524,7 @@ async function loadAchievements(){
  const feed=document.getElementById("achievementFeed");if(!feed||!db)return;
  const {data,error}=await db.from("achievements").select("*").order("created_at",{ascending:false});
  if(error){console.warn("Achievement feed:",error.message);return;}
- feed.innerHTML=(data||[]).map(a=>'<article class="achievement-item">'+(a.image_url?'<img class="achievement-photo" src="'+esc(a.image_url)+'" alt="'+esc(a.title)+'" loading="lazy">':'')+'<h3>'+esc(a.title)+'</h3><p>'+esc(a.description)+'</p>'+(a.achievement_date?'<time>'+esc(a.achievement_date)+'</time>':'')+'</article>').join("")||
+ feed.innerHTML=(data||[]).map(a=>'<article class="achievement-item">'+(a.image_url?'<img class="achievement-photo" src="'+esc(a.image_url)+'" alt="'+esc(a.title)+'" loading="lazy">':'')+'<h3>'+esc(a.title)+'</h3><p>'+esc(a.description)+'</p>'+(a.achievement_date?'<time>'+esc(a.achievement_date)+'</time>':'')+'</article>').join("")||'<p class="achievement-empty">Our batch achievements and milestones will appear here. No achievements have been shared yet.</p>';
  const adminBox=document.getElementById("adminAchievements");
  if(adminBox)adminBox.innerHTML=(data||[]).map(a=>'<div class="admin-row"><span>'+esc(a.title)+'</span><button class="danger-btn" data-achievement-delete="'+esc(a.id)+'" type="button">Delete</button></div>').join("")||"<p>No achievements yet.</p>";
  adminBox?.querySelectorAll("[data-achievement-delete]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("Delete this achievement?"))return;const {error}=await db.from("achievements").delete().eq("id",b.dataset.achievementDelete);if(error){say("Delete failed: "+error.message);return;}say("Achievement deleted.");await loadAchievements();}));
@@ -540,7 +540,8 @@ document.getElementById("achievementForm").addEventListener("submit",async e=>{
 async function loadMembers(){
  // Render the built-in profiles immediately so the page never stays blank
  // while Supabase is connecting or when its public SELECT policy is missing.
- const savedProfiles=seedPeople.filter(p=>p.name && p.id && p.id!=="—");
+ // Keep all five original profile cards, including the fifth entry from the supplied batch data.
+ const savedProfiles=seedPeople.filter(p=>p.name);
  people=[...savedProfiles];
  render();
  if(!db)return;
@@ -638,20 +639,22 @@ async function deleteMember(id){
 if(db){
  db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;});
  loadMembers();loadAchievements();
- // Keep the public member list in sync with admin changes without a manual reload.
- let memberRefreshBusy=false;
- const refreshPublicMembers=async()=>{
-  if(memberRefreshBusy||document.visibilityState==="hidden")return;
-  memberRefreshBusy=true;
-  try{await loadMembers();}finally{memberRefreshBusy=false;}
+ // Keep public members and achievements synced across visitors immediately.
+ let publicRefreshBusy=false;
+ const refreshPublicContent=async()=>{
+  if(publicRefreshBusy||document.visibilityState==="hidden")return;
+  publicRefreshBusy=true;
+  try{await Promise.all([loadMembers(),loadAchievements()]);}
+  finally{publicRefreshBusy=false;}
  };
- db.channel("phoenix-public-members-live")
-  .on("postgres_changes",{event:"*",schema:"public",table:"members"},refreshPublicMembers)
+ db.channel("phoenix-public-content-live")
+  .on("postgres_changes",{event:"*",schema:"public",table:"members"},refreshPublicContent)
+  .on("postgres_changes",{event:"*",schema:"public",table:"achievements"},refreshPublicContent)
   .subscribe();
- // Polling fallback also works when Supabase Realtime is not enabled for this table.
- setInterval(refreshPublicMembers,10000);
- document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refreshPublicMembers();});
- window.addEventListener("focus",refreshPublicMembers);
+ // Polling fallback covers projects where Supabase Realtime is not enabled.
+ setInterval(refreshPublicContent,10000);
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refreshPublicContent();});
+ window.addEventListener("focus",refreshPublicContent);
 }
 const menu=document.getElementById("menu"),nav=document.getElementById("nav");
 menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open))});
