@@ -36,6 +36,7 @@ footer{border-top:1px solid var(--line);padding:27px 0 35px;color:var(--muted);f
 @media(max-width:760px){.hero{grid-template-columns:1fr;gap:35px;padding:66px 0 55px}.terminal{transform:none}.section-head{display:block}.section-copy{margin-top:12px}.about{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.stats{margin-top:35px}}
 @media(max-width:520px){.wrap{width:min(100% - 28px,1120px)}.nav{height:66px}nav{display:none;position:absolute;top:66px;left:0;right:0;padding:18px 22px;background:#0b1324;border-bottom:1px solid var(--line);flex-direction:column;gap:17px}nav.open{display:flex}.menu{display:block}.hero{padding-top:50px}h1{font-size:54px}.code{padding:18px;font-size:11px}.stats{gap:8px}.stat strong{font-size:21px}.card{padding:19px}.detail{grid-template-columns:85px 1fr}footer .foot{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+.team-name{display:inline-block;white-space:nowrap;letter-spacing:-.055em}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -88,7 +89,7 @@ body:before{animation:ambientDrift 16s ease-in-out infinite alternate}
 <section class="wrap hero" id="home">
 <div>
 <div class="eyebrow"><span class="dot"></span> CSE STUDENT TEAM · 2026</div>
-<h1>The Phoenix-<span>15.</span><br><span>Ready to rise.</span></h1>
+<h1><span class="team-name">The Phoenix-15.</span><br><span>Ready to rise.</span></h1>
 <p class="intro">Meet The Phoenix-15 — a team of learners growing through code, creativity, and collaboration. Get to know the people behind the name.</p>
 <div class="actions"><a class="btn primary" href="#members">Meet the team <span aria-hidden="true"> ↗</span></a><a class="btn secondary" href="#about">About our team</a></div>
 <div class="stats"><div class="stat"><strong id="profileTotal">05</strong><small>PROFILES PROVIDED</small></div><div class="stat"><strong>CSE</strong><small>FIELD OF STUDY</small></div><div class="stat"><strong>2026</strong><small>TEAM PROJECT</small></div></div>
