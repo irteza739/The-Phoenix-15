@@ -627,7 +627,24 @@ async function deleteMember(id){
  if(error){say("Delete failed: "+error.message);return;}
  say("Member deleted.");await refreshAdminList();await loadMembers();
 }
-if(db){db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;});loadMembers();loadAchievements();}
+if(db){
+ db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;});
+ loadMembers();loadAchievements();
+ // Keep the public member list in sync with admin changes without a manual reload.
+ let memberRefreshBusy=false;
+ const refreshPublicMembers=async()=>{
+  if(memberRefreshBusy||document.visibilityState==="hidden")return;
+  memberRefreshBusy=true;
+  try{await loadMembers();}finally{memberRefreshBusy=false;}
+ };
+ db.channel("phoenix-public-members-live")
+  .on("postgres_changes",{event:"*",schema:"public",table:"members"},refreshPublicMembers)
+  .subscribe();
+ // Polling fallback also works when Supabase Realtime is not enabled for this table.
+ setInterval(refreshPublicMembers,10000);
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refreshPublicMembers();});
+ window.addEventListener("focus",refreshPublicMembers);
+}
 const menu=document.getElementById("menu"),nav=document.getElementById("nav");
 menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open))});
 nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false")}));
