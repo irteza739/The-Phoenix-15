@@ -431,7 +431,7 @@ document.getElementById("addPersonBtn")?.addEventListener("click",()=>{
 </div></section>
 <section class="section" id="about"><div class="wrap about">
 <div><div class="kicker">A LITTLE ABOUT US</div><h2>One batch.<br>Many possibilities.</h2><p class="section-copy">The Phoenix-15 is a CSE student batch built on friendship, learning, creativity, and shared ambition. This page brings our batch members together and celebrates the journey we share.</p></div>
-<div class="values"><div class="value"><div class="icon">🏆</div><div><b>Achievement</b><span>Our batch achievements and milestones.</span></div></div><div id="achievementFeed" class="achievement-feed"><p class="achievement-empty">Our achievements will appear here.</p></div><div class="value"><div class="icon">✦</div><div><b>Creativity</b><span>Turn ideas into useful things.</span></div></div><div class="value"><div class="icon">↗</div><div><b>Collaboration</b><span>Make progress by building together.</span></div></div></div>
+<div class="values"><div class="value"><div class="icon">🏆</div><div><b>Achievement</b><span>Our batch achievements and milestones.</span></div></div><div id="achievementFeed" class="achievement-feed"><p class="achievement-empty">No achievements have been shared yet. Please check back soon for updates from our batch!</p></div><div class="value"><div class="icon">✦</div><div><b>Creativity</b><span>Turn ideas into useful things.</span></div></div><div class="value"><div class="icon">↗</div><div><b>Collaboration</b><span>Make progress by building together.</span></div></div></div>
 </div></section>
 </main>
 <div class="admin-modal" id="adminModal" role="dialog" aria-modal="true" aria-label="Administrator panel">
@@ -523,7 +523,7 @@ async function loadAchievements(){
  const feed=document.getElementById("achievementFeed");if(!feed||!db)return;
  const {data,error}=await db.from("achievements").select("*").order("created_at",{ascending:false});
  if(error){console.warn("Achievement feed:",error.message);return;}
- feed.innerHTML=(data||[]).map(a=>'<article class="achievement-item"><h3>'+esc(a.title)+'</h3><p>'+esc(a.description)+'</p>'+(a.achievement_date?'<time>'+esc(a.achievement_date)+'</time>':'')+'</article>').join("")||'<p class="achievement-empty">No achievements shared yet.</p>';
+ feed.innerHTML=(data||[]).map(a=>'<article class="achievement-item"><h3>'+esc(a.title)+'</h3><p>'+esc(a.description)+'</p>'+(a.achievement_date?'<time>'+esc(a.achievement_date)+'</time>':'')+'</article>').join("")||'<p class="achievement-empty">No achievements have been shared yet. Please check back soon for updates from our batch!</p>';
  const adminBox=document.getElementById("adminAchievements");
  if(adminBox)adminBox.innerHTML=(data||[]).map(a=>'<div class="admin-row"><span>'+esc(a.title)+'</span><button class="danger-btn" data-achievement-delete="'+esc(a.id)+'" type="button">Delete</button></div>').join("")||"<p>No achievements yet.</p>";
  adminBox?.querySelectorAll("[data-achievement-delete]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("Delete this achievement?"))return;const {error}=await db.from("achievements").delete().eq("id",b.dataset.achievementDelete);if(error){say("Delete failed: "+error.message);return;}say("Achievement deleted.");await loadAchievements();}));
