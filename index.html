@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d1b">
+<meta name="theme-color" content="#070b16">
 <meta name="description" content="Meet The Phoenix-15 — a CSE student team. Explore member profiles and contact details.">
 <title>The Phoenix-15 | Meet the Batch</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1194,5 +1194,34 @@ body:before{animation:phoenixAura 22s ease-in-out infinite alternate}
  mobile.addEventListener?.("change",()=>{box.__phoenixFrameAnimation?.cancel();start()});
 })();
 </script>
+
+
+<!-- Phoenix cyan-purple theme override -->
+<style id="phoenix-cyan-purple-final-theme">
+:root{
+ --bg:#070b16;
+ --green:#a58bff;
+ --cyan:#64e5ed;
+ --violet:#a58bff;
+ --line:rgba(160,185,235,.15);
+}
+html,body{background-color:#070b16!important}
+body:before{
+ background:
+  radial-gradient(ellipse at 12% 5%,rgba(91,111,255,.2),transparent 38%),
+  radial-gradient(ellipse at 90% 22%,rgba(44,217,218,.13),transparent 34%),
+  radial-gradient(ellipse at 55% 95%,rgba(139,91,255,.16),transparent 42%)!important;
+}
+header{background:rgba(7,11,22,.82)!important}
+.dot{background:#a58bff!important;box-shadow:0 0 14px #a58bff!important}
+.tag{color:#a58bff!important;border-color:#a58bff66!important;background:#a58bff12!important}
+.ball:nth-child(3){background:#a58bff!important}
+.btn.primary{background:linear-gradient(110deg,#64e5ed,#a58bff)!important;box-shadow:0 12px 32px #64e5ed24,0 0 22px #a58bff18!important}
+#pageProgress{background:linear-gradient(90deg,#64e5ed,#a58bff)!important}
+.code .green{color:#a58bff!important}
+#home .terminal .green{color:#a58bff!important}
+#home #codeRain,#members #membersCodeRain{filter:none}
+#home .terminal,#grid .card{border-color:rgba(100,229,237,.28)}
+</style>
 
 </body></html>
