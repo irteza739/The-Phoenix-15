@@ -180,7 +180,10 @@ footer{background:linear-gradient(180deg,transparent,#080e1b80);padding-top:35px
 .card .role{font-size:12px}
 .card .details{grid-column:2;grid-row:2;align-self:stretch;margin:0;border-top:1px solid var(--line)}
 .card .detail{grid-template-columns:112px minmax(0,1fr);padding:14px 0}
-#codeRain{display:none!important}\n#members{position:relative;isolation:isolate;overflow:hidden;background:transparent}\n#members #membersCodeRain{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.62}\n#members>.wrap{position:relative;z-index:1}
+#codeRain{display:none!important}
+#members{position:relative;isolation:isolate;overflow:hidden;background:transparent}
+#members #membersCodeRain{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.62}
+#members>.wrap{position:relative;z-index:1}
 body>*:not(#codeRain):not(#pageProgress):not(#backToTop):not(#adminModal){position:relative;z-index:1}
 body:before,body:after{z-index:-2}
 @media(max-width:760px){
@@ -336,11 +339,13 @@ nav#nav a.admin-trigger{position:relative;z-index:10000;display:inline-flex;alig
   <span class="cyan">const char</span> *dept = <span class="green">"CSE"</span>;
   <span class="cyan">int</span> year = <span class="violet">2026</span>;
 
-  printf(<span class="green">"%s | %s %d\n"</span>, TEAM, dept, year);
+  printf(<span class="green">"%s | %s %d
+"</span>, TEAM, dept, year);
 
   <span class="muted">// every member, one by one</span>
   <span class="cyan">for</span> (<span class="cyan">int</span> i = 1; i &lt;= 15; i++) {
-    printf(<span class="green">"member %02d: ready\n"</span>, i);
+    printf(<span class="green">"member %02d: ready
+"</span>, i);
   }
   <span class="cyan">return</span> 0;
 }<span class="green">▌</span></div></div>
@@ -744,5 +749,22 @@ body{
   color:#f3f6ff!important;
 }
 body:before,body:after{pointer-events:none!important}
+</style>
+
+<style id="phoenix-final-layout-background-fix">
+html,body{
+  width:100%;
+  min-height:100%;
+  background-color:#080d1b!important;
+}
+html{
+  background-image:
+    radial-gradient(ellipse at 12% 5%,rgba(91,111,255,.20),transparent 38%),
+    radial-gradient(ellipse at 90% 22%,rgba(44,217,218,.13),transparent 34%),
+    radial-gradient(ellipse at 55% 95%,rgba(139,91,255,.12),transparent 42%)!important;
+  background-attachment:fixed!important;
+}
+body{min-height:100vh!important;background:transparent!important}
+main,.section,footer{background-color:transparent!important}
 </style>
 </body></html>
