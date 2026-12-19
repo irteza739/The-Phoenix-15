@@ -385,6 +385,7 @@ body:has(#adminModal) #codeRain{
    <form id="achievementForm" class="admin-form">
     <input id="achievementTitle" placeholder="Achievement title" required>
     <input id="achievementDate" type="date" aria-label="Achievement date">
+    <div class="photo-upload" style="grid-column:1/-1"><label for="achievementPhoto">Achievement picture (JPG, PNG, WEBP — max 5 MB, optional)</label><input id="achievementPhoto" type="file" accept="image/jpeg,image/png,image/webp"><img id="achievementPhotoPreview" class="photo-preview" alt="Achievement picture preview"></div>
     <textarea id="achievementDescription" placeholder="Describe your batch achievement..." required style="grid-column:1/-1;min-height:90px;resize:vertical;background:#ffffff0b;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--text);font:13px Manrope"></textarea>
     <div class="admin-actions" style="grid-column:1/-1"><button class="save-btn" type="submit">Share achievement</button></div>
    </form>
@@ -498,7 +499,7 @@ async function loadAchievements(){
  if(!box||!db)return;
  const {data,error}=await db.from("achievements").select("*").order("created_at",{ascending:false});
  if(error){box.innerHTML='<p>Could not load achievements: '+esc(error.message)+'</p>';return;}
- box.innerHTML=(data||[]).map(a=>'<div class="admin-row"><span>'+esc(a.title)+(a.achievement_date?' · '+esc(a.achievement_date):'')+'</span><button class="danger-btn" data-achievement-delete="'+esc(a.id)+'" type="button">Delete</button></div>').join("")||"<p>No achievements yet.</p>";
+ box.innerHTML=(data||[]).map(a=>'<div class="admin-row" style="align-items:center;gap:12px">'+(a.image_url?'<img src="'+esc(a.image_url)+'" alt="" style="width:64px;height:54px;object-fit:cover;border-radius:8px">':'')+'<span>'+esc(a.title)+(a.achievement_date?' · '+esc(a.achievement_date):'')+'</span><button class="danger-btn" data-achievement-delete="'+esc(a.id)+'" type="button">Delete</button></div>').join("")||"<p>No achievements yet.</p>";
  box.querySelectorAll("[data-achievement-delete]").forEach(button=>button.addEventListener("click",async()=>{
   if(!confirm("Delete this achievement?"))return;
   const {error}=await db.from("achievements").delete().eq("id",button.dataset.achievementDelete);
@@ -506,14 +507,26 @@ async function loadAchievements(){
   say("Achievement deleted.");await loadAchievements();
  }));
 }
+document.getElementById("achievementPhoto").addEventListener("change",event=>{const file=event.target.files[0],preview=document.getElementById("achievementPhotoPreview");if(!file){preview.removeAttribute("src");preview.style.display="none";return;}if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){say("Choose a JPG, PNG or WEBP image smaller than 5 MB.");event.target.value="";preview.style.display="none";return;}preview.src=URL.createObjectURL(file);preview.style.display="block";});
 document.getElementById("achievementForm").addEventListener("submit",async event=>{
  event.preventDefault();
  if(!currentUser||!db){say("Please sign in as an authorized administrator first.");return;}
  const row={
   title:document.getElementById("achievementTitle").value.trim(),
   description:document.getElementById("achievementDescription").value.trim(),
-  achievement_date:document.getElementById("achievementDate").value||null
+  achievement_date:document.getElementById("achievementDate").value||null,
+  image_url:null
  };
+ const photo=document.getElementById("achievementPhoto").files[0];
+ if(photo){
+  if(!["image/jpeg","image/png","image/webp"].includes(photo.type)||photo.size>5*1024*1024){say("Choose a JPG, PNG or WEBP image smaller than 5 MB.");return;}
+  say("Uploading achievement picture…");
+  const ext=photo.type==="image/png"?"png":photo.type==="image/webp"?"webp":"jpg";
+  const path="achievements/"+crypto.randomUUID()+"."+ext;
+  const {error:uploadError}=await db.storage.from("member-photos").upload(path,photo,{cacheControl:"3600",upsert:false,contentType:photo.type});
+  if(uploadError){say("Picture upload failed: "+uploadError.message+" — check the member-photos bucket and admin storage policy.");return;}
+  row.image_url=db.storage.from("member-photos").getPublicUrl(path).data.publicUrl;
+ }
  say("Sharing achievement…");
  const {error}=await db.from("achievements").insert(row);
  if(error){say("Achievement save failed: "+error.message+" — check the achievements table and its Supabase admin policies.");return;}
