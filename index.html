@@ -428,6 +428,7 @@ function render(){
   return '<article class="card" data-tilt><canvas class="card-rain" aria-hidden="true"></canvas><div class="cardtop"><span class="number">MEMBER '+String(i).padStart(2,"0")+'</span><span class="tag">● '+esc(p.role||"Student")+'</span></div><div class="identity"><div class="avatar '+(p.photo_url?"has-photo":"")+'">' +(p.photo_url?'<img src="'+esc(p.photo_url)+'" alt="'+esc(p.name)+' profile picture" loading="lazy">' : esc(initial))+'</div><div class="member-heading"><h3 class="name">'+esc(p.name)+'</h3><div class="role">The Phoenix-15 · '+esc(p.role||"CSE Student")+'</div></div></div><div class="details"><div class="detail"><span class="label">Name</span><span class="value">'+esc(p.name)+'</span></div><div class="detail"><span class="label">Student ID</span><span class="value">'+esc(p.id||"—")+'</span></div><div class="detail"><span class="label">WhatsApp</span><span class="value">'+phone+'</span></div><div class="detail"><span class="label">Email</span><span class="value">'+email+'</span></div><div class="detail"><span class="label">Facebook</span><span class="value">'+social(p.facebook,"Facebook")+'</span></div><div class="detail"><span class="label">LinkedIn</span><span class="value">'+social(p.linkedin,"LinkedIn")+'</span></div></div></article>'
  }).join("");
  attachTilt();
+ attachCardRain();
 }
 function attachTilt(){
  document.querySelectorAll("[data-tilt]").forEach(card=>{
