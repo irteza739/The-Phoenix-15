@@ -58,6 +58,25 @@ footer{border-top:1px solid var(--line);padding:27px 0 35px;color:var(--muted);f
 .admin-only{display:none}.admin-only.show{display:block}
 @media(max-width:520px){.university-logo{width:40px;height:40px}.brand span:last-child{font-size:13px}.admin-form{grid-template-columns:1fr}.admin-box{padding:18px}.nav{gap:10px}}
 </style>
+
+<style id="phoenix-3d-upgrade">
+/* Phoenix-15: enhanced CSS 3D layer */
+body:before{animation:ambientDrift 16s ease-in-out infinite alternate}
+@keyframes ambientDrift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-1.5%,1%,0)}}
+.hero{perspective:1400px}
+.terminal{transform:rotateY(-10deg) rotateX(5deg);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;box-shadow:22px 24px 0 -17px #64e5ed55,0 38px 90px #0009,0 0 65px #a58bff20}
+.terminal:hover{transform:rotateY(-3deg) rotateX(1deg) translateY(-9px);box-shadow:28px 30px 0 -17px #64e5ed66,0 48px 100px #000b,0 0 75px #a58bff30}
+.card{transform-style:preserve-3d;backface-visibility:hidden;background:linear-gradient(145deg,#192744,#0b1426);border-color:#a5b4ff35;box-shadow:0 2px 0 #ffffff12 inset,0 9px 0 -5px #050a14,0 24px 48px #0007;transition:transform .16s ease,border-color .25s,box-shadow .25s}
+.card:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(125deg,#ffffff12,transparent 38%,transparent 70%,#64e5ed10)}
+.card:hover{border-color:#64e5edaa;box-shadow:0 2px 0 #ffffff20 inset,0 10px 0 -5px #64e5ed55,0 32px 65px #000a,0 0 35px #64e5ed20}
+.card .identity,.card .details,.card .cardtop{transform:translateZ(18px)}
+.avatar{box-shadow:inset 0 2px 9px #ffffff22,0 12px 24px #0006}
+.btn,.admin-trigger{transition:transform .2s,box-shadow .2s}
+.btn:active,.admin-trigger:active{transform:translateY(2px)}
+@media(max-width:760px){.terminal{transform:none}.terminal:hover{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){body:before{animation:none}.terminal{transform:none}}
+</style>
+
 </head>
 <body>
 <header><div class="wrap nav">
@@ -251,4 +270,22 @@ const menu=document.getElementById("menu"),nav=document.getElementById("nav");
 menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open))});
 nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false")}));
 </script>
+
+<script id="phoenix-3d-motion">
+/* JavaScript pointer tilt: desktop only, with reduced-motion support */
+document.addEventListener("pointermove", function(event){
+  if(event.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const panel=document.querySelector(".terminal");
+  if(!panel) return;
+  const rect=panel.getBoundingClientRect();
+  if(event.clientX<rect.left-80 || event.clientX>rect.right+80 || event.clientY<rect.top-80 || event.clientY>rect.bottom+80) return;
+  const px=(event.clientX-rect.left)/rect.width-.5;
+  const py=(event.clientY-rect.top)/rect.height-.5;
+  panel.style.transform="rotateY("+(-10+px*7)+"deg) rotateX("+(5-py*6)+"deg) translateY(-3px)";
+});
+document.querySelector(".terminal")?.addEventListener("pointerleave",function(){
+  this.style.transform="";
+});
+</script>
+
 </body></html>
