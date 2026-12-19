@@ -392,14 +392,15 @@ document.getElementById("addPersonBtn")?.addEventListener("click",()=>{
 <button id="backToTop" type="button" aria-label="Back to top">↑</button>
 <header><div class="wrap nav">
 <a class="brand" href="#home"><img class="university-logo" src="university-logo.webp" alt="Gopalganj Science and Technology University logo"><span>The Phoenix-15</span></a>
-<nav id="nav"><a href="#home">Home</a><a href="#members">Members</a><a href="#about">About</a></nav>
-<div style="display:flex;align-items:center;gap:10px"><button class="addperson" id="addPersonBtn" type="button">+ Add person</button><button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button></div>
+<nav id="nav"><a href="#home">Home</a><a href="#members">Members</a></nav>
+<div style="display:flex;align-items:center;gap:10px"><a class="top-about" href="#about">About</a><button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button></div>
 </div></header>
 <main>
 <section class="wrap hero" id="home"><canvas id="codeRain" aria-hidden="true"></canvas>
 <div>
 <div class="eyebrow"><span class="dot"></span> CSE STUDENT TEAM · 2026</div>
-<h1>The<br>Phoenix<b>-15.</b></h1>
+<h1 class="phoenix-hero-title"><span>Phoenix-15</span></h1>
+<div class="hero-tagline">READY TO RISE<span>.</span></div>
 <p class="intro">Meet The Phoenix-15 — a team of learners growing through code, creativity, and collaboration. Get to know the people behind the name.</p>
 <div class="actions"><a class="btn primary" href="#members">Meet the team</a><a class="btn secondary" href="#about">About our batch</a></div>
 <div class="stats"><div class="stat"><strong id="profileTotal">05</strong><small>PROFILES PROVIDED</small></div><div class="stat"><strong>CSE</strong><small>FIELD OF STUDY</small></div><div class="stat"><strong>2026</strong><small>TEAM PROJECT</small></div></div>
@@ -467,7 +468,7 @@ document.getElementById("addPersonBtn")?.addEventListener("click",()=>{
   <div class="admin-status" id="adminStatus">Admin login is protected. Visitors cannot edit website content.</div>
  </div>
 </div>
-<footer><div class="wrap foot"><span class="footbrand">The Phoenix-15</span><span>© 2026 · Built with purpose.</span><span>Learn · Build · Rise</span></div></footer>
+<footer><div class="wrap foot"><span class="footbrand">The Phoenix-15</span><span>© 2026 · Built with purpose.</span><a class="footer-admin" href="#admin" id="footerAdminLink">Admin access</a><span>Learn · Build · Rise</span></div></footer>
 <script>
 /*
   Supabase configuration: fill these two values after creating your project.
@@ -1514,5 +1515,63 @@ footer{background:rgba(5,13,24,.65);border-top-color:rgba(100,229,237,.13);paddi
  .value:hover{transform:none}
 }
 </style>
+
+
+<style id="phoenix-15-3d-detail-upgrade">
+/* Header: keep the university emblem anchored at the top-left. */
+header{z-index:100!important}
+header .nav{justify-content:space-between!important}
+header .brand{margin-right:auto!important;flex:0 0 auto}
+header .university-logo{display:block!important;width:48px!important;height:48px!important;object-fit:contain!important;flex:none!important;border-radius:14px!important;padding:3px!important;background:#f7fbff!important;border:1px solid rgba(100,229,237,.55)!important;box-shadow:0 0 0 4px rgba(100,229,237,.055),0 8px 28px rgba(0,0,0,.35),0 0 24px rgba(100,229,237,.18)!important}
+.top-about{display:inline-flex;align-items:center;justify-content:center;padding:11px 19px;border-radius:12px;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.04em;color:#071522;background:linear-gradient(115deg,#64e5ed,#86c9ed 60%,#a58bff);box-shadow:0 8px 25px rgba(100,229,237,.2),inset 0 1px rgba(255,255,255,.55);transition:transform .25s,box-shadow .25s}
+.top-about:hover{transform:translateY(-3px);box-shadow:0 13px 32px rgba(100,229,237,.28)}
+#nav{margin-left:auto}
+.footer-admin{color:#83eaf0;text-decoration:none;font:10px 'DM Mono',monospace;letter-spacing:.08em;opacity:.7}
+.footer-admin:hover{opacity:1;text-decoration:underline}
+/* Single-line title and clear batch slogan. */
+#home h1.phoenix-hero-title{display:block!important;width:100%;white-space:nowrap!important;font-size:clamp(43px,7.1vw,88px)!important;line-height:1!important;letter-spacing:-.085em!important;margin:30px 0 12px!important}
+#home h1.phoenix-hero-title span{display:inline-block!important;white-space:nowrap!important;background:linear-gradient(100deg,#eaf8ff 0%,#64e5ed 42%,#a58bff 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+#home .hero-tagline{font:800 clamp(17px,2.1vw,25px)/1.2 Manrope,system-ui,sans-serif;letter-spacing:.19em;color:#b7c9df;margin:0 0 23px 3px;text-shadow:0 0 25px rgba(100,229,237,.16)}
+#home .hero-tagline span{color:#64e5ed}
+#home .intro{max-width:500px}
+/* Richer dimensional surfaces throughout the site. */
+#home .terminal{transform-style:preserve-3d!important;backface-visibility:hidden;box-shadow:0 2px 0 rgba(255,255,255,.1) inset,0 1px 0 rgba(100,229,237,.18),0 38px 90px rgba(0,0,0,.58),0 0 55px rgba(100,229,237,.15)!important}
+#home .termhead{box-shadow:0 1px rgba(255,255,255,.035)}
+#home .code{ text-shadow:0 0 12px rgba(100,229,237,.045)}
+.section-head h2{text-shadow:0 8px 35px rgba(100,229,237,.1)}
+#grid .card{transform-style:preserve-3d!important;backface-visibility:hidden;box-shadow:0 2px 0 rgba(255,255,255,.045) inset,0 18px 40px rgba(0,0,0,.28),0 0 0 1px rgba(100,229,237,.025)!important}
+#grid .card .avatar{box-shadow:0 8px 22px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.13)}
+#grid .card:hover{transform:translateY(-8px) scale(1.006)!important;box-shadow:0 3px 0 rgba(255,255,255,.07) inset,0 30px 70px rgba(0,0,0,.42),0 0 34px rgba(100,229,237,.12)!important}
+.value{box-shadow:0 12px 30px rgba(0,0,0,.15),inset 0 1px rgba(255,255,255,.04)}
+.btn,.top-about{transform-style:preserve-3d}
+.btn:hover{box-shadow:0 15px 32px rgba(0,0,0,.25)}
+/* Keep the animated cyan/purple rain visible in both Home and Meet the Batch. */
+#home{position:relative;isolation:isolate}
+#home #codeRain{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:-1!important;pointer-events:none!important;opacity:.28!important}
+#members{position:relative;isolation:isolate}
+#members #membersCodeRain{opacity:.2!important}
+#siteCodeRain{opacity:.14!important}
+@media(max-width:760px){
+ header .university-logo{width:41px!important;height:41px!important}
+ #home h1.phoenix-hero-title{font-size:clamp(39px,10vw,66px)!important;letter-spacing:-.075em!important}
+ #home .hero-tagline{font-size:16px;letter-spacing:.15em}
+}
+@media(max-width:420px){
+ header .brand{gap:8px}
+ header .brand span{font-size:13px}
+ .top-about{padding:9px 12px;font-size:11px}
+ #home h1.phoenix-hero-title{font-size:clamp(34px,9.5vw,43px)!important}
+}
+</style>
+<script id="phoenix-admin-access-preserved">
+document.getElementById("footerAdminLink")?.addEventListener("click",event=>{
+ event.preventDefault();
+ if(typeof openAdminPanel==="function")openAdminPanel();
+ else{
+  const modal=document.getElementById("adminModal");
+  if(modal){modal.classList.add("show");document.body.style.overflow="hidden";}
+ }
+});
+</script>
 
 </body></html>
