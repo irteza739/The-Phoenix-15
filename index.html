@@ -180,7 +180,7 @@ footer{background:linear-gradient(180deg,transparent,#080e1b80);padding-top:35px
 .card .role{font-size:12px}
 .card .details{grid-column:2;grid-row:2;align-self:stretch;margin:0;border-top:1px solid var(--line)}
 .card .detail{grid-template-columns:112px minmax(0,1fr);padding:14px 0}
-#codeRain{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.28}
+#codeRain{display:none!important}\n#members{position:relative;isolation:isolate;overflow:hidden;background:transparent}\n#members #membersCodeRain{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.62}\n#members>.wrap{position:relative;z-index:1}
 body>*:not(#codeRain):not(#pageProgress):not(#backToTop):not(#adminModal){position:relative;z-index:1}
 body:before,body:after{z-index:-2}
 @media(max-width:760px){
@@ -345,7 +345,7 @@ nav#nav a.admin-trigger{position:relative;z-index:10000;display:inline-flex;alig
   <span class="cyan">return</span> 0;
 }<span class="green">▌</span></div></div>
 </section>
-<section class="section" id="members"><div class="wrap">
+<section class="section" id="members"><canvas id="membersCodeRain" aria-hidden="true"></canvas><div class="wrap">
 <div class="section-head"><div><div class="kicker">THE PEOPLE</div><h2>Meet the batch.</h2></div><p class="section-copy">Explore the member profiles and the contact information supplied for this project.</p></div>
 <div class="tools"><label class="search"><input id="search" type="search" placeholder="Search by name or student ID…" aria-label="Search team members"></label><span class="count" id="count">05 MEMBERS</span></div>
 <div class="grid" id="grid"></div>
@@ -637,38 +637,40 @@ document.querySelector(".terminal")?.addEventListener("pointerleave",function(){
 </script>
 
 <script id="phoenix-code-rain">
-(()=> {
- const canvas=document.getElementById('codeRain');
- if(!canvas || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+/* Matrix rain is drawn only in the empty background of the Members section. */
+(()=>{
+ const section=document.getElementById('members');
+ const canvas=document.getElementById('membersCodeRain');
+ if(!section || !canvas || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const ctx=canvas.getContext('2d');
  const chars='01アイウエオカキクケコ{}[]<>/\\*+-= Phoenix15';
- let width=0,height=0,columns=[],font=14,last=0;
+ let width=0,height=0,columns=[],font=15,last=0,frame=0;
  function resize(){
   const dpr=Math.min(devicePixelRatio||1,2);
-  width=innerWidth;height=innerHeight;
-  canvas.width=Math.floor(width*dpr);canvas.height=Math.floor(height*dpr);
-  canvas.style.width=width+'px';canvas.style.height=height+'px';
+  width=section.clientWidth;height=section.offsetHeight;
+  canvas.width=Math.max(1,Math.floor(width*dpr));
+  canvas.height=Math.max(1,Math.floor(height*dpr));
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  const count=Math.ceil(width/font);
-  columns=Array.from({length:count},()=>Math.random()*-height/font);
+  columns=Array.from({length:Math.ceil(width/font)},()=>Math.random()*-height/font);
  }
  function draw(time){
-  requestAnimationFrame(draw);
-  if(time-last<42)return;last=time;
-  ctx.fillStyle='rgba(8,13,27,0.085)';
-  ctx.fillRect(0,0,width,height);
+  frame=requestAnimationFrame(draw);
+  if(time-last<48)return;last=time;
+  ctx.clearRect(0,0,width,height);
   ctx.font=font+'px monospace';
   columns.forEach((y,i)=>{
    const ch=chars[Math.floor(Math.random()*chars.length)];
-   const purple=Math.random()>.72;
-   ctx.fillStyle=purple?'rgba(165,139,255,.9)':'rgba(100,229,237,.9)';
+   ctx.fillStyle=Math.random()>.76?'rgba(165,139,255,.78)':'rgba(100,229,237,.78)';
    ctx.fillText(ch,i*font,y*font);
-   if(y*font>height && Math.random()>.975)columns[i]=0;
-   else columns[i]=y+0.72+Math.random()*.35;
+   if(y*font>height && Math.random()>.97)columns[i]=0;
+   else columns[i]=y+.55+Math.random()*.35;
   });
  }
- addEventListener('resize',resize,{passive:true});
- resize();requestAnimationFrame(draw);
+ const observer=new ResizeObserver(resize);
+ observer.observe(section);
+ resize();
+ frame=requestAnimationFrame(draw);
+ addEventListener('pagehide',()=>{cancelAnimationFrame(frame);observer.disconnect()},{once:true});
 })();
 </script>
 <style id="phoenix-member-card-rain-fix">
