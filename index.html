@@ -672,11 +672,12 @@ document.querySelector(".terminal")?.addEventListener("pointerleave",function(){
 })();
 </script>
 <style id="phoenix-member-card-rain-fix">
-/* Let the page's Matrix rain show subtly BEHIND each member card. */
+/* Keep member cards solid; let the page Matrix rain appear only in the
+   empty spaces around the cards in the Members section. */
 #grid .card{
-  background:linear-gradient(135deg,rgba(20,36,66,.58),rgba(9,18,36,.64)) !important;
-  -webkit-backdrop-filter:blur(1px);
-  backdrop-filter:blur(1px);
+  background:linear-gradient(135deg,rgba(20,36,66,.99),rgba(9,18,36,1)) !important;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
 }
 #grid .card .card-rain{display:none !important;}
 #grid .card:before{
