@@ -524,7 +524,7 @@ async function loadAchievements(){
  const feed=document.getElementById("achievementFeed");if(!feed||!db)return;
  const {data,error}=await db.from("achievements").select("*").order("created_at",{ascending:false});
  if(error){console.warn("Achievement feed:",error.message);return;}
- feed.innerHTML=(data||[]).map(a=>'<article class="achievement-item"><h3>'+esc(a.title)+'</h3><p>'+esc(a.description)+'</p>'+(a.achievement_date?'<time>'+esc(a.achievement_date)+'</time>':'')+'</article>').join("")||'<p class="achievement-empty">No achievements have been shared yet. Please check back soon for updates from our batch!</p>';
+ feed.innerHTML=(data||[]).map(a=>'<article class="achievement-item">'+(a.image_url?'<img class="achievement-photo" src="'+esc(a.image_url)+'" alt="'+esc(a.title)+'" loading="lazy">':'')+'<h3>'+esc(a.title)+'</h3><p>'+esc(a.description)+'</p>'+(a.achievement_date?'<time>'+esc(a.achievement_date)+'</time>':'')+'</article>').join("")||
  const adminBox=document.getElementById("adminAchievements");
  if(adminBox)adminBox.innerHTML=(data||[]).map(a=>'<div class="admin-row"><span>'+esc(a.title)+'</span><button class="danger-btn" data-achievement-delete="'+esc(a.id)+'" type="button">Delete</button></div>').join("")||"<p>No achievements yet.</p>";
  adminBox?.querySelectorAll("[data-achievement-delete]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("Delete this achievement?"))return;const {error}=await db.from("achievements").delete().eq("id",b.dataset.achievementDelete);if(error){say("Delete failed: "+error.message);return;}say("Achievement deleted.");await loadAchievements();}));
@@ -1435,6 +1435,7 @@ h2{color:#eff7ff;font-size:clamp(36px,4.5vw,54px);letter-spacing:-.07em}
 .value b{color:#e7f3ff}
 .value span{color:#8ea4b9;line-height:1.7}
 .icon{background:rgba(100,229,237,.1);border:1px solid rgba(100,229,237,.15);border-radius:12px}
+.achievement-photo{display:block;width:100%;max-height:300px;object-fit:cover;border-radius:10px;margin:0 0 14px;border:1px solid rgba(100,229,237,.18)}
 .achievement-item{padding:16px;border:1px solid rgba(100,229,237,.16);border-radius:14px;background:rgba(10,24,41,.7);margin:10px 0}
 footer{background:rgba(5,13,24,.65);border-top-color:rgba(100,229,237,.13);padding:32px 0 40px}
 .foot{color:#8298ad}
