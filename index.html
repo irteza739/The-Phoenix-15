@@ -338,13 +338,11 @@ nav#nav a.admin-trigger{position:relative;z-index:10000;display:inline-flex;alig
   <span class="cyan">const char</span> *dept = <span class="green">"CSE"</span>;
   <span class="cyan">int</span> year = <span class="violet">2026</span>;
 
-  printf(<span class="green">"%s | %s %d
-"</span>, TEAM, dept, year);
+  printf(<span class="green">"%s | %s %d\\n"</span>, TEAM, dept, year);
 
   <span class="muted">// every member, one by one</span>
   <span class="cyan">for</span> (<span class="cyan">int</span> i = 1; i &lt;= 15; i++) {
-    printf(<span class="green">"member %02d: ready
-"</span>, i);
+    printf(<span class="green">"member %02d: ready\\n"</span>, i);
   }
   <span class="cyan">return</span> 0;
 }<span class="green">▌</span></div></div>
@@ -1131,6 +1129,69 @@ body:before{animation:phoenixAura 22s ease-in-out infinite alternate}
   panel.style.transform="";
   panel.style.animationPlayState="";
  });
+})();
+</script>
+
+
+<style id="phoenix-final-terminal-motion-and-nowrap">
+/* Animate the whole OUTER terminal frame. The code text remains still. */
+#home .terminal{
+ transform-origin:50% 50%!important;
+ transform-style:preserve-3d!important;
+ animation:phoenixTerminalFrameMotion 5.2s ease-in-out infinite!important;
+ transition:box-shadow .35s,border-color .35s!important;
+ will-change:transform;
+}
+@keyframes phoenixTerminalFrameMotion{
+ 0%,100%{transform:perspective(1100px) translate3d(0,0,0) rotateX(2deg) rotateY(-5deg)!important}
+ 50%{transform:perspective(1100px) translate3d(0,-13px,24px) rotateX(-2deg) rotateY(5deg)!important}
+}
+#home .terminal:hover{box-shadow:0 38px 90px rgba(0,0,0,.52),0 0 45px rgba(100,229,237,.20),0 0 25px rgba(165,139,255,.14)!important}
+#home .terminal .code{
+ display:block!important;
+ white-space:pre!important;
+ overflow-x:auto!important;
+ overflow-y:hidden!important;
+ overflow-wrap:normal!important;
+ word-break:normal!important;
+ hyphens:none!important;
+ transform:none!important;
+ animation:none!important;
+ transition:none!important;
+ max-width:100%;
+ scrollbar-width:thin;
+ scrollbar-color:rgba(100,229,237,.45) rgba(165,139,255,.08);
+}
+#home .terminal .code::-webkit-scrollbar{height:5px}
+#home .terminal .code::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#64e5ed,#a58bff);border-radius:8px}
+@media(max-width:760px){
+ #home .terminal{animation:phoenixTerminalFrameMotionMobile 5.8s ease-in-out infinite!important}
+ @keyframes phoenixTerminalFrameMotionMobile{
+  0%,100%{transform:perspective(900px) translateY(0) rotateY(-1.5deg)!important}
+  50%{transform:perspective(900px) translateY(-7px) rotateY(1.5deg)!important}
+ }
+ #home .terminal .code{font-size:10px!important;padding:16px 13px 20px!important}
+}
+</style>
+<script id="phoenix-terminal-frame-motion-enforcer">
+(()=>{
+ const box=document.querySelector("#home .terminal");
+ if(!box)return;
+ /* Use Web Animations so earlier pointer handlers cannot cancel the frame motion. */
+ if(box.__phoenixFrameAnimation)box.__phoenixFrameAnimation.cancel();
+ const mobile=matchMedia("(max-width:760px)");
+ const keyframes=()=>mobile.matches?[
+  {transform:"perspective(900px) translateY(0) rotateY(-1.5deg)"},
+  {transform:"perspective(900px) translateY(-7px) rotateY(1.5deg)"},
+  {transform:"perspective(900px) translateY(0) rotateY(-1.5deg)"}
+ ]:[
+  {transform:"perspective(1100px) translate3d(0,0,0) rotateX(2deg) rotateY(-5deg)"},
+  {transform:"perspective(1100px) translate3d(0,-13px,24px) rotateX(-2deg) rotateY(5deg)"},
+  {transform:"perspective(1100px) translate3d(0,0,0) rotateX(2deg) rotateY(-5deg)"}
+ ];
+ const start=()=>{box.__phoenixFrameAnimation=box.animate(keyframes(),{duration:5200,iterations:Infinity,easing:"ease-in-out",fill:"both"})};
+ start();
+ mobile.addEventListener?.("change",()=>{box.__phoenixFrameAnimation?.cancel();start()});
 })();
 </script>
 
