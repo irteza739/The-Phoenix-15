@@ -354,7 +354,7 @@ body{padding-top:64px!important}
     <div class="photo-upload"><label for="m_photo">Profile picture (JPG, PNG, WEBP — max 10 MB)</label><input id="m_photo" type="file" accept="image/jpeg,image/png,image/webp"><img id="photoPreview" class="photo-preview" alt="Selected profile picture preview"></div>
     <div class="admin-actions" style="grid-column:1/-1"><button class="save-btn" id="saveMember" type="submit">Add member</button><button class="plain-btn" id="newMember" type="button">Clear form</button></div>
    </form>
-   <h3 style="margin:24px 0 6px">Existing profiles</h3><div id="adminList"></div>
+   <h3 style="margin:24px 0 6px">Existing profiles</h3><div id="adminList"></div><button class="plain-btn" id="restoreSeed" type="button" style="display:none;margin-top:14px">Restore 5 starter member records</button>
   </div>
   <div class="admin-status" id="adminStatus">Admin login is protected. Visitors cannot edit website content.</div>
  </div>
@@ -409,7 +409,9 @@ function attachTilt(){
 async function loadMembers(){
  if(!db)return;
  const {data,error}=await db.from("members").select("*").order("created_at",{ascending:true});
- if(!error && data){people=data.map(p=>({dbid:p.id,name:p.name,role:p.role||"Student",id:p.student_id||"—",wa:p.whatsapp||"",email:p.email||"",facebook:p.facebook||"",linkedin:p.linkedin||"",photo_url:p.photo_url||""}));render();}
+ if(!error && data && data.length){people=data.map(p=>({dbid:p.id,name:p.name,role:p.role||"Student",id:p.student_id||"—",wa:p.whatsapp||"",email:p.email||"",facebook:p.facebook||"",linkedin:p.linkedin||"",photo_url:p.photo_url||""}));render();}
+ else if(!error && (!data || data.length===0)){people=[...seedPeople];render();}
+ else if(error){console.error("Phoenix-15 member loading failed:",error.message);people=[...seedPeople];render();}
 }
 search.addEventListener("input",render);render();
 document.getElementById("m_photo").addEventListener("change",e=>{const file=e.target.files[0],preview=document.getElementById("photoPreview");if(!file){preview.style.display=editingPhotoUrl?"block":"none";preview.src=editingPhotoUrl;return;}if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>10*1024*1024){say("Choose a JPG, PNG or WEBP image smaller than 10 MB.");e.target.value="";return;}preview.src=URL.createObjectURL(file);preview.style.display="block";});
@@ -456,7 +458,9 @@ async function refreshAdminList(){
  adminList.innerHTML=(data||[]).map(p=>`<div class="admin-row"><span>${esc(p.name)} · ${esc(p.student_id||"—")}</span><div><button class="plain-btn" data-edit="${p.id}">Edit</button><button class="danger-btn" data-delete="${p.id}">Delete</button></div></div>`).join("")||"<p>No members yet. Add your first member above.</p>";
  adminList.querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>editMember((data||[]).find(p=>p.id===b.dataset.edit))));
  adminList.querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>deleteMember(b.dataset.delete)));
+ const restoreButton=document.getElementById("restoreSeed");restoreButton.style.display=(data||[]).length===0?"inline-block":"none";
 }
+document.getElementById("restoreSeed").addEventListener("click",async()=>{if(!currentUser||!db)return;if(!confirm("Restore the 5 starter member records to Supabase?"))return;say("Restoring starter records…");const rows=seedPeople.map(p=>({name:p.name,role:p.role,student_id:p.id==="—"?"":p.id,whatsapp:p.wa,email:p.email,facebook:p.facebook,linkedin:p.linkedin}));const {error}=await db.from("members").insert(rows);if(error){say("Restore failed: "+error.message);return;}say("Five starter member records restored. You can now edit them below.");await refreshAdminList();await loadMembers();});
 function editMember(p){
  editingId=p.id;
  editingPhotoUrl=p.photo_url||"";const fields={name:p.name,role:p.role,studentId:p.student_id,whatsapp:p.whatsapp,email:p.email,facebook:p.facebook,linkedin:p.linkedin};
