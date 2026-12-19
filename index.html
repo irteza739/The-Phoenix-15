@@ -626,26 +626,26 @@ document.querySelector(".terminal")?.addEventListener("pointerleave",function(){
 </script>
 
 <script id="phoenix-code-rain">
-/* Classic Matrix rain: many simultaneous falling streams with glowing trails. */
+/* Classic Matrix digital rain: dense green streams behind the page content. */
 (()=>{
  const configs=[
-  {sectionId:'home',canvasId:'codeRain',font:16,speed:.92,streams:1},
-  {sectionId:'members',canvasId:'membersCodeRain',font:16,speed:.82,streams:1}
+  {sectionId:'home',canvasId:'codeRain',font:16,speed:.95},
+  {sectionId:'members',canvasId:'membersCodeRain',font:16,speed:.88}
  ];
- const glyphs='01アイウエオカキクケコサシスセソタチツテトナニヌネノ{}[]<>/\\*+-=';
- const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(reduced)return;
+ const glyphs='01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン{}[]<>/\\*+-=';
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const cleanups=[];
  configs.forEach(({sectionId,canvasId,font,speed})=>{
-  const section=document.getElementById(sectionId);
-  const canvas=document.getElementById(canvasId);
+  const section=document.getElementById(sectionId),canvas=document.getElementById(canvasId);
   if(!section||!canvas)return;
   const ctx=canvas.getContext('2d',{alpha:true});
   let width=0,height=0,dpr=1,columns=[],frame=0,last=0;
+  const randomGlyph=()=>glyphs[Math.floor(Math.random()*glyphs.length)];
   function makeColumn(randomStart=true){
-   const length=8+Math.floor(Math.random()*20);
-   return {y:randomStart?-(Math.random()*height/font):-(Math.random()*30),
-    length,speed:speed*(.65+Math.random()*.9),chars:Array.from({length},()=>glyphs[Math.floor(Math.random()*glyphs.length)])};
+   const length=12+Math.floor(Math.random()*25);
+   return {y:randomStart?-(Math.random()*(height/font+length)):-(Math.random()*24),
+    length,speed:speed*(.72+Math.random()*.82),
+    chars:Array.from({length},randomGlyph)};
   }
   function resize(){
    dpr=Math.min(devicePixelRatio||1,2);
@@ -653,16 +653,13 @@ document.querySelector(".terminal")?.addEventListener("pointerleave",function(){
    canvas.width=Math.max(1,Math.floor(width*dpr));
    canvas.height=Math.max(1,Math.floor(height*dpr));
    ctx.setTransform(dpr,0,0,dpr,0,0);
-   const count=Math.ceil(width/font);
-   columns=Array.from({length:count},()=>makeColumn(true));
+   columns=Array.from({length:Math.ceil(width/font)},()=>makeColumn(true));
   }
   function draw(time){
    frame=requestAnimationFrame(draw);
-   if(time-last<32)return;
-   last=time;
-   ctx.clearRect(0,0,width,height);
-   ctx.font='bold '+font+'px "DM Mono",monospace';
-   ctx.textBaseline='top';
+   if(time-last<30)return;
+   last=time;ctx.clearRect(0,0,width,height);
+   ctx.font='bold '+font+'px "DM Mono",monospace';ctx.textBaseline='top';
    columns.forEach((stream,i)=>{
     const x=i*font;
     for(let n=0;n<stream.length;n++){
@@ -670,24 +667,19 @@ document.querySelector(".terminal")?.addEventListener("pointerleave",function(){
      if(y < -font || y > height+font)continue;
      const fade=1-n/stream.length;
      if(n===0){
-      ctx.fillStyle='rgba(225,255,245,.98)';
-      ctx.shadowColor='#62ffbd';ctx.shadowBlur=14;
+      ctx.fillStyle='rgba(235,255,245,.98)';ctx.shadowColor='#65ffad';ctx.shadowBlur=16;
      }else{
-      const alpha=Math.max(.08,fade*.82);
-      ctx.fillStyle='rgba(35,255,130,'+alpha+')';
-      ctx.shadowColor='#00e879';ctx.shadowBlur= n<4?8:2;
+      ctx.fillStyle='rgba(25,255,112,'+Math.max(.12,fade*.9)+')';
+      ctx.shadowColor='#00f36b';ctx.shadowBlur=n<5?10:3;
      }
-     const ch=stream.chars[n]||glyphs[Math.floor(Math.random()*glyphs.length)];
-     ctx.fillText(ch,x,y);
-     if(Math.random()>.985)stream.chars[n]=glyphs[Math.floor(Math.random()*glyphs.length)];
+     ctx.fillText(stream.chars[n],x,y);
+     if(Math.random()>.975)stream.chars[n]=randomGlyph();
     }
-    ctx.shadowBlur=0;
-    stream.y+=stream.speed;
+    ctx.shadowBlur=0;stream.y+=stream.speed;
     if(stream.y-stream.length>height/font+2)columns[i]=makeColumn(false);
    });
   }
-  const observer=new ResizeObserver(resize);
-  observer.observe(section);resize();
+  const observer=new ResizeObserver(resize);observer.observe(section);resize();
   frame=requestAnimationFrame(draw);
   cleanups.push(()=>{cancelAnimationFrame(frame);observer.disconnect()});
  });
