@@ -716,4 +716,13 @@ document.querySelector(".terminal")?.addEventListener("pointerleave",function(){
 })();
 </script>
 
+
+<style id="phoenix-emergency-visibility-fix">
+/* Recovery guard: keep the page dark and visible if an animation/reveal script fails. */
+html,body{background:#080d1b!important;color:#f3f6ff!important;min-height:100%;visibility:visible!important}
+body{min-height:100vh}
+body>header,body>main,body>footer{display:block!important;visibility:visible!important;opacity:1!important}
+main .hero,main .section,main .wrap,header .nav,footer .wrap{visibility:visible!important;opacity:1!important}
+.reveal-ready .reveal{opacity:1!important;transform:none!important}
+</style>
 </body></html>
