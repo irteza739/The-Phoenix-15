@@ -481,13 +481,7 @@ const supabaseReady = SUPABASE_URL.startsWith("https://") &&
   !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
 const db = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
-const seedPeople = [
- {name:"Irtiza Khan",role:"Student",id:"25CSE012",wa:"+8801814217465",email:"irteza739@gmail.com",facebook:"https://www.facebook.com/",linkedin:"https://www.linkedin.com/"},
- {name:"Nusrat Jahan",role:"Student",id:"2021-0152",wa:"+8801811000002",email:"nusrat@example.com",facebook:"https://www.facebook.com/",linkedin:"https://www.linkedin.com/"},
- {name:"Tanvir Ahmed",role:"Student",id:"2021-0167",wa:"+8801911000003",email:"tanvir@example.com",facebook:"https://www.facebook.com/",linkedin:"https://www.linkedin.com/"},
- {name:"Sadia Islam",role:"Student",id:"2021-0173",wa:"+8801611000004",email:"sadia@example.com",facebook:"https://www.facebook.com/",linkedin:"https://www.linkedin.com/"},
- {name:"New person",role:"Student",id:"—",wa:"",email:"",facebook:"",linkedin:""}
-];
+// Member profiles are loaded exclusively from public.members in Supabase.
 let people = [], editingId = null, currentUser = null, editingPhotoUrl = "";
 const grid=document.getElementById("grid"),search=document.getElementById("search"),count=document.getElementById("count");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -499,7 +493,7 @@ function render(){
  const matches=people.filter(p=>(p.name+" "+p.id).toLowerCase().includes(q)).slice().sort(compareStudentIds);
  count.textContent=String(matches.length).padStart(2,"0")+" MEMBERS";
  document.getElementById("profileTotal").textContent=String(people.length).padStart(2,"0");
- if(!matches.length){grid.innerHTML='<div class="empty">No team members match that search.</div>';return}
+ if(!matches.length){grid.innerHTML='<div class="empty">'+(people.length?'No team members match that search.':'No members have been added yet. Please check back soon!')+'</div>';return}
  grid.innerHTML=matches.map((p,index)=>{
   const i=index+1,initial=(p.name.trim()[0]||"?").toUpperCase();
   const phone=p.wa?'<a href="https://wa.me/'+p.wa.replace(/\\D/g,"")+'" target="_blank" rel="noopener">'+esc(p.wa)+' ↗</a>':'Not provided';
