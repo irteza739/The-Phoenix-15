@@ -1891,4 +1891,42 @@ document.addEventListener("DOMContentLoaded",()=>{
   transition:width .08s linear;
 }
 </style>
+
+
+<style id="phoenix-member-card-spacing-links-final">
+/* Compact member details, align labels closer to the left, and highlight links. */
+#grid .details .detail{
+  grid-template-columns:90px minmax(0,1fr)!important;
+  gap:6px!important;
+  padding:7px 0!important;
+  line-height:1.4!important;
+}
+#grid .details .detail .label{
+  justify-self:start!important;
+  text-align:left!important;
+  padding-left:0!important;
+}
+#grid .details .detail .value{
+  min-width:0!important;
+  line-height:1.4!important;
+}
+#grid .details .detail .value a,
+#grid .details .detail a{
+  color:#60a5fa!important;
+  font-weight:750!important;
+  border-bottom-color:rgba(96,165,250,.55)!important;
+}
+#grid .details .detail .value a:hover,
+#grid .details .detail a:hover{
+  color:#93c5fd!important;
+}
+@media(max-width:520px){
+  #grid .details .detail{
+    grid-template-columns:84px minmax(0,1fr)!important;
+    gap:5px!important;
+    padding:6px 0!important;
+  }
+}
+</style>
+
 </body></html>
