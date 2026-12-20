@@ -1910,7 +1910,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 
 
 <style id="phoenix-member-card-spacing-links-final">
-/* Add breathing room before labels and align their values consistently. */
+/* Keep labels readable and indent member information; only social profile links are blue. */
 #grid .details .detail{
   grid-template-columns:100px minmax(0,1fr)!important;
   gap:8px!important;
@@ -1924,17 +1924,17 @@ document.addEventListener("DOMContentLoaded",()=>{
 }
 #grid .details .detail .value{
   min-width:0!important;
-  padding-left:2px!important;
+  padding-left:10px!important;
   line-height:1.4!important;
 }
-#grid .details .detail .value a,
-#grid .details .detail a{
+#grid .details .detail:nth-child(5) .value a,
+#grid .details .detail:nth-child(6) .value a{
   color:#60a5fa!important;
   font-weight:750!important;
   border-bottom-color:rgba(96,165,250,.55)!important;
 }
-#grid .details .detail .value a:hover,
-#grid .details .detail a:hover{
+#grid .details .detail:nth-child(5) .value a:hover,
+#grid .details .detail:nth-child(6) .value a:hover{
   color:#93c5fd!important;
 }
 @media(max-width:520px){
@@ -1944,6 +1944,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     padding:6px 0!important;
   }
   #grid .details .detail .label{padding-left:7px!important}
+  #grid .details .detail .value{padding-left:8px!important}
 }
 </style>
 
