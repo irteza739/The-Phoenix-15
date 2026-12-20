@@ -575,7 +575,7 @@ async function loadAchievements(){
  let data;
  try{data=await fetchPublicRows("achievements","created_at.desc");}
  catch(error){console.error("Phoenix-15 achievement loading failed:",error);feed.innerHTML='<p class="achievement-empty">Could not load achievements. Please refresh later.</p>';return;}
- feed.innerHTML=(data||[]).map(a=>{let imgs=[];if(a.image_url){try{const parsed=JSON.parse(a.image_url);imgs=Array.isArray(parsed)?parsed:[a.image_url];}catch(_){imgs=[a.image_url];}}return '<article class="achievement-item">'+(imgs.length?'<div class="achievement-gallery">'+imgs.map((url,i)=>'<img class="achievement-photo" style="--achievement-photo-index:'+i+'" src="'+esc(url)+'" alt="'+esc(a.title)+' — photo '+(i+1)+'" loading="lazy">').join("")+'</div>':'')+'<h3>'+esc(a.title)+'</h3><p>'+esc(a.description)+'</p>'+(a.achievement_date?'<time>'+esc(a.achievement_date)+'</time>':'')+'</article>';}).join("")||'<p class="achievement-empty">Our batch achievements and milestones will appear here. No achievements have been shared yet.</p>';
+ feed.innerHTML=(data||[]).map(a=>{let imgs=[];if(a.image_url){try{const parsed=JSON.parse(a.image_url);imgs=Array.isArray(parsed)?parsed:[a.image_url];}catch(_){imgs=[a.image_url];}}return '<article class="achievement-item">'+(imgs.length?'<div class="achievement-gallery'+(imgs.length>1?' achievement-gallery-auto':'')+'"><div class="achievement-gallery-track">'+imgs.map((url,i)=>'<img class="achievement-photo" src="'+esc(url)+'" alt="'+esc(a.title)+' — photo '+(i+1)+'" loading="lazy">').join("")+(imgs.length>1?imgs.map((url,i)=>'<img class="achievement-photo" src="'+esc(url)+'" alt="" aria-hidden="true" loading="lazy">').join(""):'')+'</div></div>':'')+'<h3>'+esc(a.title)+'</h3><p>'+esc(a.description)+'</p>'+(a.achievement_date?'<time>'+esc(a.achievement_date)+'</time>':'')+'</article>';}).join("")||'<p class="achievement-empty">Our batch achievements and milestones will appear here. No achievements have been shared yet.</p>';
  }
 
 
@@ -2263,10 +2263,16 @@ html.phoenix-about-visible #phoenixFullPageRain{
 
 <style id="phoenix-member-social-links-darker">#grid .details .detail:nth-child(5) .value a,#grid .details .detail:nth-child(6) .value a{color:#3b82f6!important;border-bottom-color:rgba(59,130,246,.65)!important}#grid .details .detail:nth-child(5) .value a:hover,#grid .details .detail:nth-child(6) .value a:hover{color:#60a5fa!important}</style>
 <style id="phoenix-achievement-left-to-right-animation">
-/* Public website: achievement photos enter smoothly from left to right, one after another. */
-#about .achievement-gallery .achievement-photo{opacity:0;transform:translateX(-34px) scale(.96);animation:phoenixAchievementPhotoIn .65s cubic-bezier(.2,.75,.25,1) forwards;animation-delay:calc(var(--achievement-photo-index,0)*120ms);will-change:transform,opacity}
-@keyframes phoenixAchievementPhotoIn{to{opacity:1;transform:translateX(0) scale(1)}}
-@media(prefers-reduced-motion:reduce){#about .achievement-gallery .achievement-photo{opacity:1;transform:none;animation:none}}
+/* Multiple achievement photos auto-scroll from left to right, continuously. */
+#about .achievement-gallery{display:block;overflow:hidden;position:relative;width:100%;margin:0 0 14px}
+#about .achievement-gallery-track{display:flex;gap:10px;width:max-content}
+#about .achievement-gallery-auto .achievement-gallery-track{animation:phoenixAchievementAutoScroll 24s linear infinite}
+#about .achievement-gallery-auto:hover .achievement-gallery-track{animation-play-state:paused}
+#about .achievement-gallery .achievement-photo{flex:0 0 min(100%,420px);width:min(100%,420px);height:220px;object-fit:cover;border-radius:12px;border:1px solid rgba(100,229,237,.2);display:block}
+#about .achievement-gallery-auto .achievement-photo{flex-basis: min(100vw - 48px,420px)}
+@keyframes phoenixAchievementAutoScroll{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 5px))}}
+@media(max-width:520px){#about .achievement-gallery .achievement-photo{flex-basis:calc(100vw - 64px);width:calc(100vw - 64px);height:180px}}
+@media(prefers-reduced-motion:reduce){#about .achievement-gallery-track{animation:none!important}}
 </style>
 </body></html>
 
