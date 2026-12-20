@@ -1894,20 +1894,21 @@ document.addEventListener("DOMContentLoaded",()=>{
 
 
 <style id="phoenix-member-card-spacing-links-final">
-/* Compact member details, align labels closer to the left, and highlight links. */
+/* Add breathing room before labels and align their values consistently. */
 #grid .details .detail{
-  grid-template-columns:90px minmax(0,1fr)!important;
-  gap:6px!important;
+  grid-template-columns:100px minmax(0,1fr)!important;
+  gap:8px!important;
   padding:7px 0!important;
   line-height:1.4!important;
 }
 #grid .details .detail .label{
   justify-self:start!important;
   text-align:left!important;
-  padding-left:0!important;
+  padding-left:8px!important;
 }
 #grid .details .detail .value{
   min-width:0!important;
+  padding-left:2px!important;
   line-height:1.4!important;
 }
 #grid .details .detail .value a,
@@ -1922,10 +1923,11 @@ document.addEventListener("DOMContentLoaded",()=>{
 }
 @media(max-width:520px){
   #grid .details .detail{
-    grid-template-columns:84px minmax(0,1fr)!important;
-    gap:5px!important;
+    grid-template-columns:94px minmax(0,1fr)!important;
+    gap:7px!important;
     padding:6px 0!important;
   }
+  #grid .details .detail .label{padding-left:7px!important}
 }
 </style>
 
