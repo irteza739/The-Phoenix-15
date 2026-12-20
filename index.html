@@ -382,7 +382,7 @@ nav#nav a[href="#about"]{display:none!important}
 <button id="backToTop" type="button" aria-label="Back to top">↑</button>
 <header><div class="wrap nav">
 <a class="brand" href="#home"><img class="university-logo" src="university-logo.webp" alt="Gopalganj Science and Technology University logo"><span>The Phoenix-15</span></a>
-<nav id="nav"><a href="#home">Home</a><a href="#members">Members</a><a href="#about">About</a></nav>
+<nav id="nav"><a href="#home">Home</a><a href="#members">Members</a><a href="#about">About</a><a href="admin/">Admin</a></nav>
 <div style="display:flex;align-items:center;gap:10px"><button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button></div>
 </div></header>
 <main>
@@ -390,8 +390,8 @@ nav#nav a[href="#about"]{display:none!important}
 <div>
 <div class="eyebrow"><span class="dot"></span> CSE STUDENT TEAM · 2026</div>
 <h1 class="phoenix-hero-title"><span>The Phoenix-15.</span></h1>
-<div class="hero-tagline">Ready To Rise</div>
-<p class="intro">Meet The Phoenix-15 — a team of learners growing through code, creativity, and collaboration. Get to know the people behind the name.</p>
+<div class="hero-tagline" id="siteTagline">Ready To Rise</div>
+<p class="intro" id="siteIntro">Meet The Phoenix-15 — a team of learners growing through code, creativity, and collaboration. Get to know the people behind the name.</p>
 <div class="actions"><a class="btn primary" href="#members">Meet The batch <span aria-hidden="true" style="margin-left:9px">↓</span></a><a class="btn secondary" href="#about">About our batch</a></div>
 <div class="stats"><div class="stat"><strong id="profileTotal">00</strong><small>PROFILE PROVIDED</small></div><div class="stat"><strong>CSE</strong><small>FIELD OF STUDY</small></div><div class="stat"><strong>2026</strong><small>TEAM PROJECT</small></div></div>
 </div>
@@ -420,7 +420,7 @@ nav#nav a[href="#about"]{display:none!important}
 <p class="note">Member profiles are loaded directly from the live batch database.</p>
 </div></section>
 <section class="section" id="about"><div class="wrap about">
-<div><div class="kicker">A LITTLE ABOUT US</div><h2>One batch.<br>Many possibilities.</h2><p class="section-copy">The Phoenix-15 is a CSE student batch built on friendship, learning, creativity, and shared ambition. This page brings our batch members together and celebrates the journey we share.</p></div>
+<div><div class="kicker">A LITTLE ABOUT US</div><h2 id="aboutHeading">One batch.<br>Many possibilities.</h2><p class="section-copy" id="aboutText">The Phoenix-15 is a CSE student batch built on friendship, learning, creativity, and shared ambition. This page brings our batch members together and celebrates the journey we share.</p></div>
 <div class="values"><button class="value achievement-toggle" id="achievementToggle" type="button" aria-expanded="false" aria-controls="achievementPanel" onclick="var p=document.getElementById('achievementPanel');var o=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',String(!o));p.hidden=o;"><div class="icon">🏆</div><div><b>Achievement</b><span>Click to explore our batch achievements.</span></div><span class="achievement-chevron" aria-hidden="true">⌄</span></button><div class="achievement-panel" id="achievementPanel" hidden><h3>Our batch achievements and milestones.</h3><div id="achievementFeed" class="achievement-feed"><p class="achievement-empty">No achievements have been shared yet. Please check back soon for updates from our batch!</p></div></div><div class="value"><div class="icon">✦</div><div><b>Creativity</b><span>Turn ideas into useful things.</span></div></div><div class="value"><div class="icon">↗</div><div><b>Collaboration</b><span>Make progress by building together.</span></div></div></div>
 </div></section>
 </main>
@@ -487,6 +487,16 @@ async function fetchPublicRows(table,order){
  if(!response.ok){const detail=await response.text();throw new Error("Supabase "+response.status+": "+detail.slice(0,300));}
  return await response.json();
 }
+async function loadSiteSettings(){
+ try{
+  const rows=await fetchPublicRows("site_content","key.asc");
+  const settings=Object.fromEntries((rows||[]).map(row=>[row.key,row.value]));
+  if(settings.tagline)document.getElementById("siteTagline").textContent=settings.tagline;
+  if(settings.intro)document.getElementById("siteIntro").textContent=settings.intro;
+  if(settings.about_heading)document.getElementById("aboutHeading").innerHTML=esc(settings.about_heading).replace(/\\n/g,"<br>");
+  if(settings.about_text)document.getElementById("aboutText").textContent=settings.about_text;
+ }catch(error){console.warn("Phoenix-15 site settings unavailable:",error);}
+}
 async function loadAchievements(){
  const feed=document.getElementById("achievementFeed");if(!feed||!db)return;
  let data;
@@ -511,13 +521,13 @@ async function loadMembers(){
 search.addEventListener("input",render);render();
 
 if(db){
- loadMembers();loadAchievements();
+ loadMembers();loadAchievements();loadSiteSettings();
  // Keep public members and achievements synced across visitors immediately.
  let publicRefreshBusy=false;
  const refreshPublicContent=async()=>{
   if(publicRefreshBusy||document.visibilityState==="hidden")return;
   publicRefreshBusy=true;
-  try{await Promise.all([loadMembers(),loadAchievements()]);}
+  try{await Promise.all([loadMembers(),loadAchievements(),loadSiteSettings()]);}
   finally{publicRefreshBusy=false;}
  };
  db.channel("phoenix-public-content-live")
