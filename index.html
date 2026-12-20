@@ -596,7 +596,7 @@ search.addEventListener("input",render);render();
 
 
 {
- loadMembers();loadAchievements();loadSiteSettings();
+ loadMembers();
  // Refresh member list periodically and whenever this page becomes active.
  setInterval(()=>{if(document.visibilityState==="visible")loadMembers();},15000);
  window.addEventListener("storage",event=>{if(event.key==="phoenix15-public-update")loadMembers();});
