@@ -517,13 +517,21 @@ const grid=document.getElementById("grid"),search=document.getElementById("searc
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const idCollator=new Intl.Collator("en",{numeric:true,sensitivity:"base"});
 function compareStudentIds(a,b){
- const clean=v=>String(v??"").normalize("NFKC").trim().toUpperCase().replace(/\s+/g,"");
+ const clean=v=>String(v??"").normalize("NFKC").toUpperCase().replace(/[^A-Z0-9]/g,"");
  const x=clean(a.id),y=clean(b.id);
  const missingX=!x||x==="—",missingY=!y||y==="—";
  if(missingX!==missingY)return missingX?1:-1;
- if(missingX&&missingY)return idCollator.compare(String(a.name||""),String(b.name||""));
- return x.localeCompare(y,"en",{numeric:true,sensitivity:"base"})||
-  idCollator.compare(String(a.name||""),String(b.name||""));
+ if(missingX&&missingY)return String(a.name||"").localeCompare(String(b.name||""));
+ const parts=s=>s.match(/[A-Z]+|[0-9]+/g)||[s];
+ const ax=parts(x),ay=parts(y);
+ for(let i=0;i<Math.min(ax.length,ay.length);i++){
+  const nx=/^\d+$/.test(ax[i]),ny=/^\d+$/.test(ay[i]);
+  let cmp;
+  if(nx&&ny){const vx=BigInt(ax[i]),vy=BigInt(ay[i]);cmp=vx<vy?-1:vx>vy?1:0;}
+  else cmp=ax[i].localeCompare(ay[i],"en",{sensitivity:"base"});
+  if(cmp)return cmp;
+ }
+ return ax.length-ay.length||String(a.name||"").localeCompare(String(b.name||""));
 }
 function social(url,label){return url&&url!=="https://www.facebook.com/"&&url!=="https://www.linkedin.com/"?'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+label+' ↗</a>':'Not provided'}
 function render(){
