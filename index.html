@@ -661,7 +661,8 @@ body{position:relative!important}
 #phoenixFullPageRain{
   position:fixed!important;inset:0!important;
   width:100vw!important;height:100vh!important;
-  z-index:0!important;pointer-events:none!important;opacity:.62;
+  z-index:99999!important;pointer-events:none!important;opacity:.28!important;
+  mix-blend-mode:screen!important;
 }
 body>*:not(#phoenixFullPageRain):not(#pageProgress):not(#backToTop){
   position:relative;z-index:1;
@@ -678,7 +679,7 @@ body>*:not(#phoenixFullPageRain):not(#pageProgress):not(#backToTop){
   {sectionId:'body',canvasId:'phoenixFullPageRain',font:19,speed:.78}
  ];
  const glyphs='01';
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ /* Keep the requested Matrix rain active even when reduced-motion is enabled. */
  const cleanups=[];
  configs.forEach(({sectionId,canvasId,font,speed})=>{
   const section=document.getElementById(sectionId),canvas=document.getElementById(canvasId);
@@ -694,7 +695,7 @@ body>*:not(#phoenixFullPageRain):not(#pageProgress):not(#backToTop){
   function resize(){
    dpr=Math.min(devicePixelRatio||1,1.35);
    width=canvas.getBoundingClientRect().width;
-   height=sectionId==='body'?window.innerHeight:section.getBoundingClientRect().height;
+   height=window.innerHeight;
    canvas.width=Math.max(1,Math.floor(width*dpr));
    canvas.height=Math.max(1,Math.floor(height*dpr));
    ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -727,7 +728,7 @@ body>*:not(#phoenixFullPageRain):not(#pageProgress):not(#backToTop){
     if(stream.y-stream.length>height/font+2)columns[i]=makeColumn();
    });
   }
-  const observer=new ResizeObserver(resize);observer.observe(section);observer.observe(canvas);
+  const observer=new ResizeObserver(resize);observer.observe(canvas);
   addEventListener('resize',resize);
   resize();frame=requestAnimationFrame(draw);
   cleanups.push(()=>{cancelAnimationFrame(frame);observer.disconnect();removeEventListener('resize',resize)});
