@@ -2080,4 +2080,42 @@ body>*:not(script):not(style){
 }
 #codeRain,#membersCodeRain,#siteCodeRain{display:none!important}
 </style>
+
+<style id="phoenix-member-info-text-refresh">
+/* Give submitted member details a cleaner, stronger text treatment. */
+#grid .details .detail .value{
+  color:#f5f8ff!important;
+  font-family:Manrope,system-ui,sans-serif!important;
+  font-size:14px!important;
+  font-weight:750!important;
+  letter-spacing:.012em!important;
+  line-height:1.5!important;
+  background:linear-gradient(105deg,rgba(35,65,99,.72),rgba(18,37,63,.78))!important;
+  border:1px solid rgba(115,190,220,.24)!important;
+  border-left:3px solid rgba(100,229,237,.78)!important;
+  border-radius:10px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 4px 12px rgba(0,0,0,.12)!important;
+  text-shadow:0 1px 1px rgba(0,0,0,.18)!important;
+}
+#grid .details .detail .value a{
+  font:inherit!important;
+  color:inherit!important;
+  overflow-wrap:anywhere!important;
+}
+#grid .details .detail:nth-child(5) .value a,
+#grid .details .detail:nth-child(6) .value a{
+  color:#82c5ff!important;
+}
+#grid .details .detail .value a:hover{color:#b5e7ff!important}
+#grid .details .detail .label{
+  font-size:10px!important;
+  font-weight:850!important;
+  letter-spacing:.09em!important;
+  color:#a8bad2!important;
+}
+@media(max-width:760px){
+  #grid .details .detail .value{font-size:13px!important}
+}
+</style>
+
 </body></html>
