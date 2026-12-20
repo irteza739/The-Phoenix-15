@@ -2053,4 +2053,31 @@ document.addEventListener("DOMContentLoaded",()=>{
 }
 </style>
 
+
+<style id="phoenix-rain-layer-final-fix">
+/* Put the binary rain between the page background and the actual content. */
+html{background:#08121f!important}
+body{
+  position:relative!important;
+  z-index:auto!important;
+  background:transparent!important;
+}
+#phoenixFullPageRain{
+  display:block!important;
+  visibility:visible!important;
+  position:fixed!important;
+  inset:0!important;
+  width:100vw!important;
+  height:100vh!important;
+  z-index:1!important;
+  opacity:.58!important;
+  pointer-events:none!important;
+  mix-blend-mode:screen!important;
+}
+body>*:not(script):not(style){
+  position:relative;
+  z-index:2;
+}
+#codeRain,#membersCodeRain,#siteCodeRain{display:none!important}
+</style>
 </body></html>
