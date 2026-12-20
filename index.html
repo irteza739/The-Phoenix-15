@@ -429,7 +429,7 @@ nav#nav a[href="#about"]{display:none!important}
 <h1 class="phoenix-hero-title"><span>The Phoenix-15.</span></h1>
 <div class="hero-tagline" id="siteTagline">Ready To Rise</div>
 <p class="intro" id="siteIntro">Meet The Phoenix-15 — a team of learners growing through code, creativity, and collaboration. Get to know the people behind the name.</p>
-<div class="actions"><a class="btn primary" href="#members">Meet The batch <span aria-hidden="true" style="margin-left:9px">↓</span></a><a class="btn secondary" href="#about">About our batch</a></div>
+<div class="actions"><a class="btn primary" href="#members">Meet the batch <span aria-hidden="true" style="margin-left:9px">↓</span></a><a class="btn secondary" href="#about">About our batch</a></div>
 <div class="stats"><div class="stat"><strong id="profileTotal">00</strong><small>PROFILE PROVIDED</small></div><div class="stat"><strong>CSE</strong><small>FIELD OF STUDY</small></div><div class="stat"><strong>2026</strong><small>TEAM PROJECT</small></div></div>
 </div>
 <div class="terminal" aria-label="Code-themed team illustration"><div class="termhead"><i class="ball"></i><i class="ball"></i><i class="ball"></i><span class="filename">phoenix15.c</span></div>
@@ -575,7 +575,7 @@ async function loadAchievements(){
  let data;
  try{data=await fetchPublicRows("achievements","created_at.desc");}
  catch(error){console.error("Phoenix-15 achievement loading failed:",error);feed.innerHTML='<p class="achievement-empty">Could not load achievements. Please refresh later.</p>';return;}
- feed.innerHTML=(data||[]).map(a=>'<article class="achievement-item">'+(a.image_url?'<img class="achievement-photo" src="'+esc(a.image_url)+'" alt="'+esc(a.title)+'" loading="lazy">':'')+'<h3>'+esc(a.title)+'</h3><p>'+esc(a.description)+'</p>'+(a.achievement_date?'<time>'+esc(a.achievement_date)+'</time>':'')+'</article>').join("")||'<p class="achievement-empty">Our batch achievements and milestones will appear here. No achievements have been shared yet.</p>';
+ feed.innerHTML=(data||[]).map(a=>{let imgs=[];if(a.image_url){try{const parsed=JSON.parse(a.image_url);imgs=Array.isArray(parsed)?parsed:[a.image_url];}catch(_){imgs=[a.image_url];}}return '<article class="achievement-item">'+(imgs.length?'<div class="achievement-gallery">'+imgs.map((url,i)=>'<img class="achievement-photo" src="'+esc(url)+'" alt="'+esc(a.title)+' — photo '+(i+1)+'" loading="lazy">').join("")+'</div>':'')+'<h3>'+esc(a.title)+'</h3><p>'+esc(a.description)+'</p>'+(a.achievement_date?'<time>'+esc(a.achievement_date)+'</time>':'')+'</article>';}).join("")||'<p class="achievement-empty">Our batch achievements and milestones will appear here. No achievements have been shared yet.</p>';
  }
 
 
@@ -2268,7 +2268,7 @@ html.phoenix-about-visible #phoenixFullPageRain{
 /* Smaller Phoenix flame cursor + clearly visible soft smoke on every click. */
 @media (pointer:fine) and (hover:hover){
  html,body,body *{
-  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='39' viewBox='0 0 48 52'%3E%3Cpath d='M7 3C3 1 1 6 3 13l2 17c1 8 7 13 13 16l7 4c-1-7-3-12-7-16 7 4 12 8 15 15 3-5 2-11-2-16 6 2 10 5 13 10 3-8 0-16-7-21 5 0 8 2 11 5-1-9-8-15-18-16C22 6 16 2 7 3Z' fill='%230a3475' stroke='%23eaf7ff' stroke-width='2.1' stroke-linejoin='round'/%3E%3Cpath d='M8 6C6 12 9 25 13 31c3 5 8 8 13 11-3-7-8-13-11-17 7 3 13 8 17 15 1-7-3-14-10-19 7 1 13 4 18 9-2-8-9-14-19-15C17 9 12 6 8 6Z' fill='%232d83e8'/%3E%3Cpath d='M13 13c6-2 12 0 16 5-5-1-9 0-12 4 6-1 11 1 15 6-7-2-12 0-15 5-5-5-7-12-4-20Z' fill='%237fc9ff'/%3E%3Cpath d='M18 18c4-3 9-2 12 1-4 0-6 2-7 5 4-1 7 0 9 3-5-1-8 1-10 5-4-3-6-8-4-14Z' fill='%23f5fbff'/%3E%3Cpath d='M29 10c4 0 7 2 9 5-4-1-7-1-10 1' fill='none' stroke='%23051f50' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M27 25c3-2 7-1 9 2-3 0-5 2-6 4' fill='none' stroke='%23d9f2ff' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M22 39c4 1 7 4 8 8' fill='none' stroke='%23b9e5ff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 4 3, auto!important;
+  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='33' viewBox='0 0 48 52'%3E%3Cpath d='M7 3C3 1 1 6 3 13l2 17c1 8 7 13 13 16l7 4c-1-7-3-12-7-16 7 4 12 8 15 15 3-5 2-11-2-16 6 2 10 5 13 10 3-8 0-16-7-21 5 0 8 2 11 5-1-9-8-15-18-16C22 6 16 2 7 3Z' fill='%230a3475' stroke='%23eaf7ff' stroke-width='2.1' stroke-linejoin='round'/%3E%3Cpath d='M8 6C6 12 9 25 13 31c3 5 8 8 13 11-3-7-8-13-11-17 7 3 13 8 17 15 1-7-3-14-10-19 7 1 13 4 18 9-2-8-9-14-19-15C17 9 12 6 8 6Z' fill='%232d83e8'/%3E%3Cpath d='M13 13c6-2 12 0 16 5-5-1-9 0-12 4 6-1 11 1 15 6-7-2-12 0-15 5-5-5-7-12-4-20Z' fill='%237fc9ff'/%3E%3Cpath d='M18 18c4-3 9-2 12 1-4 0-6 2-7 5 4-1 7 0 9 3-5-1-8 1-10 5-4-3-6-8-4-14Z' fill='%23f5fbff'/%3E%3Cpath d='M29 10c4 0 7 2 9 5-4-1-7-1-10 1' fill='none' stroke='%23051f50' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M27 25c3-2 7-1 9 2-3 0-5 2-6 4' fill='none' stroke='%23d9f2ff' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M22 39c4 1 7 4 8 8' fill='none' stroke='%23b9e5ff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 4 3, auto!important;
  }
 }
 .phoenix-smoke-burst{position:fixed;left:0;top:0;width:0;height:0;z-index:2147483647;pointer-events:none;overflow:visible}
@@ -2314,3 +2314,4 @@ html.phoenix-about-visible #phoenixFullPageRain{
  document.addEventListener("click",e=>{if(e.button===0)emitSmoke(e.clientX,e.clientY)},true);
 })();
 </script>
+<style id="phoenix-achievement-multi-gallery">#about .achievement-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 14px}#about .achievement-gallery .achievement-photo{width:100%;height:170px;object-fit:cover;border-radius:12px;border:1px solid rgba(100,229,237,.2);display:block}#about .achievement-item{min-width:0}@media(max-width:520px){#about .achievement-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}#about .achievement-gallery .achievement-photo{height:135px}}</style>
