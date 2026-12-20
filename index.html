@@ -469,9 +469,6 @@ function saveMembers(items){
  localStorage.setItem(PHOENIX_MEMBERS_KEY, JSON.stringify(items));
 }
 function notifyPublicUpdate(type){
- try{localStorage.setItem("phoenix15-public-update",JSON.stringify({type,at:Date.now()}));}catch(error){}
-}
-
  try{
   if("BroadcastChannel" in window){
    const channel=new BroadcastChannel("phoenix15-public-updates");
@@ -482,7 +479,7 @@ function notifyPublicUpdate(type){
  try{localStorage.setItem("phoenix15-public-update",JSON.stringify({type,at:Date.now()}));}catch(error){}
 }
 
-// Member profiles are loaded exclusively from public.members in Supabase.
+// Member profiles saved by the Add Person form in this browser.
 let people = [];
 const grid=document.getElementById("grid"),search=document.getElementById("search"),count=document.getElementById("count");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -541,7 +538,7 @@ function loadMembers(){
 }
 search.addEventListener("input",render);render();
 
-// Public self-registration: submissions are inserted directly into public.members.
+// Public self-registration: save and display the new profile immediately.
 (()=>{
  const form=document.getElementById("publicMemberForm");
  const open=document.getElementById("openAddPerson");
@@ -579,7 +576,7 @@ search.addEventListener("input",render);render();
    console.error("Could not save member:",error);
    showStatus("Could not save this profile in this browser.","error");
   }
- });;
+ });
 })();
 
 
