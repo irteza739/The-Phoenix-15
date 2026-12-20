@@ -656,84 +656,80 @@ document.querySelector(".terminal")?.addEventListener("pointerleave",function(){
 
 
 <style id="phoenix-full-page-rain">
-/* Matrix rain covers the entire page, not just individual sections. */
-body{position:relative!important}
+/* One viewport-fixed Matrix layer behind every page section. */
+html{position:relative!important}
 #phoenixFullPageRain{
-  position:fixed!important;inset:0!important;
+  display:block!important;visibility:visible!important;
+  position:fixed!important;left:0!important;top:0!important;
   width:100vw!important;height:100vh!important;
-  z-index:99999!important;pointer-events:none!important;opacity:.28!important;
-  mix-blend-mode:screen!important;
+  z-index:0!important;opacity:.48!important;
+  pointer-events:none!important;mix-blend-mode:screen!important;
 }
-body>*:not(#phoenixFullPageRain):not(#pageProgress):not(#backToTop){
-  position:relative;z-index:1;
-}
-#codeRain,#membersCodeRain{display:none!important}
+body{position:relative!important;z-index:1!important;background:transparent!important}
+#codeRain,#membersCodeRain,#siteCodeRain{display:none!important;visibility:hidden!important}
 </style>
 <script id="phoenix-code-rain">
-/* Matrix rain in the exact Phoenix palette: 72% cyan, 28% purple. */
+/* Classic, dense binary Matrix rain across the complete website. */
 (()=>{
- const fullPageCanvas=document.createElement('canvas');
- fullPageCanvas.id='phoenixFullPageRain';fullPageCanvas.setAttribute('aria-hidden','true');
- document.body.prepend(fullPageCanvas);
- const configs=[
-  {sectionId:'body',canvasId:'phoenixFullPageRain',font:19,speed:.78}
- ];
- const glyphs='01';
- /* Keep the requested Matrix rain active even when reduced-motion is enabled. */
- const cleanups=[];
- configs.forEach(({sectionId,canvasId,font,speed})=>{
-  const section=document.getElementById(sectionId),canvas=document.getElementById(canvasId);
-  if(!section||!canvas)return;
+ const start=()=>{
+  if(document.getElementById('phoenixFullPageRain'))return;
+  const canvas=document.createElement('canvas');
+  canvas.id='phoenixFullPageRain';
+  canvas.setAttribute('aria-hidden','true');
+  document.documentElement.prepend(canvas);
   const ctx=canvas.getContext('2d',{alpha:true});
-  let width=0,height=0,dpr=1,columns=[],frame=0,last=0;
+  const glyphs='01',font=18;
+  let width=0,height=0,dpr=1,streams=[],raf=0,last=0;
   const randomGlyph=()=>glyphs[Math.floor(Math.random()*glyphs.length)];
-  function makeColumn(){
-   const length=10+Math.floor(Math.random()*22);
-   return {y:-(Math.random()*(height/font+length)),length,
-    speed:speed*(.72+Math.random()*.78),chars:Array.from({length},randomGlyph)};
+  function makeStream(){
+   const length=12+Math.floor(Math.random()*24);
+   return {y:-Math.random()*(height/font+length),length,
+    speed:.65+Math.random()*1.15,
+    chars:Array.from({length},randomGlyph)};
   }
   function resize(){
-   dpr=Math.min(devicePixelRatio||1,1.35);
-   width=canvas.getBoundingClientRect().width;
-   height=window.innerHeight;
+   dpr=Math.min(window.devicePixelRatio||1,1.5);
+   width=window.innerWidth;height=window.innerHeight;
    canvas.width=Math.max(1,Math.floor(width*dpr));
    canvas.height=Math.max(1,Math.floor(height*dpr));
    ctx.setTransform(dpr,0,0,dpr,0,0);
-   columns=Array.from({length:Math.ceil(width/font)},makeColumn);
+   streams=Array.from({length:Math.ceil(width/font)+1},makeStream);
   }
   function draw(time){
-   frame=requestAnimationFrame(draw);
-   if(time-last<48)return;
-   last=time;ctx.clearRect(0,0,width,height);
-   ctx.font='bold '+font+'px "DM Mono",monospace';ctx.textBaseline='top';
-   columns.forEach((stream,i)=>{
+   raf=requestAnimationFrame(draw);
+   if(time-last<38)return;
+   last=time;
+   ctx.clearRect(0,0,width,height);
+   ctx.font='bold '+font+'px monospace';
+   ctx.textBaseline='top';
+   streams.forEach((stream,i)=>{
     const x=i*font;
     for(let n=0;n<stream.length;n++){
      const y=(stream.y-n)*font;
      if(y < -font || y > height+font)continue;
      const fade=1-n/stream.length;
      if(n===0){
-      ctx.fillStyle='rgba(100,229,237,.96)';ctx.shadowColor='#64e5ed';ctx.shadowBlur=5;
-     }else if((i*7+n*3)%100<28){
-      ctx.fillStyle='rgba(165,139,255,'+Math.max(.12,fade*.76)+')';
-      ctx.shadowColor='#a58bff';ctx.shadowBlur=n<4?4:1;
+      ctx.fillStyle='rgba(190,255,210,.98)';
+      ctx.shadowColor='#39ff72';ctx.shadowBlur=12;
      }else{
-      ctx.fillStyle='rgba(100,229,237,'+Math.max(.12,fade*.78)+')';
-      ctx.shadowColor='#64e5ed';ctx.shadowBlur=n<4?8:3;
+      ctx.fillStyle='rgba(42,255,105,'+Math.max(.16,fade*.82)+')';
+      ctx.shadowColor='#00ff55';ctx.shadowBlur=n<5?7:2;
      }
      ctx.fillText(stream.chars[n],x,y);
-     if(Math.random()>.978)stream.chars[n]=randomGlyph();
+     if(Math.random()>.982)stream.chars[n]=randomGlyph();
     }
-    ctx.shadowBlur=0;stream.y+=stream.speed;
-    if(stream.y-stream.length>height/font+2)columns[i]=makeColumn();
+    ctx.shadowBlur=0;
+    stream.y+=stream.speed;
+    if(stream.y-stream.length>height/font+2)streams[i]=makeStream();
    });
   }
-  const observer=new ResizeObserver(resize);observer.observe(canvas);
-  addEventListener('resize',resize);
-  resize();frame=requestAnimationFrame(draw);
-  cleanups.push(()=>{cancelAnimationFrame(frame);observer.disconnect();removeEventListener('resize',resize)});
- });
- addEventListener('pagehide',()=>cleanups.forEach(fn=>fn()),{once:true});
+  window.addEventListener('resize',resize,{passive:true});
+  resize();
+  raf=requestAnimationFrame(draw);
+  window.addEventListener('pagehide',()=>cancelAnimationFrame(raf),{once:true});
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
+ else start();
 })();
 </script>
 <style id="phoenix-member-card-rain-fix">
