@@ -2183,12 +2183,12 @@ html.phoenix-about-visible #phoenixFullPageRain{opacity:0!important;visibility:h
 </style>
 <script id="phoenix-hide-rain-in-about">
 (function(){
- const about=document.getElementById('about');
- if(!about||!('IntersectionObserver' in window))return;
+ const aboutStart=document.querySelector('#about .about > div:first-child .kicker') || document.querySelector('#about .kicker');
+ if(!aboutStart||!('IntersectionObserver' in window))return;
  const observer=new IntersectionObserver(entries=>{
    document.documentElement.classList.toggle('phoenix-about-visible',entries.some(e=>e.isIntersecting));
- },{threshold:0.01});
- observer.observe(about);
+ },{threshold:0});
+ observer.observe(aboutStart);
 })();
 </script>
 
