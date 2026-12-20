@@ -2384,3 +2384,16 @@ html.phoenix-about-visible #phoenixFullPageRain{
   #grid .details .detail .label{font-size:13px!important}
 }
 </style>
+
+
+<style id="phoenix-disable-rain-in-about-final">
+/* Keep the rain effect completely disabled while the About section is visible. */
+html.phoenix-about-visible #phoenixFullPageRain,
+html.phoenix-about-visible #codeRain,
+html.phoenix-about-visible #membersCodeRain,
+html.phoenix-about-visible #siteCodeRain{
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+}
+</style>
