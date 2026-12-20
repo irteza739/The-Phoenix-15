@@ -2017,4 +2017,40 @@ document.addEventListener("DOMContentLoaded",()=>{
 }
 </style>
 
+
+<style id="phoenix-member-card-box-size-restore">
+/* Restore roomy member info boxes; refine only the text appearance. */
+#grid .details .detail .value{
+  box-sizing:border-box!important;
+  padding:12px 14px!important;
+  min-height:44px!important;
+  display:flex!important;
+  align-items:center!important;
+  font-family:Manrope,system-ui,sans-serif!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  line-height:1.55!important;
+  letter-spacing:.01em!important;
+  color:#f3f6ff!important;
+}
+#grid .details .detail .value a{
+  font:inherit!important;
+  color:inherit!important;
+}
+#grid .details .detail:nth-child(5) .value a,
+#grid .details .detail:nth-child(6) .value a{color:#75baff!important}
+#grid .card .identity .name{
+  font-family:Manrope,system-ui,sans-serif!important;
+  font-weight:850!important;
+  letter-spacing:-.035em!important;
+}
+@media(max-width:760px){
+  #grid .details .detail .value{
+    padding:10px 12px!important;
+    min-height:42px!important;
+    font-size:13px!important;
+  }
+}
+</style>
+
 </body></html>
