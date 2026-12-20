@@ -2264,11 +2264,18 @@ html.phoenix-about-visible #phoenixFullPageRain{
 <style id="phoenix-member-social-links-darker">#grid .details .detail:nth-child(5) .value a,#grid .details .detail:nth-child(6) .value a{color:#3b82f6!important;border-bottom-color:rgba(59,130,246,.65)!important}#grid .details .detail:nth-child(5) .value a:hover,#grid .details .detail:nth-child(6) .value a:hover{color:#60a5fa!important}</style>
 </body></html>
 
-<style id="phoenix-premium-cursor">
-/* Compact right-hand CSE cursor, available throughout the full page. */
-@media (pointer:fine) and (hover:hover){
- html,body,body *{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2238%22%20viewBox%3D%220%200%2044%2052%22%3E%3Cpath%20d%3D%22M13%2025V8.5a4.5%204.5%200%200%201%209%200V22l1.5-3a4%204%200%200%201%207.5%202l1%203a4%204%200%200%201%206.5%203l1%2010.5A12%2012%200%200%201%2027.6%2050h-7.2a12%2012%200%200%201-9.2-4.3L3%2035a4.7%204.7%200%200%201%206.8-6.5L13%2032z%22%20fill%3D%22%2366e8f2%22%20stroke%3D%22%23071426%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M22%2024l1.5-5a4%204%200%200%201%207.5%202l1%203M31%2025a4%204%200%200%201%207%202%22%20fill%3D%22none%22%20stroke%3D%22%23e8ffff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") 10 6, auto!important}
- a,button,[role="button"],input[type="submit"],input[type="button"]{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2238%22%20viewBox%3D%220%200%2044%2052%22%3E%3Cpath%20d%3D%22M13%2025V8.5a4.5%204.5%200%200%201%209%200V22l1.5-3a4%204%200%200%201%207.5%202l1%203a4%204%200%200%201%206.5%203l1%2010.5A12%2012%200%200%201%2027.6%2050h-7.2a12%2012%200%200%201-9.2-4.3L3%2035a4.7%204.7%200%200%201%206.8-6.5L13%2032z%22%20fill%3D%22%2366e8f2%22%20stroke%3D%22%23071426%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M22%2024l1.5-5a4%204%200%200%201%207.5%202l1%203M31%2025a4%204%200%200%201%207%202%22%20fill%3D%22none%22%20stroke%3D%22%23e8ffff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") 10 6,pointer!important}
-}
-@media (pointer:coarse){html,body,body *{cursor:auto!important}}
-</style>
+<script id="phoenix-right-hand-cursor">
+(async()=>{
+ if(!window.matchMedia('(pointer:fine)').matches||navigator.maxTouchPoints>0)return;
+ try{
+  const response=await fetch('assets/right-hand-cursor.b64',{cache:'force-cache'});
+  if(!response.ok)throw new Error('Cursor image unavailable');
+  const encoded=(await response.text()).trim();
+  if(!encoded.startsWith('iVBOR'))throw new Error('Invalid cursor image');
+  const style=document.createElement('style');
+  style.id='phoenix-right-hand-cursor-style';
+  style.textContent='html,body,body *{cursor:url("data:image/png;base64,'+encoded+'") 3 3,auto!important}';
+  document.head.appendChild(style);
+ }catch(error){console.warn('Phoenix hand cursor could not load:',error)}
+})();
+</script>
