@@ -2267,7 +2267,8 @@ html.phoenix-about-visible #phoenixFullPageRain{
 #about .achievement-gallery{display:block;overflow:hidden;position:relative;width:100%;margin:0 0 14px}
 #about .achievement-gallery-track{display:flex;gap:10px;width:max-content}
 #about .achievement-gallery-auto .achievement-gallery-track{animation:phoenixAchievementAutoScroll 24s linear infinite}
-#about .achievement-gallery-auto:hover .achievement-gallery-track{animation-play-state:paused}
+/* Hover alone does not pause; holding the mouse button does. */
+#about .achievement-gallery-auto.is-held .achievement-gallery-track{animation-play-state:paused!important}
 #about .achievement-gallery .achievement-photo{flex:0 0 var(--achievement-photo-width,170px);width:var(--achievement-photo-width,170px);height:170px;object-fit:cover;border-radius:12px;border:1px solid rgba(100,229,237,.2);display:block}
 @keyframes phoenixAchievementAutoScroll{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 5px))}}
 @media(max-width:520px){#about .achievement-gallery .achievement-photo{height:135px}}
@@ -2326,6 +2327,23 @@ html.phoenix-about-visible #phoenixFullPageRain{
   setTimeout(()=>burst.remove(),1350);
  };
  document.addEventListener("click",e=>{if(e.button===0)emitSmoke(e.clientX,e.clientY)},true);
+})();
+</script>
+<script id="phoenix-achievement-hold-to-pause">
+(()=>{
+ let heldGallery=null;
+ document.addEventListener('pointerdown',e=>{
+  const gallery=e.target.closest('#about .achievement-gallery-auto');
+  if(!gallery)return;
+  heldGallery=gallery;
+  gallery.classList.add('is-held');
+ });
+ const resume=()=>{
+  if(heldGallery)heldGallery.classList.remove('is-held');
+  heldGallery=null;
+ };
+ window.addEventListener('pointerup',resume);
+ window.addEventListener('pointercancel',resume);
 })();
 </script>
 <style id="phoenix-achievement-multi-gallery">#about .achievement-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 14px}#about .achievement-gallery .achievement-photo{width:100%;height:170px;object-fit:cover;border-radius:12px;border:1px solid rgba(100,229,237,.2);display:block}#about .achievement-item{min-width:0}@media(max-width:520px){#about .achievement-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}#about .achievement-gallery .achievement-photo{height:135px}}</style>
