@@ -376,6 +376,25 @@ nav#nav a[href="#about"]{display:none!important}
  .brand span{font-size:14px!important}
 }
 </style>
+<style id="phoenix-public-add-person">
+.add-member-wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:-4px 0 22px}
+.add-member-hint{font-size:11px;color:var(--muted)}
+.public-member-form{margin:0 0 26px;padding:24px;border:1px solid rgba(100,229,237,.3);border-radius:20px;background:linear-gradient(145deg,rgba(18,32,55,.98),rgba(8,17,32,.98));box-shadow:0 18px 48px #0006}
+.public-member-form[hidden]{display:none!important}
+.public-form-heading{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:20px}
+.public-form-heading h3{font-size:24px;letter-spacing:-.05em;margin:6px 0}
+.public-form-heading p{font-size:12px;color:var(--muted);margin:0}
+.form-close{border:1px solid var(--line);background:#ffffff0a;color:var(--text);border-radius:10px;width:36px;height:36px;font-size:22px;cursor:pointer}
+.public-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.public-form-grid label{display:grid;gap:7px;color:#cbd8ea;font-size:11px;font-weight:700}
+.public-form-grid input{width:100%;min-width:0;background:#ffffff09;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--text);font:13px Manrope;outline:none}
+.public-form-grid input:focus{border-color:#64e5edaa;box-shadow:0 0 0 3px #64e5ed15}
+.public-form-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+#publicFormStatus{font-size:12px;color:var(--muted)}
+#publicFormStatus.error{color:#ff9ca1}#publicFormStatus.success{color:var(--green)}
+#submitMember:disabled{opacity:.55;cursor:wait}
+@media(max-width:520px){.public-member-form{padding:17px}.public-form-grid{grid-template-columns:1fr}.add-member-wrap{align-items:flex-start;flex-direction:column;gap:7px}}
+</style>
 </head>
 <body>
 <div id="pageProgress" aria-hidden="true"></div>
@@ -416,6 +435,19 @@ nav#nav a[href="#about"]{display:none!important}
 <section class="section" id="members"><canvas id="membersCodeRain" aria-hidden="true"></canvas><div class="wrap">
 <div class="section-head"><div><div class="kicker">THE PEOPLE</div><h2>Meet the batch.</h2></div><p class="section-copy">Explore the member profiles and the contact information supplied for this project.</p></div>
 <div class="tools"><label class="search"><input id="search" type="search" placeholder="Search by name or student ID…" aria-label="Search team members"></label><span class="count" id="count">00 MEMBERS</span></div>
+<div class="add-member-wrap"><button class="addperson" id="openAddPerson" type="button">＋ Add Person</button><span class="add-member-hint">Join The Phoenix-15 by adding your profile.</span></div>
+<form id="publicMemberForm" class="public-member-form" hidden>
+ <div class="public-form-heading"><div><span class="kicker">JOIN THE BATCH</span><h3>Add your profile</h3><p>Submit your details and your profile will appear in Members.</p></div><button type="button" class="form-close" id="closeAddPerson" aria-label="Close form">×</button></div>
+ <div class="public-form-grid">
+  <label>Full name *<input name="name" type="text" maxlength="100" required placeholder="Your full name"></label>
+  <label>Student ID<input name="student_id" type="text" maxlength="40" placeholder="Your student ID"></label>
+  <label>Email<input name="email" type="email" maxlength="254" placeholder="name@example.com"></label>
+  <label>WhatsApp<input name="whatsapp" type="tel" maxlength="30" placeholder="+880..."></label>
+  <label>Facebook profile URL<input name="facebook" type="url" maxlength="500" placeholder="https://facebook.com/..."></label>
+  <label>LinkedIn profile URL<input name="linkedin" type="url" maxlength="500" placeholder="https://linkedin.com/in/..."></label>
+ </div>
+ <div class="public-form-actions"><button class="btn primary" id="submitMember" type="submit">Submit Profile</button><span id="publicFormStatus" role="status" aria-live="polite"></span></div>
+</form>
 <div class="grid" id="grid"></div>
 <p class="note">Member profiles are loaded directly from the live batch database.</p>
 </div></section>
@@ -519,6 +551,47 @@ async function loadMembers(){
  }
 }
 search.addEventListener("input",render);render();
+
+// Public self-registration: submissions are inserted directly into public.members.
+(()=>{
+ const form=document.getElementById("publicMemberForm");
+ const open=document.getElementById("openAddPerson");
+ const close=document.getElementById("closeAddPerson");
+ const status=document.getElementById("publicFormStatus");
+ const submit=document.getElementById("submitMember");
+ if(!form||!open||!close)return;
+ const showStatus=(message,kind="")=>{status.textContent=message;status.className=kind;};
+ open.addEventListener("click",()=>{form.hidden=false;form.scrollIntoView({behavior:"smooth",block:"center"});});
+ close.addEventListener("click",()=>{form.hidden=true;showStatus("");});
+ form.addEventListener("submit",async event=>{
+  event.preventDefault();
+  if(!db){showStatus("Registration is not connected yet. Please try again later.","error");return;}
+  const values=Object.fromEntries(new FormData(form).entries());
+  const payload={
+   name:String(values.name||"").trim(),
+   role:"Student",
+   student_id:String(values.student_id||"").trim()||null,
+   email:String(values.email||"").trim()||null,
+   whatsapp:String(values.whatsapp||"").trim()||null,
+   facebook:String(values.facebook||"").trim()||null,
+   linkedin:String(values.linkedin||"").trim()||null
+  };
+  if(!payload.name){showStatus("Please enter your full name.","error");return;}
+  submit.disabled=true;showStatus("Submitting your profile…");
+  try{
+   const {data,error}=await db.from("members").insert(payload).select("id").single();
+   if(error)throw error;
+   form.reset();showStatus("Successfully submitted! Your profile is now being added to Members.","success");
+   await loadMembers();
+   notifyPublicUpdate("members");
+  }catch(error){
+   console.error("Public member registration failed:",error);
+   const message=error?.code==="42501"?"Public submissions are not enabled in the database yet.":(error?.message||"Could not submit your profile. Please try again.");
+   showStatus(message,"error");
+  }finally{submit.disabled=false;}
+ });
+})();
+
 
 if(db){
  loadMembers();loadAchievements();loadSiteSettings();
