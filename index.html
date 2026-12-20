@@ -435,7 +435,7 @@ nav#nav a[href="#about"]{display:none!important}
 <section class="section" id="members"><canvas id="membersCodeRain" aria-hidden="true"></canvas><div class="wrap">
 <div class="section-head"><div><div class="kicker">THE PEOPLE</div><h2>Meet the batch.</h2></div><p class="section-copy">Explore the member profiles and the contact information supplied for this project.</p></div>
 <div class="tools"><label class="search"><input id="search" type="search" placeholder="Search by name or student ID…" aria-label="Search team members"></label><span class="count" id="count">00 MEMBERS</span></div>
-<div class="add-member-wrap"><button class="addperson" id="openAddPerson" type="button">＋ Add Person</button><span class="add-member-hint">Join The Phoenix-15 by adding your profile.</span></div>
+<div class="add-member-wrap"><button class="addperson" id="openAddPerson" type="button">＋ Add Person</button><span class="add-member-hint">Fill in the form to add your profile to the Members section.</span></div>
 <form id="publicMemberForm" class="public-member-form" hidden>
  <div class="public-form-heading"><div><span class="kicker">JOIN THE BATCH</span><h3>Add your profile</h3><p>Submit your details and your profile will appear in Members.</p></div><button type="button" class="form-close" id="closeAddPerson" aria-label="Close form">×</button></div>
  <div class="public-form-grid">
@@ -449,7 +449,7 @@ nav#nav a[href="#about"]{display:none!important}
  <div class="public-form-actions"><button class="btn primary" id="submitMember" type="submit">Submit Profile</button><span id="publicFormStatus" role="status" aria-live="polite"></span></div>
 </form>
 <div class="grid" id="grid"></div>
-<p class="note">Member profiles are loaded directly from the live batch database.</p>
+<p class="note">Profiles added from this form appear in the Members section on this browser.</p>
 </div></section>
 <section class="section" id="about"><div class="wrap about">
 <div><div class="kicker">A LITTLE ABOUT US</div><h2 id="aboutHeading">One batch.<br>Many possibilities.</h2><p class="section-copy" id="aboutText">The Phoenix-15 is a CSE student batch built on friendship, learning, creativity, and shared ambition. This page brings our batch members together and celebrates the journey we share.</p></div>
@@ -461,12 +461,26 @@ nav#nav a[href="#about"]{display:none!important}
 <script>
 // Simple Add Person storage on this browser.
 const PHOENIX_MEMBERS_KEY = "phoenix15-members-v1";
+// Keep an in-memory copy as a fallback when browser storage is blocked.
+let phoenixMemoryMembers = [];
 function readSavedMembers(){
- try { return JSON.parse(localStorage.getItem(PHOENIX_MEMBERS_KEY) || "[]"); }
- catch(error) { return []; }
+ try {
+  const stored=localStorage.getItem(PHOENIX_MEMBERS_KEY);
+  if(stored!==null) phoenixMemoryMembers=JSON.parse(stored)||[];
+ } catch(error) {
+  console.warn("Phoenix-15 browser storage is unavailable; using this page session:",error);
+ }
+ return phoenixMemoryMembers;
 }
 function saveMembers(items){
- localStorage.setItem(PHOENIX_MEMBERS_KEY, JSON.stringify(items));
+ phoenixMemoryMembers=items;
+ try {
+  localStorage.setItem(PHOENIX_MEMBERS_KEY, JSON.stringify(items));
+  return true;
+ } catch(error) {
+  console.warn("Phoenix-15 could not access browser storage; profile will remain visible until this page is closed:",error);
+  return false;
+ }
 }
 function notifyPublicUpdate(type){
  try{
