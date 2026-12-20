@@ -2265,55 +2265,52 @@ html.phoenix-about-visible #phoenixFullPageRain{
 </body></html>
 
 <style id="phoenix-ruet-cursor-smoke">
-/* RUET CSE Fest-inspired blue pointer and soft smoke click burst. */
+/* Smaller Phoenix flame cursor + clearly visible soft smoke on every click. */
 @media (pointer:fine) and (hover:hover){
  html,body,body *{
-  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='52' viewBox='0 0 48 52'%3E%3Cpath d='M7 3C3 1 1 6 3 13l2 17c1 8 7 13 13 16l7 4c-1-7-3-12-7-16 7 4 12 8 15 15 3-5 2-11-2-16 6 2 10 5 13 10 3-8 0-16-7-21 5 0 8 2 11 5-1-9-8-15-18-16C22 6 16 2 7 3Z' fill='%230a3475' stroke='%23eaf7ff' stroke-width='2.1' stroke-linejoin='round'/%3E%3Cpath d='M8 6C6 12 9 25 13 31c3 5 8 8 13 11-3-7-8-13-11-17 7 3 13 8 17 15 1-7-3-14-10-19 7 1 13 4 18 9-2-8-9-14-19-15C17 9 12 6 8 6Z' fill='%232d83e8'/%3E%3Cpath d='M13 13c6-2 12 0 16 5-5-1-9 0-12 4 6-1 11 1 15 6-7-2-12 0-15 5-5-5-7-12-4-20Z' fill='%237fc9ff'/%3E%3Cpath d='M18 18c4-3 9-2 12 1-4 0-6 2-7 5 4-1 7 0 9 3-5-1-8 1-10 5-4-3-6-8-4-14Z' fill='%23f5fbff'/%3E%3Cpath d='M29 10c4 0 7 2 9 5-4-1-7-1-10 1' fill='none' stroke='%23051f50' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M27 25c3-2 7-1 9 2-3 0-5 2-6 4' fill='none' stroke='%23d9f2ff' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M22 39c4 1 7 4 8 8' fill='none' stroke='%23b9e5ff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 5 4, auto!important;
+  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='39' viewBox='0 0 48 52'%3E%3Cpath d='M7 3C3 1 1 6 3 13l2 17c1 8 7 13 13 16l7 4c-1-7-3-12-7-16 7 4 12 8 15 15 3-5 2-11-2-16 6 2 10 5 13 10 3-8 0-16-7-21 5 0 8 2 11 5-1-9-8-15-18-16C22 6 16 2 7 3Z' fill='%230a3475' stroke='%23eaf7ff' stroke-width='2.1' stroke-linejoin='round'/%3E%3Cpath d='M8 6C6 12 9 25 13 31c3 5 8 8 13 11-3-7-8-13-11-17 7 3 13 8 17 15 1-7-3-14-10-19 7 1 13 4 18 9-2-8-9-14-19-15C17 9 12 6 8 6Z' fill='%232d83e8'/%3E%3Cpath d='M13 13c6-2 12 0 16 5-5-1-9 0-12 4 6-1 11 1 15 6-7-2-12 0-15 5-5-5-7-12-4-20Z' fill='%237fc9ff'/%3E%3Cpath d='M18 18c4-3 9-2 12 1-4 0-6 2-7 5 4-1 7 0 9 3-5-1-8 1-10 5-4-3-6-8-4-14Z' fill='%23f5fbff'/%3E%3Cpath d='M29 10c4 0 7 2 9 5-4-1-7-1-10 1' fill='none' stroke='%23051f50' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M27 25c3-2 7-1 9 2-3 0-5 2-6 4' fill='none' stroke='%23d9f2ff' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M22 39c4 1 7 4 8 8' fill='none' stroke='%23b9e5ff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 4 3, auto!important;
  }
 }
-.phoenix-smoke-burst{
- position:fixed;left:0;top:0;width:1px;height:1px;z-index:2147483000;
- pointer-events:none;overflow:visible;
-}
+.phoenix-smoke-burst{position:fixed;left:0;top:0;width:0;height:0;z-index:2147483647;pointer-events:none;overflow:visible}
 .phoenix-smoke-puff{
- position:absolute;left:0;top:0;width:var(--size);height:var(--size);
+ position:absolute;left:0;top:0;display:block;width:var(--size);height:var(--size);
  margin:calc(var(--size)/-2);border-radius:50%;
- background:radial-gradient(circle at 38% 38%,rgba(239,248,255,.72),rgba(139,177,207,.42) 42%,rgba(91,126,157,.16) 72%,transparent 100%);
- filter:blur(3px);opacity:0;transform:translate(0,0) scale(.35);
- animation:phoenixSmokeRise 850ms ease-out forwards;
+ background:radial-gradient(ellipse at 35% 32%,rgba(255,255,255,.96) 0%,rgba(222,233,242,.88) 23%,rgba(151,169,186,.68) 55%,rgba(105,125,145,.28) 76%,transparent 100%);
+ box-shadow:0 0 9px rgba(205,222,238,.25);
+ filter:blur(2px);opacity:0;will-change:transform,opacity;
+ animation:phoenixSmokeRise 1050ms ease-out forwards;
 }
 @keyframes phoenixSmokeRise{
- 0%{opacity:0;transform:translate(0,5px) scale(.28)}
- 18%{opacity:.68}
- 100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.65)}
+ 0%{opacity:0;transform:translate(0,4px) scale(.25)}
+ 14%{opacity:.92}
+ 55%{opacity:.72}
+ 100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.9)}
 }
-@media(prefers-reduced-motion:reduce){.phoenix-smoke-puff{animation-duration:350ms}}
+@media(prefers-reduced-motion:reduce){.phoenix-smoke-puff{animation-duration:650ms}}
 </style>
 <script id="phoenix-ruet-cursor-smoke-js">
 (()=>{
  if(window.__phoenixRuetCursorSmoke)return;
  window.__phoenixRuetCursorSmoke=true;
- document.addEventListener("click",event=>{
-  if(event.button!==0)return;
+ const emitSmoke=(x,y)=>{
+  if(!document.body)return;
   const burst=document.createElement("span");
   burst.className="phoenix-smoke-burst";
-  burst.style.left=event.clientX+"px";
-  burst.style.top=event.clientY+"px";
-  const count=9;
-  for(let i=0;i<count;i++){
+  burst.style.left=x+"px";burst.style.top=y+"px";
+  for(let i=0;i<12;i++){
    const puff=document.createElement("i");
    puff.className="phoenix-smoke-puff";
-   const angle=(Math.PI*2*i/count)+(Math.random()*.28);
-   const distance=18+Math.random()*23;
-   const size=13+Math.random()*13;
+   const angle=(Math.PI*2*i/12)+(Math.random()*.35);
+   const distance=22+Math.random()*30;
    puff.style.setProperty("--dx",(Math.cos(angle)*distance)+"px");
-   puff.style.setProperty("--dy",(Math.sin(angle)*distance-12)+"px");
-   puff.style.setProperty("--size",size+"px");
-   puff.style.animationDelay=(Math.random()*65)+"ms";
+   puff.style.setProperty("--dy",(Math.sin(angle)*distance-18)+"px");
+   puff.style.setProperty("--size",(17+Math.random()*16)+"px");
+   puff.style.animationDelay=(Math.random()*90)+"ms";
    burst.appendChild(puff);
   }
   document.body.appendChild(burst);
-  setTimeout(()=>burst.remove(),1100);
- },{passive:true});
+  setTimeout(()=>burst.remove(),1350);
+ };
+ document.addEventListener("click",e=>{if(e.button===0)emitSmoke(e.clientX,e.clientY)},true);
 })();
 </script>
