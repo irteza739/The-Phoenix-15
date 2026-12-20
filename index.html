@@ -2263,3 +2263,82 @@ html.phoenix-about-visible #phoenixFullPageRain{
 
 <style id="phoenix-member-social-links-darker">#grid .details .detail:nth-child(5) .value a,#grid .details .detail:nth-child(6) .value a{color:#3b82f6!important;border-bottom-color:rgba(59,130,246,.65)!important}#grid .details .detail:nth-child(5) .value a:hover,#grid .details .detail:nth-child(6) .value a:hover{color:#60a5fa!important}</style>
 </body></html>
+
+<style id="phoenix-premium-cursor">
+@media (hover:hover) and (pointer:fine){
+  html,body,body *{cursor:none!important}
+  #phoenixCursorDot,#phoenixCursorRing{
+    position:fixed;left:0;top:0;pointer-events:none!important;
+    z-index:2147483647;border-radius:50%;opacity:0;
+    transform:translate3d(-100px,-100px,0);
+    will-change:transform,width,height,opacity;
+  }
+  #phoenixCursorDot{
+    width:6px;height:6px;background:#8af0f5;
+    box-shadow:0 0 9px #64e5ed,0 0 18px #64e5ed88;
+    transition:opacity .18s,background .2s;
+  }
+  #phoenixCursorRing{
+    width:30px;height:30px;border:1px solid #64e5edaa;
+    background:rgba(100,229,237,.045);
+    box-shadow:0 0 14px #64e5ed25,inset 0 0 8px #64e5ed12;
+    transition:width .2s ease,height .2s ease,border-color .2s,background .2s,opacity .18s;
+  }
+  html.phoenix-cursor-ready #phoenixCursorDot,
+  html.phoenix-cursor-ready #phoenixCursorRing{opacity:1}
+  html.phoenix-cursor-hover #phoenixCursorRing{
+    width:46px;height:46px;border-color:#a58bff;
+    background:rgba(165,139,255,.10);
+    box-shadow:0 0 18px #a58bff44,inset 0 0 10px #a58bff22;
+  }
+  html.phoenix-cursor-hover #phoenixCursorDot{
+    background:#c0aaff;box-shadow:0 0 10px #a58bff,0 0 20px #a58bff88;
+  }
+  html.phoenix-cursor-click #phoenixCursorRing{
+    width:22px;height:22px;border-color:#8af0c5;
+  }
+}
+@media (hover:none),(pointer:coarse){
+  #phoenixCursorDot,#phoenixCursorRing{display:none!important}
+}
+</style>
+<script id="phoenix-premium-cursor-script">
+(()=>{
+ const fine=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
+ if(!fine||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const init=()=>{
+  if(document.getElementById('phoenixCursorDot'))return;
+  const dot=document.createElement('span'),ring=document.createElement('span');
+  dot.id='phoenixCursorDot';ring.id='phoenixCursorRing';
+  document.body.append(dot,ring);
+  let x=-100,y=-100,rx=-100,ry=-100,raf=0,clickTimer;
+  const move=e=>{
+   x=e.clientX;y=e.clientY;
+   document.documentElement.classList.add('phoenix-cursor-ready');
+   if(!raf)raf=requestAnimationFrame(draw);
+  };
+  const draw=()=>{
+   rx+=(x-rx)*.22;ry+=(y-ry)*.22;
+   dot.style.transform=`translate3d(${x-3}px,${y-3}px,0)`;
+   ring.style.transform=`translate3d(${rx-15}px,${ry-15}px,0)`;
+   if(Math.abs(x-rx)+Math.abs(y-ry)>.15)raf=requestAnimationFrame(draw);
+   else raf=0;
+  };
+  document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')move(e)},{passive:true});
+  document.addEventListener('pointerover',e=>{
+   if(e.pointerType==='touch')return;
+   const target=e.target.closest('a,button,input,textarea,select,label,[role="button"],.achievement-toggle');
+   document.documentElement.classList.toggle('phoenix-cursor-hover',!!target);
+  },true);
+  document.addEventListener('pointerdown',e=>{
+   if(e.pointerType!=='mouse')return;
+   document.documentElement.classList.add('phoenix-cursor-click');
+   clearTimeout(clickTimer);
+   clickTimer=setTimeout(()=>document.documentElement.classList.remove('phoenix-cursor-click'),180);
+  },true);
+  document.addEventListener('pointerleave',()=>document.documentElement.classList.remove('phoenix-cursor-ready','phoenix-cursor-hover'));
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
+ else init();
+})();
+</script>
