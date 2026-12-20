@@ -1894,7 +1894,17 @@ header nav#nav a[href="#about"]{
 }
 </style>
 
-<style id="phoenix-achievement-toggle">\n.achievement-toggle{width:100%;text-align:left;cursor:pointer;color:inherit;font:inherit;position:relative;padding-right:42px!important}\n.achievement-toggle:hover{border-color:#64e5ed80!important;transform:translateY(-2px)}\n.achievement-chevron{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--cyan);transition:transform .25s}\n.achievement-toggle[aria-expanded="true"] .achievement-chevron{transform:translateY(-50%) rotate(180deg)}\n.achievement-panel{grid-column:1/-1;padding:18px 20px;border:1px solid #64e5ed35;border-radius:14px;background:rgba(8,18,32,.78);animation:achievementReveal .3s ease}\n.achievement-panel[hidden]{display:none!important}\n.achievement-panel h3{margin:0 0 12px;color:var(--cyan);font-size:14px}\n@keyframes achievementReveal{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}\n</style>\n<script id="phoenix-achievement-toggle-js">
+<style id="phoenix-achievement-toggle">
+.achievement-toggle{width:100%;text-align:left;cursor:pointer;color:inherit;font:inherit;position:relative;padding-right:42px!important}
+.achievement-toggle:hover{border-color:#64e5ed80!important;transform:translateY(-2px)}
+.achievement-chevron{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--cyan);transition:transform .25s}
+.achievement-toggle[aria-expanded="true"] .achievement-chevron{transform:translateY(-50%) rotate(180deg)}
+.achievement-panel{grid-column:1/-1;padding:18px 20px;border:1px solid #64e5ed35;border-radius:14px;background:rgba(8,18,32,.78);animation:achievementReveal .3s ease}
+.achievement-panel[hidden]{display:none!important}
+.achievement-panel h3{margin:0 0 12px;color:var(--cyan);font-size:14px}
+@keyframes achievementReveal{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+</style>
+<script id="phoenix-achievement-toggle-js">
 document.addEventListener("DOMContentLoaded",()=>{
  const b=document.getElementById("achievementToggle"),p=document.getElementById("achievementPanel");
  if(!b||!p)return;
