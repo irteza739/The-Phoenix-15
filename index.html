@@ -401,7 +401,7 @@ nav#nav a[href="#about"]{display:none!important}
 <button id="backToTop" type="button" aria-label="Back to top">↑</button>
 <header><div class="wrap nav">
 <a class="brand" href="#home"><img class="university-logo" src="university-logo.webp" alt="Gopalganj Science and Technology University logo"><span>The Phoenix-15</span></a>
-<nav id="nav"><a href="#home">Home</a><a href="#members">Members</a><a href="#about">About</a></nav>
+<nav id="nav"><a href="#home">Home</a><a href="#members">Members</a><a href="#about">About</a><a class="admin-nav-link" href="admin/">Admin</a></nav>
 <div style="display:flex;align-items:center;gap:10px"><button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button></div>
 </div></header>
 <main>
@@ -435,19 +435,6 @@ nav#nav a[href="#about"]{display:none!important}
 <section class="section" id="members"><canvas id="membersCodeRain" aria-hidden="true"></canvas><div class="wrap">
 <div class="section-head"><div><div class="kicker">THE PEOPLE</div><h2>Meet the batch.</h2></div><p class="section-copy">Explore the member profiles and the contact information supplied for this project.</p></div>
 <div class="tools"><label class="search"><input id="search" type="search" placeholder="Search by name or student ID…" aria-label="Search team members"></label><span class="count" id="count">00 MEMBERS</span></div>
-<div class="add-member-wrap"><button class="addperson" id="openAddPerson" type="button">＋ Add Person</button><span class="add-member-hint">Fill in the form to add your profile to the Members section.</span></div>
-<form id="publicMemberForm" class="public-member-form" hidden>
- <div class="public-form-heading"><div><span class="kicker">JOIN THE BATCH</span><h3>Add your profile</h3><p>Submit your details and your profile will appear in Members.</p></div><button type="button" class="form-close" id="closeAddPerson" aria-label="Close form">×</button></div>
- <div class="public-form-grid">
-  <label>Full name *<input name="name" type="text" maxlength="100" required placeholder="Your full name"></label>
-  <label>Student ID<input name="student_id" type="text" maxlength="40" placeholder="Your student ID"></label>
-  <label>Email<input name="email" type="email" maxlength="254" placeholder="name@example.com"></label>
-  <label>WhatsApp<input name="whatsapp" type="tel" maxlength="30" placeholder="+880..."></label>
-  <label>Facebook profile URL<input name="facebook" type="url" maxlength="500" placeholder="https://facebook.com/..."></label>
-  <label>LinkedIn profile URL<input name="linkedin" type="url" maxlength="500" placeholder="https://linkedin.com/in/..."></label>
- </div>
- <div class="public-form-actions"><button class="btn primary" id="submitMember" type="submit">Submit Profile</button><span id="publicFormStatus" role="status" aria-live="polite"></span></div>
-</form>
 <div class="grid" id="grid"></div>
 <p class="note">Profiles added from this form appear in the Members section on this browser.</p>
 </div></section>
@@ -552,46 +539,7 @@ function loadMembers(){
 }
 search.addEventListener("input",render);render();
 
-// Public self-registration: save and display the new profile immediately.
-(()=>{
- const form=document.getElementById("publicMemberForm");
- const open=document.getElementById("openAddPerson");
- const close=document.getElementById("closeAddPerson");
- const status=document.getElementById("publicFormStatus");
- const submit=document.getElementById("submitMember");
- if(!form||!open||!close)return;
- const showStatus=(message,kind="")=>{status.textContent=message;status.className=kind;};
- open.addEventListener("click",()=>{form.hidden=false;form.scrollIntoView({behavior:"smooth",block:"center"});});
- close.addEventListener("click",()=>{form.hidden=true;showStatus("");});
- form.addEventListener("submit",event=>{
-  event.preventDefault();
-  const values=Object.fromEntries(new FormData(form).entries());
-  const payload={
-   id:"local-"+Date.now()+"-"+Math.random().toString(36).slice(2,8),
-   name:String(values.name||"").trim(),
-   role:"Student",
-   student_id:String(values.student_id||"").trim()||"",
-   email:String(values.email||"").trim()||"",
-   whatsapp:String(values.whatsapp||"").trim()||"",
-   facebook:String(values.facebook||"").trim()||"",
-   linkedin:String(values.linkedin||"").trim()||"",
-   created_at:new Date().toISOString()
-  };
-  if(!payload.name){showStatus("Please enter your full name.","error");return;}
-  try{
-   const saved=readSavedMembers();
-   saved.push(payload);
-   saveMembers(saved);
-   loadMembers();
-   form.reset();
-   showStatus("Added! Your profile is now visible in Members on this browser.","success");
-   notifyPublicUpdate("members");
-  }catch(error){
-   console.error("Could not save member:",error);
-   showStatus("Could not save this profile in this browser.","error");
-  }
- });
-})();
+// Public self-registration has been removed. Members are managed through the Admin Panel.
 
 
 loadMembers();
