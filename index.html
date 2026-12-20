@@ -325,9 +325,9 @@ body:before{
 }
 body:after{opacity:0!important;display:none!important}
 header{background:rgba(7,11,22,.84)!important;border-bottom:1px solid rgba(100,229,237,.12)!important;backdrop-filter:blur(18px)}
-.university-logo{display:none!important}
-.brand{gap:0!important}
-.brand span{color:#64e5ed!important;font-size:16px!important;font-weight:800!important;letter-spacing:-.035em!important}
+.university-logo{display:block!important;width:46px!important;height:46px!important;object-fit:contain!important;border-radius:50%!important;background:#fff!important;padding:3px!important;border:1px solid rgba(255,255,255,.82)!important;box-shadow:0 0 0 3px rgba(100,229,237,.10),0 4px 16px rgba(0,0,0,.24)!important}
+.brand{gap:11px!important}
+.brand span{color:#e8f5ff!important;font-size:16px!important;font-weight:800!important;letter-spacing:-.035em!important}
 nav#nav a[href="#about"]{display:none!important}
 .addperson{
  display:inline-flex;align-items:center;justify-content:center;
@@ -372,6 +372,8 @@ nav#nav a[href="#about"]{display:none!important}
  #home .terminal{transform:none!important}
 }
 @media(max-width:520px){
+ .university-logo{width:39px!important;height:39px!important;padding:2px!important}
+ .brand{gap:8px!important}
  .addperson{padding:8px 12px;font-size:11px}
  .brand span{font-size:14px!important}
 }
