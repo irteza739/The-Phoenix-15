@@ -709,11 +709,11 @@ body{position:relative!important;z-index:1!important;background:transparent!impo
      if(y < -font || y > height+font)continue;
      const fade=1-n/stream.length;
      if(n===0){
-      ctx.fillStyle='rgba(190,255,210,.98)';
-      ctx.shadowColor='#39ff72';ctx.shadowBlur=12;
+      ctx.fillStyle='rgba(210,245,255,.72)';
+      ctx.shadowColor='#64e5ed';ctx.shadowBlur=5;
      }else{
-      ctx.fillStyle='rgba(42,255,105,'+Math.max(.16,fade*.82)+')';
-      ctx.shadowColor='#00ff55';ctx.shadowBlur=n<5?7:2;
+      ctx.fillStyle=(i%3===0?'rgba(100,229,237,' : i%3===1?'rgba(165,139,255,' : 'rgba(138,240,197,')+Math.max(.07,fade*.34)+')';
+      ctx.shadowColor=i%3===1?'#a58bff':i%3===2?'#8af0c5':'#64e5ed';ctx.shadowBlur=n<4?3:0;
      }
      ctx.fillText(stream.chars[n],x,y);
      if(Math.random()>.982)stream.chars[n]=randomGlyph();
@@ -2118,4 +2118,18 @@ body>*:not(script):not(style){
 }
 </style>
 
+
+<style id="phoenix-rain-non-overlap-theme-final">
+/* Keep rain subtle, behind every interactive/content layer, and in Phoenix theme colors. */
+html{background:#080d1b!important}
+#phoenixFullPageRain{
+  position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;
+  z-index:0!important;opacity:.20!important;mix-blend-mode:normal!important;
+  pointer-events:none!important;filter:none!important;
+}
+body{position:relative!important;z-index:1!important;background:transparent!important}
+body>*:not(script):not(style):not(#phoenixFullPageRain){position:relative;z-index:1}
+#home #codeRain,#members #membersCodeRain{opacity:.08!important}
+@media(max-width:760px){#phoenixFullPageRain{opacity:.14!important}}
+</style>
 </body></html>
