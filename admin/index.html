@@ -12,11 +12,9 @@
 <body><header><div class="wrap bar"><div class="brand">THE <span>PHOENIX-15.</span> / ADMIN</div><a href="../">← Back to website</a></div></header>
 <main class="wrap">
 <section id="loginPanel" class="panel narrow"><h1>Admin Login</h1><p class="muted">Sign in with the administrator account.</p>
-<label>Supabase Publishable / anon key</label><input id="apiKey" type="password" autocomplete="off" placeholder="Paste your Supabase public key">
-<p class="hint">Project URL is already configured. Your key is saved only in this browser. Never paste a service_role or secret key here.</p>
 <label>Email</label><input id="email" type="email" autocomplete="username" placeholder="Admin email">
 <label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
-<button class="btn" id="loginBtn">Sign in</button><div class="status" id="loginStatus">Enter your public key and admin login details.</div>
+<button class="btn" id="loginBtn">Sign in</button><div class="status" id="loginStatus">Enter your admin email and password.</div>
 </section>
 <section id="dashboard" class="hidden"><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h1>Dashboard</h1><p class="muted" id="who"></p></div><button class="btn alt" id="logoutBtn">Log out</button></div><div class="tabs"><button class="tab active" data-tab="members">Members</button><button class="tab" data-tab="achievements">Achievements</button><button class="tab" data-tab="content">Website Text</button></div>
 <div id="membersTab"><h2>Manage Members</h2><form id="memberForm"><input type="hidden" id="memberId"><div class="grid"><div><label>Name *</label><input id="mName" required></div><div><label>Role</label><input id="mRole" value="Student"></div><div><label>Student ID</label><input id="mStudent"></div><div><label>Email</label><input id="mEmail" type="email"></div><div><label>WhatsApp</label><input id="mWhatsapp"></div><div><label>Photo URL</label><input id="mPhoto" type="url"></div><div><label>Facebook URL</label><input id="mFacebook" type="url"></div><div><label>LinkedIn URL</label><input id="mLinkedin" type="url"></div></div><button class="btn" type="submit" id="memberSave">Add member</button><button class="btn alt" type="button" id="memberCancel">Clear</button></form><div class="status" id="memberStatus">Members are shared with everyone through Supabase.</div><div id="memberList"></div></div>
@@ -29,7 +27,6 @@ const PUBLIC_KEY='sb_publishable_BTgqo-nelJ2zuJaupQM3sw_VYEr5XYr';
 const $=id=>document.getElementById(id);let sb=null;
 const status=(id,msg)=>$(id).textContent=msg;
 function client(){if(!sb){const key=PUBLIC_KEY;sb=window.supabase.createClient(PROJECT_URL,key);}return sb;}
-$('apiKey').value=PUBLIC_KEY;$('apiKey').classList.add('hidden');
 $('loginBtn').onclick=async()=>{try{const db=client();status('loginStatus','Signing in…');const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;const {data:admin,error:adminError}=await db.from('admins').select('user_id').eq('user_id',data.user.id).maybeSingle();if(adminError)throw adminError;if(!admin){await db.auth.signOut();throw Error('This account is not listed in public.admins.');}showDashboard(data.user);}catch(e){status('loginStatus',e.message||String(e));}};
 async function showDashboard(user){$('loginPanel').classList.add('hidden');$('dashboard').classList.remove('hidden');$('who').textContent=user.email+' — verified administrator';await Promise.all([loadMembers(),loadAchievements(),loadContent()]);}
 $('logoutBtn').onclick=async()=>{if(sb)await sb.auth.signOut();$('dashboard').classList.add('hidden');$('loginPanel').classList.remove('hidden');};
