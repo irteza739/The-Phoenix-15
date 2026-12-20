@@ -395,6 +395,22 @@ nav#nav a[href="#about"]{display:none!important}
 #submitMember:disabled{opacity:.55;cursor:wait}
 @media(max-width:520px){.public-member-form{padding:17px}.public-form-grid{grid-template-columns:1fr}.add-member-wrap{align-items:flex-start;flex-direction:column;gap:7px}}
 </style>
+
+<style id="phoenix-member-card-readable">
+/* Make profile information clearer and remove member sequence labels. */
+#grid .details .detail .label{
+  font:700 12px/1.5 Manrope,system-ui,sans-serif!important;
+  letter-spacing:.035em!important;
+  color:#b9c9e2!important;
+}
+#grid .details .detail .value,
+#grid .details .detail .value a{
+  font:700 14px/1.55 Manrope,system-ui,sans-serif!important;
+  color:#f3f6ff!important;
+}
+#grid .details .detail{font-size:14px!important}
+</style>
+
 </head>
 <body>
 <div id="pageProgress" aria-hidden="true"></div>
@@ -509,7 +525,7 @@ function render(){
   const i=index+1,initial=(p.name.trim()[0]||"?").toUpperCase();
   const phone=p.wa?'<a href="https://wa.me/'+p.wa.replace(/\\D/g,"")+'" target="_blank" rel="noopener">'+esc(p.wa)+' ↗</a>':'Not provided';
   const email=p.email?'<a href="mailto:'+encodeURIComponent(p.email)+'">'+esc(p.email)+'</a>':'Not provided';
-  return '<article class="card" data-tilt><div class="cardtop"><span class="number">MEMBER '+String(i).padStart(2,"0")+'</span><span class="tag">● '+esc(p.role||"Student")+'</span></div><div class="identity"><div class="avatar '+(p.photo_url?"has-photo":"")+'">' +(p.photo_url?'<img src="'+esc(p.photo_url)+'" alt="'+esc(p.name)+' profile picture" loading="lazy">' : esc(initial))+'</div><div class="member-heading"><h3 class="name">'+esc(p.name)+'</h3><div class="role">The Phoenix-15 · '+esc(p.role||"CSE Student")+'</div></div></div><div class="details"><div class="detail"><span class="label">Name</span><span class="value">'+esc(p.name)+'</span></div><div class="detail"><span class="label">Student ID</span><span class="value">'+esc(p.id||"—")+'</span></div><div class="detail"><span class="label">WhatsApp</span><span class="value">'+phone+'</span></div><div class="detail"><span class="label">Email</span><span class="value">'+email+'</span></div><div class="detail"><span class="label">Facebook</span><span class="value">'+social(p.facebook,"Facebook")+'</span></div><div class="detail"><span class="label">LinkedIn</span><span class="value">'+social(p.linkedin,"LinkedIn")+'</span></div></div></article>'
+  return '<article class="card" data-tilt><div class="cardtop"><span class="tag">● '+esc(p.role||"Student")+'</span></div><div class="identity"><div class="avatar '+(p.photo_url?"has-photo":"")+'">' +(p.photo_url?'<img src="'+esc(p.photo_url)+'" alt="'+esc(p.name)+' profile picture" loading="lazy">' : esc(initial))+'</div><div class="member-heading"><h3 class="name">'+esc(p.name)+'</h3><div class="role">The Phoenix-15 · '+esc(p.role||"CSE Student")+'</div></div></div><div class="details"><div class="detail"><span class="label">Name</span><span class="value">'+esc(p.name)+'</span></div><div class="detail"><span class="label">Student ID</span><span class="value">'+esc(p.id||"—")+'</span></div><div class="detail"><span class="label">WhatsApp</span><span class="value">'+phone+'</span></div><div class="detail"><span class="label">Email</span><span class="value">'+email+'</span></div><div class="detail"><span class="label">Facebook</span><span class="value">'+social(p.facebook,"Facebook")+'</span></div><div class="detail"><span class="label">LinkedIn</span><span class="value">'+social(p.linkedin,"LinkedIn")+'</span></div></div></article>'
  }).join("");
  attachTilt();
  attachCardRain();
