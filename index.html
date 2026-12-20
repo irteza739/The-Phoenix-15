@@ -575,7 +575,7 @@ async function loadAchievements(){
  let data;
  try{data=await fetchPublicRows("achievements","created_at.desc");}
  catch(error){console.error("Phoenix-15 achievement loading failed:",error);feed.innerHTML='<p class="achievement-empty">Could not load achievements. Please refresh later.</p>';return;}
- feed.innerHTML=(data||[]).map(a=>{let imgs=[];if(a.image_url){try{const parsed=JSON.parse(a.image_url);imgs=Array.isArray(parsed)?parsed:[a.image_url];}catch(_){imgs=[a.image_url];}}return '<article class="achievement-item">'+(imgs.length?'<div class="achievement-gallery">'+imgs.map((url,i)=>'<img class="achievement-photo" src="'+esc(url)+'" alt="'+esc(a.title)+' — photo '+(i+1)+'" loading="lazy">').join("")+'</div>':'')+'<h3>'+esc(a.title)+'</h3><p>'+esc(a.description)+'</p>'+(a.achievement_date?'<time>'+esc(a.achievement_date)+'</time>':'')+'</article>';}).join("")||'<p class="achievement-empty">Our batch achievements and milestones will appear here. No achievements have been shared yet.</p>';
+ feed.innerHTML=(data||[]).map(a=>{let imgs=[];if(a.image_url){try{const parsed=JSON.parse(a.image_url);imgs=Array.isArray(parsed)?parsed:[a.image_url];}catch(_){imgs=[a.image_url];}}return '<article class="achievement-item">'+(imgs.length?'<div class="achievement-gallery">'+imgs.map((url,i)=>'<img class="achievement-photo" style="--achievement-photo-index:'+i+'" src="'+esc(url)+'" alt="'+esc(a.title)+' — photo '+(i+1)+'" loading="lazy">').join("")+'</div>':'')+'<h3>'+esc(a.title)+'</h3><p>'+esc(a.description)+'</p>'+(a.achievement_date?'<time>'+esc(a.achievement_date)+'</time>':'')+'</article>';}).join("")||'<p class="achievement-empty">Our batch achievements and milestones will appear here. No achievements have been shared yet.</p>';
  }
 
 
@@ -2262,6 +2262,12 @@ html.phoenix-about-visible #phoenixFullPageRain{
 <style id="phoenix-about-feature-icons">#about .phoenix-creative-icon,#about .phoenix-collaboration-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,rgba(100,229,237,.14),rgba(165,139,255,.12));border:1px solid rgba(100,229,237,.2);color:#8be7ed;box-shadow:inset 0 1px rgba(255,255,255,.08)}#about .phoenix-creative-icon svg,#about .phoenix-collaboration-icon svg{width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}</style>
 
 <style id="phoenix-member-social-links-darker">#grid .details .detail:nth-child(5) .value a,#grid .details .detail:nth-child(6) .value a{color:#3b82f6!important;border-bottom-color:rgba(59,130,246,.65)!important}#grid .details .detail:nth-child(5) .value a:hover,#grid .details .detail:nth-child(6) .value a:hover{color:#60a5fa!important}</style>
+<style id="phoenix-achievement-left-to-right-animation">
+/* Public website: achievement photos enter smoothly from left to right, one after another. */
+#about .achievement-gallery .achievement-photo{opacity:0;transform:translateX(-34px) scale(.96);animation:phoenixAchievementPhotoIn .65s cubic-bezier(.2,.75,.25,1) forwards;animation-delay:calc(var(--achievement-photo-index,0)*120ms);will-change:transform,opacity}
+@keyframes phoenixAchievementPhotoIn{to{opacity:1;transform:translateX(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){#about .achievement-gallery .achievement-photo{opacity:1;transform:none;animation:none}}
+</style>
 </body></html>
 
 <style id="phoenix-ruet-cursor-smoke">
