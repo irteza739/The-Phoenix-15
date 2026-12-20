@@ -712,8 +712,8 @@ body{position:relative!important;z-index:1!important;background:transparent!impo
       ctx.fillStyle='rgba(210,245,255,.72)';
       ctx.shadowColor='#64e5ed';ctx.shadowBlur=5;
      }else{
-      ctx.fillStyle=(i%3===0?'rgba(100,229,237,' : i%3===1?'rgba(165,139,255,' : 'rgba(138,240,197,')+Math.max(.07,fade*.34)+')';
-      ctx.shadowColor=i%3===1?'#a58bff':i%3===2?'#8af0c5':'#64e5ed';ctx.shadowBlur=n<4?3:0;
+      ctx.fillStyle=(i%3===0?'rgba(100,229,237,' : i%3===1?'rgba(165,139,255,' : 'rgba(138,240,197,')+Math.max(.14,fade*.52)+')';
+      ctx.shadowColor=i%3===1?'#a58bff':i%3===2?'#8af0c5':'#64e5ed';ctx.shadowBlur=n<4?4:1;
      }
      ctx.fillText(stream.chars[n],x,y);
      if(Math.random()>.982)stream.chars[n]=randomGlyph();
@@ -2131,5 +2131,25 @@ body{position:relative!important;z-index:1!important;background:transparent!impo
 body>*:not(script):not(style):not(#phoenixFullPageRain){position:relative;z-index:1}
 #home #codeRain,#members #membersCodeRain{opacity:.08!important}
 @media(max-width:760px){#phoenixFullPageRain{opacity:.14!important}}
+</style>
+
+<style id="phoenix-rain-behind-content-final">
+/* Rain is visible in the page background, never painted over interactive panels. */
+html{background:#080d1b!important}
+#phoenixFullPageRain{
+ position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;
+ display:block!important;visibility:visible!important;z-index:0!important;
+ opacity:.34!important;mix-blend-mode:screen!important;pointer-events:none!important;
+}
+body{position:relative!important;z-index:1!important;background:transparent!important}
+body>*:not(script):not(style):not(#phoenixFullPageRain){position:relative;z-index:1}
+#home .terminal,#grid .card,.admin-box{
+ position:relative!important;z-index:3!important;
+ background-color:rgba(9,17,33,.98)!important;
+ isolation:isolate!important;
+}
+#home .terminal:before,#home .terminal:after,
+#grid .card:before,#grid .card:after{z-index:-1!important}
+@media(max-width:760px){#phoenixFullPageRain{opacity:.27!important}}
 </style>
 </body></html>
