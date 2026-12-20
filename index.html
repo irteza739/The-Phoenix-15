@@ -434,42 +434,8 @@ document.getElementById("addPersonBtn")?.addEventListener("click",()=>{
 <div class="values"><button class="value achievement-toggle" id="achievementToggle" type="button" aria-expanded="false" aria-controls="achievementPanel" onclick="var p=document.getElementById('achievementPanel');var o=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',String(!o));p.hidden=o;"><div class="icon">🏆</div><div><b>Achievement</b><span>Click to explore our batch achievements.</span></div><span class="achievement-chevron" aria-hidden="true">⌄</span></button><div class="achievement-panel" id="achievementPanel" hidden><h3>Our batch achievements and milestones.</h3><div id="achievementFeed" class="achievement-feed"><p class="achievement-empty">No achievements have been shared yet. Please check back soon for updates from our batch!</p></div></div><div class="value"><div class="icon">✦</div><div><b>Creativity</b><span>Turn ideas into useful things.</span></div></div><div class="value"><div class="icon">↗</div><div><b>Collaboration</b><span>Make progress by building together.</span></div></div></div>
 </div></section>
 </main>
-<div class="admin-modal" id="adminModal" role="dialog" aria-modal="true" aria-label="Administrator panel">
- <div class="admin-box">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2>Administrator Panel</h2><button class="plain-btn" id="closeAdmin" type="button">✕</button></div>
-  <p>Private member management for The Phoenix-15. Only the authorized admin account can add, edit or delete profiles.</p>
-  <form id="adminLogin">
-   <div class="admin-form" style="grid-template-columns:1fr">
-    <input id="adminEmail" type="email" placeholder="Admin email" autocomplete="username" required>
-    <input id="adminPassword" type="password" placeholder="Password" autocomplete="current-password" required>
-   </div>
-   <div class="admin-actions"><button class="save-btn" type="submit">Secure Admin Login</button></div>
-  </form>
-  <div class="admin-only" id="memberEditor">
-   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px"><h3 style="margin:0">Manage members</h3><button class="plain-btn" id="adminLogout" type="button">Log out</button></div>
-   <h3 style="margin:24px 0 6px">🏆 Achievement Manager — Share a batch achievement</h3>
-    <form id="achievementForm" class="admin-form">
-     <input id="achievementTitle" placeholder="Achievement title" required>
-     <input id="achievementDate" type="date">
-     <textarea id="achievementDescription" placeholder="Describe your batch achievement..." required style="grid-column:1/-1;min-height:90px;resize:vertical;background:#ffffff0b;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--text);font:13px Manrope"></textarea>
-     <div class="admin-actions" style="grid-column:1/-1"><button class="save-btn" type="submit">Share achievement</button></div>
-    </form>
-    <h3 style="margin:24px 0 6px">Existing achievements</h3><div id="adminAchievements"></div>
 
-   <form id="memberEditorForm" class="admin-form">
-    <input id="m_name" placeholder="Full name" required><input id="m_role" placeholder="Role (e.g. Student)">
-    <input id="m_studentId" placeholder="Student ID"><input id="m_whatsapp" placeholder="WhatsApp number">
-    <input id="m_email" type="email" placeholder="Email"><input id="m_facebook" type="url" placeholder="Facebook profile URL">
-    <input id="m_linkedin" type="url" placeholder="LinkedIn profile URL">
-    <div class="photo-upload"><label for="m_photo">Profile picture (JPG, PNG, WEBP — max 10 MB)</label><input id="m_photo" type="file" accept="image/jpeg,image/png,image/webp"><img id="photoPreview" class="photo-preview" alt="Selected profile picture preview"></div>
-    <div class="admin-actions" style="grid-column:1/-1"><button class="save-btn" id="saveMember" type="submit">Add member</button><button class="plain-btn" id="newMember" type="button">Clear form</button></div>
-   </form>
-    <h3 style="margin:24px 0 6px">Existing profiles</h3><div id="adminList"></div>
-  </div>
-  <div class="admin-status" id="adminStatus">Admin login is protected. Visitors cannot edit website content.</div>
- </div>
-</div>
-<footer><div class="wrap foot"><span class="footbrand">The Phoenix-15</span><span>© 2026 · Built with purpose.</span><a class="footer-admin" href="#admin" id="footerAdminLink">Admin access</a><span>Learn · Build · Rise</span></div></footer>
+<footer><div class="wrap foot"><span class="footbrand">The Phoenix-15</span><span>© 2026 · Built with purpose.</span><span>Learn · Build · Rise</span></div></footer>
 <script>
 /*
   Supabase configuration: fill these two values after creating your project.
@@ -492,7 +458,7 @@ function notifyPublicUpdate(type){
 }
 
 // Member profiles are loaded exclusively from public.members in Supabase.
-let people = [], editingId = null, currentUser = null, editingPhotoUrl = "";
+let people = [];
 const grid=document.getElementById("grid"),search=document.getElementById("search"),count=document.getElementById("count");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const idCollator=new Intl.Collator("en",{numeric:true,sensitivity:"base"});
@@ -537,17 +503,8 @@ async function loadAchievements(){
  try{data=await fetchPublicRows("achievements","created_at.desc");}
  catch(error){console.error("Phoenix-15 achievement loading failed:",error);feed.innerHTML='<p class="achievement-empty">Could not load achievements. Please refresh later.</p>';return;}
  feed.innerHTML=(data||[]).map(a=>'<article class="achievement-item">'+(a.image_url?'<img class="achievement-photo" src="'+esc(a.image_url)+'" alt="'+esc(a.title)+'" loading="lazy">':'')+'<h3>'+esc(a.title)+'</h3><p>'+esc(a.description)+'</p>'+(a.achievement_date?'<time>'+esc(a.achievement_date)+'</time>':'')+'</article>').join("")||'<p class="achievement-empty">Our batch achievements and milestones will appear here. No achievements have been shared yet.</p>';
- const adminBox=document.getElementById("adminAchievements");
- if(adminBox)adminBox.innerHTML=(data||[]).map(a=>'<div class="admin-row"><span>'+esc(a.title)+'</span><button class="danger-btn" data-achievement-delete="'+esc(a.id)+'" type="button">Delete</button></div>').join("")||"<p>No achievements yet.</p>";
- adminBox?.querySelectorAll("[data-achievement-delete]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("Delete this achievement?"))return;const {error}=await db.from("achievements").delete().eq("id",b.dataset.achievementDelete);if(error){say("Delete failed: "+error.message);return;}say("Achievement deleted.");await loadAchievements();}));
-}
-document.getElementById("achievementForm").addEventListener("submit",async e=>{
- e.preventDefault();if(!currentUser||!db)return;
- const row={title:document.getElementById("achievementTitle").value.trim(),description:document.getElementById("achievementDescription").value.trim(),achievement_date:document.getElementById("achievementDate").value||null};
- say("Sharing achievement…");const {error}=await db.from("achievements").insert(row);
- if(error){say("Achievement save failed: "+error.message+" — run ACHIEVEMENTS_SETUP.sql in Supabase SQL Editor.");return;}
- e.target.reset();say("Achievement shared successfully.");await loadAchievements();
-});
+ }
+
 
 async function loadMembers(){
  if(!db){people=[];render();return;}
@@ -562,82 +519,8 @@ async function loadMembers(){
  }
 }
 search.addEventListener("input",render);render();
-document.getElementById("m_photo").addEventListener("change",e=>{const file=e.target.files[0],preview=document.getElementById("photoPreview");if(!file){preview.style.display=editingPhotoUrl?"block":"none";preview.src=editingPhotoUrl;return;}if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>10*1024*1024){say("Choose a JPG, PNG or WEBP image smaller than 10 MB.");e.target.value="";return;}preview.src=URL.createObjectURL(file);preview.style.display="block";});
 
-const modal=document.getElementById("adminModal"),status=document.getElementById("adminStatus");
-const loginForm=document.getElementById("adminLogin"),editor=document.getElementById("memberEditor");
-const adminList=document.getElementById("adminList");
-function say(message){status.textContent=message}
-function openModal(){modal.classList.add("show");document.body.style.overflow="hidden"}
-function closeModal(){modal.classList.remove("show");document.body.style.overflow=""}
-async function openAdminPanel(){
- openModal();
- if(!supabaseReady){say("Admin backend is not configured yet. Set your Supabase URL and anon key in index.html, then complete SUPABASE_SETUP.sql. Until then, editing is disabled.");return;}
- const {data}=await db.auth.getSession();currentUser=data.session?.user||null;showAdminState();
-}
-const openAdminButton=document.getElementById("openAdmin");
-if(openAdminButton)openAdminButton.addEventListener("click",openAdminPanel);
-if(/\/admin\/?$/.test(location.pathname))openAdminPanel();
-document.getElementById("closeAdmin").addEventListener("click",closeModal);
-modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
-function showAdminState(){
- loginForm.style.display=currentUser?"none":"block";
- editor.classList.toggle("show",!!currentUser);
- document.getElementById("adminLogout").style.display=currentUser?"inline-flex":"none";
- if(currentUser){say("Signed in as "+currentUser.email+". Checking admin permission…");refreshAdminList();}
- else say("Sign in with the administrator account. Only an account explicitly authorized in the database can make changes.");
-}
-loginForm.addEventListener("submit",async e=>{
- e.preventDefault();say("Signing in…");
- const {error}=await db.auth.signInWithPassword({email:document.getElementById("adminEmail").value,password:document.getElementById("adminPassword").value});
- if(error){say("Login failed: "+error.message);return;}
- const {data:{user}}=await db.auth.getUser();
- const {data:allowed,error:permError}=await db.from("admins").select("user_id").eq("user_id",user.id).maybeSingle();
- if(permError||!allowed){await db.auth.signOut();currentUser=null;say("Access denied. This account is not on the admin allow-list.");return;}
- currentUser=user;showAdminState();
-});
-document.getElementById("adminLogout").addEventListener("click",async()=>{await db.auth.signOut();currentUser=null;showAdminState();});
-async function refreshAdminList(){
- const {data:allowed}=await db.from("admins").select("user_id").eq("user_id",currentUser.id).maybeSingle();
- if(!allowed){await db.auth.signOut();currentUser=null;showAdminState();say("Access denied: administrator permission is required.");return;}
- const {data,error}=await db.from("members").select("*").order("created_at",{ascending:true});
- if(error){say("Could not load members: "+error.message);return;}
- adminList.innerHTML=(data||[]).slice().sort((a,b)=>idCollator.compare(String(a.student_id||"~"),String(b.student_id||"~"))).map(p=>`<div class="admin-row"><span>${esc(p.name)} · ${esc(p.student_id||"—")}</span><div><button class="plain-btn" data-edit="${p.id}">Edit</button><button class="danger-btn" data-delete="${p.id}">Delete</button></div></div>`).join("")||"<p>No members yet. Add your first member above.</p>";
- adminList.querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>editMember((data||[]).find(p=>p.id===b.dataset.edit))));
- adminList.querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>deleteMember(b.dataset.delete)));
-}
-function editMember(p){
- editingId=p.id;
- editingPhotoUrl=p.photo_url||"";const fields={name:p.name,role:p.role,studentId:p.student_id,whatsapp:p.whatsapp,email:p.email,facebook:p.facebook,linkedin:p.linkedin};
- const preview=document.getElementById("photoPreview");preview.src=editingPhotoUrl;preview.style.display=editingPhotoUrl?"block":"none";
- Object.entries(fields).forEach(([k,v])=>document.getElementById("m_"+k).value=v||"");
- document.getElementById("saveMember").textContent="Update member";
-}
-document.getElementById("newMember").addEventListener("click",()=>{
- editingId=null;editingPhotoUrl="";["name","role","studentId","whatsapp","email","facebook","linkedin"].forEach(k=>document.getElementById("m_"+k).value="");
- document.getElementById("m_photo").value="";document.getElementById("photoPreview").removeAttribute("src");document.getElementById("photoPreview").style.display="none";
- document.getElementById("saveMember").textContent="Add member";
-});
-document.getElementById("memberEditorForm").addEventListener("submit",async e=>{
- e.preventDefault();if(!currentUser||!db)return;
- const row={name:document.getElementById("m_name").value.trim(),role:document.getElementById("m_role").value.trim()||"Student",student_id:document.getElementById("m_studentId").value.trim(),whatsapp:document.getElementById("m_whatsapp").value.trim(),email:document.getElementById("m_email").value.trim(),facebook:document.getElementById("m_facebook").value.trim(),linkedin:document.getElementById("m_linkedin").value.trim(),photo_url:editingPhotoUrl};
- const photoFile=document.getElementById("m_photo").files[0];
- if(photoFile){if(!["image/jpeg","image/png","image/webp"].includes(photoFile.type)||photoFile.size>5*1024*1024){say("Choose a JPG, PNG or WEBP image smaller than 10 MB.");return;}}
- say("Saving member…");
- if(photoFile){const ext=photoFile.type==="image/png"?"png":photoFile.type==="image/webp"?"webp":"jpg";const path="profiles/"+crypto.randomUUID()+"."+ext;const {error:uploadError}=await db.storage.from("member-photos").upload(path,photoFile,{cacheControl:"3600",upsert:false,contentType:photoFile.type});if(uploadError){say("Photo upload failed: "+uploadError.message+". Check that the member-photos bucket and storage policies are created.");return;}row.photo_url=db.storage.from("member-photos").getPublicUrl(path).data.publicUrl;}
- const result=editingId?await db.from("members").update(row).eq("id",editingId):await db.from("members").insert(row);
- if(result.error){say("Save failed: "+result.error.message);return;}
- editingId=null;editingPhotoUrl="";e.target.reset();document.getElementById("photoPreview").removeAttribute("src");document.getElementById("photoPreview").style.display="none";document.getElementById("saveMember").textContent="Add member";
- say("Member saved successfully. The public Members page is syncing.");notifyPublicUpdate("members");await refreshAdminList();await loadMembers();
-});
-async function deleteMember(id){
- if(!confirm("Delete this member profile?"))return;
- const {error}=await db.from("members").delete().eq("id",id);
- if(error){say("Delete failed: "+error.message);return;}
- say("Member deleted.");notifyPublicUpdate("members");await refreshAdminList();await loadMembers();
-}
 if(db){
- db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;});
  loadMembers();loadAchievements();
  // Keep public members and achievements synced across visitors immediately.
  let publicRefreshBusy=false;
@@ -668,7 +551,6 @@ if(db){
 const menu=document.getElementById("menu"),nav=document.getElementById("nav");
 menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open))});
 nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false")}));
-document.querySelector("a.admin-trigger")?.addEventListener("click",e=>{e.preventDefault();window.location.href="/The-Phoenix-15/admin/?v=6";});
 </script>
 
 <script id="phoenix-3d-motion">
@@ -1559,15 +1441,6 @@ header .university-logo{display:block!important;width:48px!important;height:48px
  #home h1.phoenix-hero-title{font-size:clamp(34px,9.5vw,43px)!important}
 }
 </style>
-<script id="phoenix-admin-access-preserved">
-document.getElementById("footerAdminLink")?.addEventListener("click",event=>{
- event.preventDefault();
- if(typeof openAdminPanel==="function")openAdminPanel();
- else{
-  const modal=document.getElementById("adminModal");
-  if(modal){modal.classList.add("show");document.body.style.overflow="hidden";}
- }
-});
 </script>
 
 
