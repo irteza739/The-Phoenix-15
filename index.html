@@ -516,7 +516,19 @@ let people = [];
 const grid=document.getElementById("grid"),search=document.getElementById("search"),count=document.getElementById("count");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const idCollator=new Intl.Collator("en",{numeric:true,sensitivity:"base"});
-function compareStudentIds(a,b){const x=String(a.id||"").trim(),y=String(b.id||"").trim();if(!x||x==="—")return 1;if(!y||y==="—")return -1;return idCollator.compare(x,y)}
+function compareStudentIds(a,b){
+ const x=String(a.id||"").trim(),y=String(b.id||"").trim();
+ const missingX=!x||x==="—",missingY=!y||y==="—";
+ if(missingX!==missingY)return missingX?1:-1;
+ if(missingX&&missingY)return idCollator.compare(String(a.name||""),String(b.name||""));
+ const digitsX=x.replace(/\\D/g,""),digitsY=y.replace(/\\D/g,"");
+ if(digitsX&&digitsY){
+  const nx=BigInt(digitsX),ny=BigInt(digitsY);
+  if(nx<ny)return -1;if(nx>ny)return 1;
+ }
+ const byFullId=idCollator.compare(x,y);
+ return byFullId||idCollator.compare(String(a.name||""),String(b.name||""));
+}
 function social(url,label){return url&&url!=="https://www.facebook.com/"&&url!=="https://www.linkedin.com/"?'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+label+' ↗</a>':'Not provided'}
 function render(){
  const q=search.value.trim().toLowerCase();
