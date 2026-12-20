@@ -25,10 +25,11 @@
 </div></section></main>
 <script>
 const PROJECT_URL='https://zmtaeowtzdhxmrdkdfdn.supabase.co';
+const PUBLIC_KEY='sb_publishable_BTgqo-nelJ2zuJaupQM3sw_VYEr5XYr';
 const $=id=>document.getElementById(id);let sb=null;
 const status=(id,msg)=>$(id).textContent=msg;
-function client(){if(!sb){const key=$('apiKey').value.trim()||localStorage.getItem('phoenix15_public_key');if(!key)throw Error('Please enter the Supabase Publishable / anon key.');localStorage.setItem('phoenix15_public_key',key);sb=window.supabase.createClient(PROJECT_URL,key);}return sb;}
-$('apiKey').value=localStorage.getItem('phoenix15_public_key')||'';
+function client(){if(!sb){const key=PUBLIC_KEY;sb=window.supabase.createClient(PROJECT_URL,key);}return sb;}
+$('apiKey').value=PUBLIC_KEY;$('apiKey').classList.add('hidden');
 $('loginBtn').onclick=async()=>{try{const db=client();status('loginStatus','Signing in…');const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;const {data:admin,error:adminError}=await db.from('admins').select('user_id').eq('user_id',data.user.id).maybeSingle();if(adminError)throw adminError;if(!admin){await db.auth.signOut();throw Error('This account is not listed in public.admins.');}showDashboard(data.user);}catch(e){status('loginStatus',e.message||String(e));}};
 async function showDashboard(user){$('loginPanel').classList.add('hidden');$('dashboard').classList.remove('hidden');$('who').textContent=user.email+' — verified administrator';await Promise.all([loadMembers(),loadAchievements(),loadContent()]);}
 $('logoutBtn').onclick=async()=>{if(sb)await sb.auth.signOut();$('dashboard').classList.add('hidden');$('loginPanel').classList.remove('hidden');};
