@@ -681,9 +681,9 @@ body{position:relative!important;z-index:1!important;background:transparent!impo
   const glyphs='01',font=18;
   let width=0,height=0,dpr=1,streams=[],raf=0,last=0;
   const randomGlyph=()=>glyphs[Math.floor(Math.random()*glyphs.length)];
-  function makeStream(){
+  function makeStream(initial=false){
    const length=12+Math.floor(Math.random()*24);
-   return {y:-Math.random()*(height/font+length),length,
+   return {y:initial?Math.random()*(height/font):-length,length,
     speed:.65+Math.random()*1.15,
     chars:Array.from({length},randomGlyph)};
   }
@@ -693,7 +693,7 @@ body{position:relative!important;z-index:1!important;background:transparent!impo
    canvas.width=Math.max(1,Math.floor(width*dpr));
    canvas.height=Math.max(1,Math.floor(height*dpr));
    ctx.setTransform(dpr,0,0,dpr,0,0);
-   streams=Array.from({length:Math.ceil(width/font)+1},makeStream);
+   streams=Array.from({length:Math.ceil(width/font)+1},()=>makeStream(true));
   }
   function draw(time){
    raf=requestAnimationFrame(draw);
@@ -2138,18 +2138,18 @@ body>*:not(script):not(style):not(#phoenixFullPageRain){position:relative;z-inde
 html{background:#080d1b!important}
 #phoenixFullPageRain{
  position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;
- display:block!important;visibility:visible!important;z-index:0!important;
- opacity:.34!important;mix-blend-mode:screen!important;pointer-events:none!important;
+ display:block!important;visibility:visible!important;z-index:1!important;
+ opacity:.48!important;mix-blend-mode:screen!important;pointer-events:none!important;
 }
-body{position:relative!important;z-index:1!important;background:transparent!important}
-body>*:not(script):not(style):not(#phoenixFullPageRain){position:relative;z-index:1}
+body{position:relative!important;z-index:auto!important;background:transparent!important}
+body>*:not(script):not(style){position:relative!important;z-index:2!important}
 #home .terminal,#grid .card,.admin-box{
- position:relative!important;z-index:3!important;
- background-color:rgba(9,17,33,.98)!important;
+ position:relative!important;z-index:4!important;
+ background-color:rgba(9,17,33,.99)!important;
  isolation:isolate!important;
 }
 #home .terminal:before,#home .terminal:after,
 #grid .card:before,#grid .card:after{z-index:-1!important}
-@media(max-width:760px){#phoenixFullPageRain{opacity:.27!important}}
+@media(max-width:760px){#phoenixFullPageRain{opacity:.40!important}}
 </style>
 </body></html>
