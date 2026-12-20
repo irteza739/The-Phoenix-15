@@ -38,7 +38,7 @@ footer{border-top:1px solid var(--line);padding:27px 0 35px;color:var(--muted);f
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 .team-name{display:inline-block;white-space:nowrap;letter-spacing:-.055em}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 /* Individual profile cards + subtle 3D depth */
 .grid{grid-template-columns:1fr;gap:24px;max-width:850px;margin:0 auto}
@@ -459,16 +459,13 @@ nav#nav a[href="#about"]{display:none!important}
 
 <footer><div class="wrap foot"><span class="footbrand">The Phoenix-15</span><span>© 2026 · Built with purpose.</span><span>Learn · Build · Rise</span></div></footer>
 <script>
-/*
-  Supabase configuration: fill these two values after creating your project.
-  Never put a service_role key here. The anon/publishable key is safe only with RLS enabled.
-*/
-const SUPABASE_URL = "https://zmtaeowtzdhxmrdkdfdn.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_MA8QHe5nK2eOmGe0qCLLtw_YX8t8oOE";
-const supabaseReady = SUPABASE_URL.startsWith("https://") &&
-  !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
-const db = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+// Google Apps Script Web App URL: paste the deployed /exec URL here.
+const PHOENIX_API_URL = "PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+const apiReady = PHOENIX_API_URL.startsWith("https://script.google.com/");
 function notifyPublicUpdate(type){
+ try{localStorage.setItem("phoenix15-public-update",JSON.stringify({type,at:Date.now()}));}catch(error){}
+}
+
  try{
   if("BroadcastChannel" in window){
    const channel=new BroadcastChannel("phoenix15-public-updates");
@@ -512,12 +509,19 @@ function attachTilt(){
  });
 }
 
-// Public reads use Supabase REST directly with cache disabled to avoid stale responses.
-async function fetchPublicRows(table,order){
- const endpoint=SUPABASE_URL+"/rest/v1/"+table+"?select=*&order="+encodeURIComponent(order)+"&v="+Date.now();
- const response=await fetch(endpoint,{method:"GET",headers:{apikey:SUPABASE_ANON_KEY,Authorization:"Bearer "+SUPABASE_ANON_KEY,Accept:"application/json"},cache:"no-store"});
- if(!response.ok){const detail=await response.text();throw new Error("Supabase "+response.status+": "+detail.slice(0,300));}
- return await response.json();
+// Read public members from the Google Sheets-backed Apps Script endpoint.
+function fetchMembers(){
+ return new Promise((resolve,reject)=>{
+  if(!apiReady){reject(new Error("Member storage has not been connected yet."));return;}
+  const callback="phoenixMembers_"+Date.now()+"_"+Math.random().toString(36).slice(2);
+  const script=document.createElement("script");
+  const timer=setTimeout(()=>{cleanup();reject(new Error("Could not reach member storage."));},12000);
+  function cleanup(){clearTimeout(timer);delete window[callback];script.remove();}
+  window[callback]=(result)=>{cleanup();if(result&&result.ok)resolve(result.members||[]);else reject(new Error(result?.error||"Member list unavailable."));};
+  script.onerror=()=>{cleanup();reject(new Error("Could not load member list."));};
+  script.src=PHOENIX_API_URL+"?action=list&callback="+callback+"&_="+Date.now();
+  document.head.appendChild(script);
+ });
 }
 async function loadSiteSettings(){
  try{
@@ -530,7 +534,7 @@ async function loadSiteSettings(){
  }catch(error){console.warn("Phoenix-15 site settings unavailable:",error);}
 }
 async function loadAchievements(){
- const feed=document.getElementById("achievementFeed");if(!feed||!db)return;
+ const feed=document.getElementById("achievementFeed");if(!feed)return;
  let data;
  try{data=await fetchPublicRows("achievements","created_at.desc");}
  catch(error){console.error("Phoenix-15 achievement loading failed:",error);feed.innerHTML='<p class="achievement-empty">Could not load achievements. Please refresh later.</p>';return;}
@@ -539,15 +543,14 @@ async function loadAchievements(){
 
 
 async function loadMembers(){
- if(!db){people=[];render();return;}
  try{
-  const data=await fetchPublicRows("members","created_at.asc");
+  const data=await fetchMembers();
   people=(data||[]).map(p=>({dbid:p.id,name:p.name,role:p.role||"Student",id:p.student_id||"—",wa:p.whatsapp||"",email:p.email||"",facebook:p.facebook||"",linkedin:p.linkedin||"",photo_url:p.photo_url||""}));
   render();
  }catch(error){
   console.error("Phoenix-15 member loading failed:",error);
   people=[];render();
-  grid.innerHTML='<div class="empty">Members could not be loaded from the database. Please refresh later.</div>';
+  grid.innerHTML='<div class="empty">Members could not be loaded. Please try again later.</div>';
  }
 }
 search.addEventListener("input",render);render();
@@ -565,7 +568,7 @@ search.addEventListener("input",render);render();
  close.addEventListener("click",()=>{form.hidden=true;showStatus("");});
  form.addEventListener("submit",async event=>{
   event.preventDefault();
-  if(!db){showStatus("Registration is not connected yet. Please try again later.","error");return;}
+  if(!apiReady){showStatus("Member form setup is not complete yet. Please try again later.","error");return;}
   const values=Object.fromEntries(new FormData(form).entries());
   const payload={
    name:String(values.name||"").trim(),
@@ -579,10 +582,9 @@ search.addEventListener("input",render);render();
   if(!payload.name){showStatus("Please enter your full name.","error");return;}
   submit.disabled=true;showStatus("Submitting your profile…");
   try{
-   const {data,error}=await db.from("members").insert(payload).select("id").single();
-   if(error)throw error;
-   form.reset();showStatus("Successfully submitted! Your profile is now being added to Members.","success");
-   await loadMembers();
+   await fetch(PHOENIX_API_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"add",member:payload})});
+   form.reset();showStatus("Submitted! Your profile will appear in Members shortly.","success");
+   setTimeout(loadMembers,1800);
    notifyPublicUpdate("members");
   }catch(error){
    console.error("Public member registration failed:",error);
@@ -593,33 +595,13 @@ search.addEventListener("input",render);render();
 })();
 
 
-if(db){
+{
  loadMembers();loadAchievements();loadSiteSettings();
- // Keep public members and achievements synced across visitors immediately.
- let publicRefreshBusy=false;
- const refreshPublicContent=async()=>{
-  if(publicRefreshBusy||document.visibilityState==="hidden")return;
-  publicRefreshBusy=true;
-  try{await Promise.all([loadMembers(),loadAchievements(),loadSiteSettings()]);}
-  finally{publicRefreshBusy=false;}
- };
- db.channel("phoenix-public-content-live")
-  .on("postgres_changes",{event:"*",schema:"public",table:"members"},refreshPublicContent)
-  .on("postgres_changes",{event:"*",schema:"public",table:"achievements"},refreshPublicContent)
-  .subscribe();
- // Polling fallback covers projects where Supabase Realtime is not enabled.
- setInterval(refreshPublicContent,2000);
- if("BroadcastChannel" in window){
-  const phoenixUpdates=new BroadcastChannel("phoenix15-public-updates");
-  phoenixUpdates.addEventListener("message",event=>{
-   if(event.data?.type==="members"||event.data?.type==="achievements"||event.data?.type==="content")refreshPublicContent();
-  });
- }
- window.addEventListener("storage",event=>{
-  if(event.key==="phoenix15-public-update")refreshPublicContent();
- });
- document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refreshPublicContent();});
- window.addEventListener("focus",refreshPublicContent);
+ // Refresh member list periodically and whenever this page becomes active.
+ setInterval(()=>{if(document.visibilityState==="visible")loadMembers();},15000);
+ window.addEventListener("storage",event=>{if(event.key==="phoenix15-public-update")loadMembers();});
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")loadMembers();});
+ window.addEventListener("focus",loadMembers);
 }
 const menu=document.getElementById("menu"),nav=document.getElementById("nav");
 menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open))});
