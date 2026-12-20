@@ -2264,18 +2264,56 @@ html.phoenix-about-visible #phoenixFullPageRain{
 <style id="phoenix-member-social-links-darker">#grid .details .detail:nth-child(5) .value a,#grid .details .detail:nth-child(6) .value a{color:#3b82f6!important;border-bottom-color:rgba(59,130,246,.65)!important}#grid .details .detail:nth-child(5) .value a:hover,#grid .details .detail:nth-child(6) .value a:hover{color:#60a5fa!important}</style>
 </body></html>
 
-<script id="phoenix-right-hand-cursor">
-(async()=>{
- if(!window.matchMedia('(pointer:fine)').matches||navigator.maxTouchPoints>0)return;
- try{
-  const response=await fetch('assets/right-hand-cursor.b64',{cache:'force-cache'});
-  if(!response.ok)throw new Error('Cursor image unavailable');
-  const encoded=(await response.text()).trim();
-  if(!encoded.startsWith('iVBOR'))throw new Error('Invalid cursor image');
-  const style=document.createElement('style');
-  style.id='phoenix-right-hand-cursor-style';
-  style.textContent='html,body,body *{cursor:url("data:image/png;base64,'+encoded+'") 3 3,auto!important}';
-  document.head.appendChild(style);
- }catch(error){console.warn('Phoenix hand cursor could not load:',error)}
+<style id="phoenix-ruet-cursor-smoke">
+/* RUET CSE Fest-inspired blue pointer and soft smoke click burst. */
+@media (pointer:fine) and (hover:hover){
+ html,body,body *{
+  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='46' viewBox='0 0 38 46'%3E%3Cpath d='M4 2 32 25 20 27 27 41 20 44 13 30 5 39Z' fill='%230b3b83' stroke='%23f4fbff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='m8 7 18 16-8-1-6 8Z' fill='%233da7ff'/%3E%3Cpath d='m13 30 7 13 7-3-7-13Z' fill='%2377c8ff'/%3E%3Cpath d='m7 5 4 3' stroke='%23fff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 4 3, auto!important;
+ }
+}
+.phoenix-smoke-burst{
+ position:fixed;left:0;top:0;width:1px;height:1px;z-index:2147483000;
+ pointer-events:none;overflow:visible;
+}
+.phoenix-smoke-puff{
+ position:absolute;left:0;top:0;width:var(--size);height:var(--size);
+ margin:calc(var(--size)/-2);border-radius:50%;
+ background:radial-gradient(circle at 38% 38%,rgba(239,248,255,.72),rgba(139,177,207,.42) 42%,rgba(91,126,157,.16) 72%,transparent 100%);
+ filter:blur(3px);opacity:0;transform:translate(0,0) scale(.35);
+ animation:phoenixSmokeRise 850ms ease-out forwards;
+}
+@keyframes phoenixSmokeRise{
+ 0%{opacity:0;transform:translate(0,5px) scale(.28)}
+ 18%{opacity:.68}
+ 100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.65)}
+}
+@media(prefers-reduced-motion:reduce){.phoenix-smoke-puff{animation-duration:350ms}}
+</style>
+<script id="phoenix-ruet-cursor-smoke-js">
+(()=>{
+ if(window.__phoenixRuetCursorSmoke)return;
+ window.__phoenixRuetCursorSmoke=true;
+ document.addEventListener("click",event=>{
+  if(event.button!==0)return;
+  const burst=document.createElement("span");
+  burst.className="phoenix-smoke-burst";
+  burst.style.left=event.clientX+"px";
+  burst.style.top=event.clientY+"px";
+  const count=9;
+  for(let i=0;i<count;i++){
+   const puff=document.createElement("i");
+   puff.className="phoenix-smoke-puff";
+   const angle=(Math.PI*2*i/count)+(Math.random()*.28);
+   const distance=18+Math.random()*23;
+   const size=13+Math.random()*13;
+   puff.style.setProperty("--dx",(Math.cos(angle)*distance)+"px");
+   puff.style.setProperty("--dy",(Math.sin(angle)*distance-12)+"px");
+   puff.style.setProperty("--size",size+"px");
+   puff.style.animationDelay=(Math.random()*65)+"ms";
+   burst.appendChild(puff);
+  }
+  document.body.appendChild(burst);
+  setTimeout(()=>burst.remove(),1100);
+ },{passive:true});
 })();
 </script>
