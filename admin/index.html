@@ -550,7 +550,6 @@ async function refreshAdminList(){
  adminList.innerHTML=(data||[]).map(p=>`<div class="admin-row"><span>${esc(p.name)} · ${esc(p.student_id||"—")}</span><div><button class="plain-btn" data-edit="${p.id}">Edit</button><button class="danger-btn" data-delete="${p.id}">Delete</button></div></div>`).join("")||"<p>No members yet. Add your first member above.</p>";
  adminList.querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>editMember((data||[]).find(p=>p.id===b.dataset.edit))));
  adminList.querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>deleteMember(b.dataset.delete)));
- const restoreButton=document.getElementById("restoreSeed");restoreButton.style.display=(data||[]).length===0?"inline-block":"none";
 }
 function editMember(p){
  editingId=p.id;
