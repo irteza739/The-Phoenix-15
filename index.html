@@ -517,11 +517,21 @@ const grid=document.getElementById("grid"),search=document.getElementById("searc
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const idCollator=new Intl.Collator("en",{numeric:true,sensitivity:"base"});
 function compareStudentIds(a,b){
- const x=String(a.id||"").trim(),y=String(b.id||"").trim();
+ const x=String(a.id||"").trim().toUpperCase().replace(/\\s+/g,"");
+ const y=String(b.id||"").trim().toUpperCase().replace(/\\s+/g,"");
  const missingX=!x||x==="—",missingY=!y||y==="—";
  if(missingX!==missingY)return missingX?1:-1;
  if(missingX&&missingY)return idCollator.compare(String(a.name||""),String(b.name||""));
- return idCollator.compare(x,y)||idCollator.compare(String(a.name||""),String(b.name||""));
+ const tokenize=s=>s.match(/\\d+|\\D+/g)||[s];
+ const ax=tokenize(x),by=tokenize(y),n=Math.min(ax.length,by.length);
+ for(let i=0;i<n;i++){
+  const an=/^\\d+$/.test(ax[i]),bn=/^\\d+$/.test(by[i]);
+  let cmp=0;
+  if(an&&bn){const na=BigInt(ax[i]),nb=BigInt(by[i]);cmp=na<nb?-1:na>nb?1:0;}
+  else cmp=idCollator.compare(ax[i],by[i]);
+  if(cmp)return cmp;
+ }
+ return ax.length-by.length||idCollator.compare(String(a.name||""),String(b.name||""));
 }
 function social(url,label){return url&&url!=="https://www.facebook.com/"&&url!=="https://www.linkedin.com/"?'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+label+' ↗</a>':'Not provided'}
 function render(){
