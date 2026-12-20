@@ -337,7 +337,7 @@ body:has(#adminModal) #codeRain{
 <h1><span class="team-name">The Phoenix-15.</span><br><span>Ready to rise.</span></h1>
 <p class="intro">Meet The Phoenix-15 — a team of learners growing through code, creativity, and collaboration. Get to know the people behind the name.</p>
 <div class="actions"><a class="btn primary" href="#members">Meet the team <span aria-hidden="true"> ↗</span></a><a class="btn secondary" href="#about">About our team</a></div>
-<div class="stats"><div class="stat"><strong id="profileTotal">05</strong><small>PROFILES PROVIDED</small></div><div class="stat"><strong>CSE</strong><small>FIELD OF STUDY</small></div><div class="stat"><strong>2026</strong><small>TEAM PROJECT</small></div></div>
+<div class="stats"><div class="stat"><strong id="profileTotal">00</strong><small>PROFILES PROVIDED</small></div><div class="stat"><strong>CSE</strong><small>FIELD OF STUDY</small></div><div class="stat"><strong>2026</strong><small>TEAM PROJECT</small></div></div>
 </div>
 <div class="terminal" aria-label="Code-themed team illustration"><div class="termhead"><i class="ball"></i><i class="ball"></i><i class="ball"></i><span class="filename">phoenix15.c</span></div>
 <div class="code"><span class="violet">#include</span> <span class="green">&lt;stdio.h&gt;</span>
@@ -359,7 +359,7 @@ body:has(#adminModal) #codeRain{
 </section>
 <section class="section" id="members"><div class="wrap">
 <div class="section-head"><div><div class="kicker">THE PEOPLE</div><h2>Meet the team.</h2></div><p class="section-copy">Explore the member profiles and the contact information supplied for this project.</p></div>
-<div class="tools"><label class="search"><input id="search" type="search" placeholder="Search by name or student ID…" aria-label="Search team members"></label><span class="count" id="count">05 MEMBERS</span></div>
+<div class="tools"><label class="search"><input id="search" type="search" placeholder="Search by name or student ID…" aria-label="Search team members"></label><span class="count" id="count">00 MEMBERS</span></div>
 <div class="grid" id="grid"></div>
 <p class="note">Only five member records were included in the supplied information. Social links shown as generic Facebook or LinkedIn homepages were not treated as personal profiles. Add the remaining member details when they are available.</p>
 </div></section>
@@ -398,7 +398,7 @@ body:has(#adminModal) #codeRain{
     <div class="photo-upload"><label for="m_photo">Profile picture (JPG, PNG, WEBP — max 10 MB)</label><input id="m_photo" type="file" accept="image/jpeg,image/png,image/webp"><img id="photoPreview" class="photo-preview" alt="Selected profile picture preview"></div>
     <div class="admin-actions" style="grid-column:1/-1"><button class="save-btn" id="saveMember" type="submit">Add member</button><button class="plain-btn" id="newMember" type="button">Clear form</button></div>
    </form>
-   <h3 style="margin:24px 0 6px">Existing profiles</h3><div id="adminList"></div><button class="plain-btn" id="restoreSeed" type="button" style="display:none;margin-top:14px">Restore 5 starter member records</button>
+   <h3 style="margin:24px 0 6px">Existing profiles</h3><div id="adminList"></div>
   </div>
   <div class="admin-status" id="adminStatus">Admin login is protected. Visitors cannot edit website content.</div>
  </div>
@@ -425,14 +425,8 @@ function notifyPublicUpdate(type){
  try{localStorage.setItem("phoenix15-public-update",JSON.stringify({type,at:Date.now()}));}catch(error){}
 }
 
-const seedPeople = [
- {name:"Irtiza Khan",role:"Student",id:"25CSE012",wa:"+8801814217465",email:"irteza739@gmail.com",facebook:"https://www.facebook.com/",linkedin:"https://www.linkedin.com/"},
- {name:"Nusrat Jahan",role:"Student",id:"2021-0152",wa:"+8801811000002",email:"nusrat@example.com",facebook:"https://www.facebook.com/",linkedin:"https://www.linkedin.com/"},
- {name:"Tanvir Ahmed",role:"Student",id:"2021-0167",wa:"+8801911000003",email:"tanvir@example.com",facebook:"https://www.facebook.com/",linkedin:"https://www.linkedin.com/"},
- {name:"Sadia Islam",role:"Student",id:"2021-0173",wa:"+8801611000004",email:"sadia@example.com",facebook:"https://www.facebook.com/",linkedin:"https://www.linkedin.com/"},
- {name:"New person",role:"Student",id:"—",wa:"",email:"",facebook:"",linkedin:""}
-];
-let people = [...seedPeople], editingId = null, currentUser = null, editingPhotoUrl = "";
+// Admin profiles are loaded only from the live Supabase members table.
+let people = [], editingId = null, currentUser = null, editingPhotoUrl = "";
 const grid=document.getElementById("grid"),search=document.getElementById("search"),count=document.getElementById("count");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function social(url,label){return url&&url!=="https://www.facebook.com/"&&url!=="https://www.linkedin.com/"?'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+label+' ↗</a>':'Not provided'}
@@ -441,7 +435,7 @@ function render(){
  const matches=people.filter(p=>(p.name+" "+p.id).toLowerCase().includes(q));
  count.textContent=String(matches.length).padStart(2,"0")+" MEMBERS";
  document.getElementById("profileTotal").textContent=String(people.length).padStart(2,"0");
- if(!matches.length){grid.innerHTML='<div class="empty">No team members match that search.</div>';return}
+ if(!matches.length){grid.innerHTML='<div class="empty">'+(people.length?"No team members match that search.":"No members have been added yet. Please check back soon!")+'</div>';return}
  grid.innerHTML=matches.map(p=>{
   const i=people.indexOf(p)+1,initial=(p.name.trim()[0]||"?").toUpperCase();
   const phone=p.wa?'<a href="https://wa.me/'+p.wa.replace(/\\D/g,"")+'" target="_blank" rel="noopener">'+esc(p.wa)+' ↗</a>':'Not provided';
@@ -558,7 +552,6 @@ async function refreshAdminList(){
  adminList.querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>deleteMember(b.dataset.delete)));
  const restoreButton=document.getElementById("restoreSeed");restoreButton.style.display=(data||[]).length===0?"inline-block":"none";
 }
-document.getElementById("restoreSeed").addEventListener("click",async()=>{if(!currentUser||!db)return;if(!confirm("Restore the 5 starter member records to Supabase?"))return;say("Restoring starter records…");const rows=seedPeople.map(p=>({name:p.name,role:p.role,student_id:p.id==="—"?"":p.id,whatsapp:p.wa,email:p.email,facebook:p.facebook,linkedin:p.linkedin}));const {error}=await db.from("members").insert(rows);if(error){say("Restore failed: "+error.message);return;}say("Five starter member records restored. You can now edit them below.");await refreshAdminList();await loadMembers();});
 function editMember(p){
  editingId=p.id;
  editingPhotoUrl=p.photo_url||"";const fields={name:p.name,role:p.role,studentId:p.student_id,whatsapp:p.whatsapp,email:p.email,facebook:p.facebook,linkedin:p.linkedin};
