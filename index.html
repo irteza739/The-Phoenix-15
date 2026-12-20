@@ -1950,4 +1950,75 @@ document.addEventListener("DOMContentLoaded",()=>{
 }
 </style>
 
+
+<style id="phoenix-member-card-polished-info">
+/* Refined typography for member names and submitted profile information. */
+#grid .card .identity{gap:13px!important}
+#grid .card .identity .member-heading{width:100%;min-width:0}
+#grid .card .identity .name{
+  display:inline-block!important;
+  max-width:100%;
+  font-family:Manrope,system-ui,sans-serif!important;
+  font-size:clamp(22px,2.2vw,27px)!important;
+  font-weight:900!important;
+  line-height:1.22!important;
+  letter-spacing:-.045em!important;
+  overflow-wrap:anywhere;
+  color:#f3f7ff!important;
+  background:linear-gradient(100deg,#ffffff 8%,#9cecf0 58%,#c4b5fd 100%);
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  text-shadow:none!important;
+  padding:2px 0 7px;
+  border-bottom:2px solid rgba(100,229,237,.38);
+}
+#grid .card .identity .role{
+  margin-top:8px!important;
+  font-size:11px!important;
+  font-weight:700!important;
+  letter-spacing:.045em;
+  color:#a9bad5!important;
+}
+#grid .details .detail{
+  align-items:center!important;
+  border-bottom:1px solid rgba(155,180,220,.13)!important;
+}
+#grid .details .detail .label{
+  font-size:10px!important;
+  font-weight:800!important;
+  letter-spacing:.075em!important;
+  color:#9aacc9!important;
+}
+#grid .details .detail .value{
+  display:block!important;
+  min-width:0!important;
+  padding:7px 11px!important;
+  border:1px solid rgba(135,165,210,.16)!important;
+  border-radius:9px!important;
+  background:linear-gradient(110deg,rgba(255,255,255,.065),rgba(100,229,237,.035))!important;
+  color:#edf4ff!important;
+  font-family:Manrope,system-ui,sans-serif!important;
+  font-size:13px!important;
+  font-weight:750!important;
+  line-height:1.5!important;
+  letter-spacing:.015em;
+  overflow-wrap:anywhere;
+}
+#grid .details .detail .value a{
+  display:inline-block;
+  color:inherit!important;
+  font-weight:800!important;
+  border:0!important;
+  text-decoration:none!important;
+}
+#grid .details .detail:nth-child(5) .value a,
+#grid .details .detail:nth-child(6) .value a{color:#75baff!important}
+#grid .details .detail .value a:hover{filter:brightness(1.2)}
+@media(max-width:760px){
+  #grid .card .identity .name{font-size:23px!important}
+  #grid .details .detail .value{font-size:12px!important;padding:7px 9px!important}
+}
+</style>
+
 </body></html>
