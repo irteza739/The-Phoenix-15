@@ -445,6 +445,18 @@ nav#nav a[href="#about"]{display:none!important}
 </main>
 
 <footer><div class="wrap foot"><span class="footbrand">The Phoenix-15</span><span>© 2026 · Built with purpose.</span><span>Learn · Build · Rise</span></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const PHOENIX_SUPABASE_URL="https://zmtaeowtzdhxmrdkdfdn.supabase.co";
+const PHOENIX_SUPABASE_KEY="sb_publishable_BTgqo-nelJ2zuJaupQM3sw_VYEr5XYr";
+const phoenixSupabase=window.supabase.createClient(PHOENIX_SUPABASE_URL,PHOENIX_SUPABASE_KEY);
+async function fetchPublicRows(table,order){
+ const parts=order.split(".");
+ const {data,error}=await phoenixSupabase.from(table).select("*").order(parts[0],{ascending:parts[1]==="asc"});
+ if(error)throw error;
+ return data||[];
+}
+</script>
 <script>
 // Simple Add Person storage on this browser.
 const PHOENIX_MEMBERS_KEY = "phoenix15-members-v1";
@@ -532,9 +544,15 @@ async function loadAchievements(){
  }
 
 
-function loadMembers(){
- const saved=readSavedMembers();
- people=saved.map(p=>({dbid:p.id,name:p.name,role:p.role||"Student",id:p.student_id||"—",wa:p.whatsapp||"",email:p.email||"",facebook:p.facebook||"",linkedin:p.linkedin||"",photo_url:p.photo_url||""}));
+async function loadMembers(){
+ try{
+  const rows=await fetchPublicRows("members","created_at.desc");
+  people=rows.map(p=>({dbid:p.id,name:p.name,role:p.role||"Student",id:p.student_id||"—",wa:p.whatsapp||"",email:p.email||"",facebook:p.facebook||"",linkedin:p.linkedin||"",photo_url:p.photo_url||""}));
+ }catch(error){
+  console.error("Phoenix-15 member loading failed:",error);
+  const saved=readSavedMembers();
+  people=saved.map(p=>({dbid:p.id,name:p.name,role:p.role||"Student",id:p.student_id||"—",wa:p.whatsapp||"",email:p.email||"",facebook:p.facebook||"",linkedin:p.linkedin||"",photo_url:p.photo_url||""}));
+ }
  render();
 }
 search.addEventListener("input",render);render();
@@ -543,6 +561,8 @@ search.addEventListener("input",render);render();
 
 
 loadMembers();
+loadSiteSettings();
+loadAchievements();
 window.addEventListener("storage",event=>{
  if(event.key===PHOENIX_MEMBERS_KEY)loadMembers();
 });
