@@ -2263,17 +2263,19 @@ html.phoenix-about-visible #phoenixFullPageRain{
 
 <style id="phoenix-member-social-links-darker">#grid .details .detail:nth-child(5) .value a,#grid .details .detail:nth-child(6) .value a{color:#3b82f6!important;border-bottom-color:rgba(59,130,246,.65)!important}#grid .details .detail:nth-child(5) .value a:hover,#grid .details .detail:nth-child(6) .value a:hover{color:#60a5fa!important}</style>
 <style id="phoenix-achievement-left-to-right-animation">
-/* Multiple achievement photos auto-scroll from left to right, continuously. */
+/* Auto-scroll keeps the original achievement photo dimensions and responsive column sizing. */
 #about .achievement-gallery{display:block;overflow:hidden;position:relative;width:100%;margin:0 0 14px}
 #about .achievement-gallery-track{display:flex;gap:10px;width:max-content}
 #about .achievement-gallery-auto .achievement-gallery-track{animation:phoenixAchievementAutoScroll 24s linear infinite}
 #about .achievement-gallery-auto:hover .achievement-gallery-track{animation-play-state:paused}
-#about .achievement-gallery .achievement-photo{flex:0 0 min(100%,420px);width:min(100%,420px);height:220px;object-fit:cover;border-radius:12px;border:1px solid rgba(100,229,237,.2);display:block}
-#about .achievement-gallery-auto .achievement-photo{flex-basis: min(100vw - 48px,420px)}
+#about .achievement-gallery .achievement-photo{flex:0 0 var(--achievement-photo-width,170px);width:var(--achievement-photo-width,170px);height:170px;object-fit:cover;border-radius:12px;border:1px solid rgba(100,229,237,.2);display:block}
 @keyframes phoenixAchievementAutoScroll{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 5px))}}
-@media(max-width:520px){#about .achievement-gallery .achievement-photo{flex-basis:calc(100vw - 64px);width:calc(100vw - 64px);height:180px}}
+@media(max-width:520px){#about .achievement-gallery .achievement-photo{height:135px}}
 @media(prefers-reduced-motion:reduce){#about .achievement-gallery-track{animation:none!important}}
 </style>
+<script id="phoenix-achievement-scroll-sizing">
+(()=>{const sizeGalleries=()=>document.querySelectorAll('#about .achievement-gallery-auto').forEach(g=>{const w=g.clientWidth;if(!w)return;const mobile=matchMedia('(max-width:520px)').matches;const gap=10;const columns=mobile?2:Math.max(1,Math.floor((w+gap)/(130+gap)));const itemWidth=(w-gap*(columns-1))/columns;g.style.setProperty('--achievement-photo-width',itemWidth+'px')});sizeGalleries();window.addEventListener('resize',sizeGalleries);if('ResizeObserver'in window){const ro=new ResizeObserver(sizeGalleries);document.querySelectorAll('#about .achievement-gallery-auto').forEach(g=>ro.observe(g));}})();
+</script>
 </body></html>
 
 <style id="phoenix-ruet-cursor-smoke">
