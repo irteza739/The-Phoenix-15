@@ -184,7 +184,7 @@ footer{background:linear-gradient(180deg,transparent,#080e1b80);padding-top:35px
 #members{position:relative;isolation:isolate;overflow:hidden;background:transparent}
 #members #membersCodeRain{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.62}
 #members>.wrap{position:relative;z-index:1}
-body>*:not(#codeRain):not(#pageProgress):not(#backToTop):not(#adminModal){position:relative;z-index:1}
+body>*:not(#codeRain):not(#pageProgress):not(#backToTop){position:relative;z-index:1}
 body:before,body:after{z-index:-2}
 @media(max-width:760px){
  .grid{grid-template-columns:1fr;max-width:650px}
@@ -376,16 +376,6 @@ nav#nav a[href="#about"]{display:none!important}
  .brand span{font-size:14px!important}
 }
 </style>
-<script id="phoenix-add-person-open-panel">
-document.getElementById("addPersonBtn")?.addEventListener("click",()=>{
- if(typeof openAdminPanel==="function")openAdminPanel();
- else{
-  const modal=document.getElementById("adminModal");
-  if(modal){modal.classList.add("show");document.body.style.overflow="hidden";}
- }
-});
-</script>
-
 </head>
 <body>
 <div id="pageProgress" aria-hidden="true"></div>
@@ -1235,7 +1225,7 @@ h1 span{background:linear-gradient(100deg,#abb2b9,#249695 68%,#298daf)!important
 <style id="phoenix-home-fullpage-rain">
 /* Match the dedicated admin page: full-screen cyan and purple code rain. */
 #siteCodeRain{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:0!important;pointer-events:none!important;opacity:.38!important;display:block!important}
-body>*:not(#codeRain):not(#siteCodeRain):not(#pageProgress):not(#backToTop):not(#adminModal){position:relative;z-index:1}
+body>*:not(#codeRain):not(#siteCodeRain):not(#pageProgress):not(#backToTop){position:relative;z-index:1}
 </style>
 
 
