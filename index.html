@@ -2510,3 +2510,41 @@ nav a{position:relative;transition:color .25s}nav a:after{content:"";position:ab
  .phoenix-reveal,.phoenix-reveal.phoenix-visible{opacity:1;filter:none;transform:none;transition:none;will-change:auto}
 }
 </style>
+
+
+<style id="phoenix-interactive-ambient">
+/* Phoenix-15 interactive ambient spotlight */
+.phoenix-light-target{position:relative;isolation:isolate}
+.phoenix-light-target>.phoenix-light-layer{position:absolute;inset:0;border-radius:inherit;z-index:0;pointer-events:none;opacity:0;background:radial-gradient(360px circle at var(--phoenix-x,50%) var(--phoenix-y,50%),rgba(100,229,237,.16),rgba(165,139,255,.07) 34%,transparent 68%);transition:opacity .28s ease}
+.phoenix-light-target.phoenix-light-active>.phoenix-light-layer{opacity:1}
+.phoenix-light-target>.phoenix-light-layer~*{position:relative;z-index:1}
+.phoenix-light-target{transition: border-color .25s ease,box-shadow .25s ease}
+@media(hover:none),(prefers-reduced-motion:reduce){.phoenix-light-target>.phoenix-light-layer{display:none}}
+</style>
+<script id="phoenix-interactive-ambient-js">
+(()=> {
+ if(window.__phoenixInteractiveAmbient)return;
+ window.__phoenixInteractiveAmbient=true;
+ const selector='.card,.terminal,.value';
+ const init=()=>{
+  document.querySelectorAll(selector).forEach(el=>{
+   if(el.querySelector(':scope > .phoenix-light-layer'))return;
+   el.classList.add('phoenix-light-target');
+   const layer=document.createElement('span');
+   layer.className='phoenix-light-layer';
+   layer.setAttribute('aria-hidden','true');
+   el.prepend(layer);
+   el.addEventListener('pointermove',event=>{
+    if(event.pointerType==='touch')return;
+    const rect=el.getBoundingClientRect();
+    el.style.setProperty('--phoenix-x',(event.clientX-rect.left)+'px');
+    el.style.setProperty('--phoenix-y',(event.clientY-rect.top)+'px');
+    el.classList.add('phoenix-light-active');
+   },{passive:true});
+   el.addEventListener('pointerleave',()=>el.classList.remove('phoenix-light-active'),{passive:true});
+  });
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+
