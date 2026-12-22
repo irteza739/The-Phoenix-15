@@ -2446,3 +2446,33 @@ html.phoenix-about-visible #siteCodeRain{
  });
 })();
 </script>
+
+
+<style id="phoenix-motion-pack">
+#phoenixScrollProgress{position:fixed;top:0;left:0;width:0;height:3px;z-index:99999;background:linear-gradient(90deg,#64e5ed,#a58bff,#8af0c5);box-shadow:0 0 12px #64e5ed99;pointer-events:none}
+.phoenix-reveal{opacity:0;transform:translateY(22px) scale(.985);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.phoenix-reveal.phoenix-visible{opacity:1;transform:translateY(0) scale(1)}
+.phoenix-reveal-delay-1{transition-delay:.08s}.phoenix-reveal-delay-2{transition-delay:.16s}.phoenix-reveal-delay-3{transition-delay:.24s}
+.hero .eyebrow{animation:phoenixSoftPop .75s .08s both}.hero h1{animation:phoenixSoftPop .85s .16s both}.hero .intro{animation:phoenixSoftPop .85s .25s both}.hero .actions .btn{animation:phoenixSoftPop .8s .34s both}
+@keyframes phoenixSoftPop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.btn,.admin-trigger{position:relative;overflow:hidden;isolation:isolate}
+.btn:after,.admin-trigger:after{content:"";position:absolute;top:-80%;left:-55%;width:38%;height:260%;background:linear-gradient(90deg,transparent,#ffffff55,transparent);transform:rotate(22deg) translateX(-220%);transition:transform .65s ease;pointer-events:none}
+.btn:hover:after,.admin-trigger:hover:after{transform:rotate(22deg) translateX(650%)}
+.avatar{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}.card:hover .avatar{transform:translateY(-3px) rotate(-3deg) scale(1.045);box-shadow:0 14px 30px #0007,0 0 20px #64e5ed22}
+.value .icon{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}.value:hover .icon{transform:rotate(-8deg) scale(1.1);box-shadow:0 0 22px #64e5ed30}
+nav a{position:relative;transition:color .25s}nav a:after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:2px;border-radius:3px;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:right .25s}nav a:hover:after{right:0}
+.achievement-item{transition:transform .3s ease,border-color .3s,box-shadow .3s}.achievement-item:hover{transform:translateY(-3px);border-color:#64e5ed66;box-shadow:0 14px 35px #0005}
+.achievement-photo{transition:filter .35s,transform .45s}.achievement-item:hover .achievement-photo{filter:saturate(1.12);transform:scale(1.015)}
+@media(prefers-reduced-motion:reduce){#phoenixScrollProgress{display:none}.phoenix-reveal{opacity:1;transform:none;transition:none}.hero .eyebrow,.hero h1,.hero .intro,.hero .actions .btn{animation:none}.btn:after,.admin-trigger:after{display:none}}
+</style>
+<script id="phoenix-motion-pack-js">
+(()=>{
+ if(window.__phoenixMotionPack)return;window.__phoenixMotionPack=true;
+ const bar=document.createElement('div');bar.id='phoenixScrollProgress';document.body.appendChild(bar);
+ const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%'};
+ addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+ const targets=document.querySelectorAll('.section-head,.about>div,.card,.stat,.value,.achievement-item,footer .foot');
+ targets.forEach((el,i)=>{el.classList.add('phoenix-reveal');if(i%4===1)el.classList.add('phoenix-reveal-delay-1');if(i%4===2)el.classList.add('phoenix-reveal-delay-2');if(i%4===3)el.classList.add('phoenix-reveal-delay-3')});
+ if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('phoenix-visible');observer.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});targets.forEach(el=>observer.observe(el))}else targets.forEach(el=>el.classList.add('phoenix-visible'));
+})();
+</script>
