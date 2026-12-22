@@ -2640,3 +2640,23 @@ nav a{position:relative;transition:color .25s}nav a:after{content:"";position:ab
   #home h1,#home .hero-tagline{line-height:1.1!important}
 }
 </style>
+
+<style id="phoenix-tagline-mobile-no-wrap-fix">
+/* Keep "Ready To Rise" on one complete line on narrow screens. */
+#home .hero-tagline{
+  white-space:nowrap!important;
+  width:max-content!important;
+  max-width:none!important;
+}
+@media(max-width:760px){
+  #home .hero-tagline{
+    font-size:clamp(32px,10vw,54px)!important;
+    letter-spacing:-.075em!important;
+    line-height:1.16!important;
+    padding:0 .04em .04em!important;
+  }
+}
+@media(max-width:360px){
+  #home .hero-tagline{font-size:clamp(30px,9.5vw,36px)!important}
+}
+</style>
