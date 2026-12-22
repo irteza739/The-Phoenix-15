@@ -2548,3 +2548,22 @@ nav a{position:relative;transition:color .25s}nav a:after{content:"";position:ab
 })();
 </script>
 
+
+
+<style id="phoenix-crisp-cinematic-and-achievement-arrow">
+/* Phoenix-15: crisp cinematic reveal and achievement chevron spacing */
+.phoenix-reveal,.phoenix-reveal.phoenix-visible{filter:none!important;-webkit-filter:none!important}
+.phoenix-reveal{transform:translate3d(0,24px,0) scale(.99)!important;transition:opacity .72s cubic-bezier(.16,1,.3,1),transform .82s cubic-bezier(.16,1,.3,1)!important}
+.phoenix-reveal.phoenix-visible{opacity:1!important;transform:translate3d(0,0,0) scale(1)!important}
+.card.phoenix-reveal{transition:opacity .72s cubic-bezier(.16,1,.3,1),transform .82s cubic-bezier(.16,1,.3,1),border-color .3s,box-shadow .3s!important}
+@media(max-width:700px){.phoenix-reveal{filter:none!important;transform:translate3d(0,18px,0) scale(.995)!important}.phoenix-reveal.phoenix-visible{filter:none!important;transform:none!important}}
+.achievement-toggle{display:flex!important;align-items:center!important;gap:14px!important;padding-right:18px!important;text-align:left!important}
+.achievement-toggle>.icon{flex:0 0 48px!important}
+.achievement-toggle>div:nth-of-type(2){flex:1 1 auto!important;min-width:0!important}
+.achievement-toggle .achievement-chevron{position:static!important;flex:0 0 24px!important;width:24px!important;margin-left:auto!important;display:grid!important;place-items:center!important;line-height:1!important;transform:none!important}
+.achievement-toggle[aria-expanded="true"] .achievement-chevron{transform:rotate(180deg)!important}
+@media(max-width:520px){.achievement-toggle{gap:11px!important;padding-right:14px!important}.achievement-toggle>.icon{flex-basis:44px!important}.achievement-toggle .achievement-chevron{flex-basis:22px!important;width:22px!important}}
+.card,.terminal,.achievement-toggle,.value{transition-timing-function:cubic-bezier(.2,.8,.2,1)}
+.card:hover,.terminal:hover{box-shadow:0 28px 70px rgba(0,0,0,.48),0 0 34px rgba(100,229,237,.13)!important}
+@media(prefers-reduced-motion:reduce){.phoenix-reveal,.phoenix-reveal.phoenix-visible{opacity:1!important;filter:none!important;transform:none!important;transition:none!important}}
+</style>
