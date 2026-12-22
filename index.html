@@ -2567,3 +2567,55 @@ nav a{position:relative;transition:color .25s}nav a:after{content:"";position:ab
 .card:hover,.terminal:hover{box-shadow:0 28px 70px rgba(0,0,0,.48),0 0 34px rgba(100,229,237,.13)!important}
 @media(prefers-reduced-motion:reduce){.phoenix-reveal,.phoenix-reveal.phoenix-visible{opacity:1!important;filter:none!important;transform:none!important;transition:none!important}}
 </style>
+
+
+<style id="phoenix-achievement-chevron-cinematic">
+/* Match the About feature arrows and give Achievement a smoother response. */
+#about .achievement-toggle .achievement-chevron{
+  position:static!important;
+  flex:0 0 24px!important;
+  width:24px!important;
+  margin-left:auto!important;
+  display:grid!important;
+  place-items:center!important;
+  line-height:1!important;
+  font-size:22px!important;
+  font-weight:500!important;
+  color:var(--cyan)!important;
+  transform:rotate(0deg)!important;
+  transform-origin:50% 50%!important;
+  transition:transform .48s cubic-bezier(.2,.85,.25,1.25),color .3s ease,filter .3s ease!important;
+}
+#about .achievement-toggle[aria-expanded="true"] .achievement-chevron{
+  transform:rotate(180deg)!important;
+  color:#8af0f0!important;
+  filter:drop-shadow(0 0 7px rgba(100,229,237,.65))!important;
+}
+#about .achievement-toggle:hover .achievement-chevron{
+  filter:drop-shadow(0 0 6px rgba(100,229,237,.5))!important;
+  animation:phoenixAchievementArrowNudge .65s ease-in-out infinite alternate;
+}
+#about .achievement-toggle[aria-expanded="true"]:hover .achievement-chevron{
+  animation:none!important;
+  transform:rotate(180deg) translateY(-2px)!important;
+}
+#about .achievement-toggle{
+  transition:border-color .32s ease,background .32s ease,box-shadow .32s ease,transform .32s cubic-bezier(.2,.8,.2,1)!important;
+}
+#about .achievement-toggle:hover,
+#about .achievement-toggle[aria-expanded="true"]{
+  border-color:rgba(100,229,237,.62)!important;
+  background:linear-gradient(110deg,rgba(100,229,237,.11),rgba(165,139,255,.09))!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.22),0 0 22px rgba(100,229,237,.08)!important;
+}
+@keyframes phoenixAchievementArrowNudge{
+  from{transform:translateY(-1px)}
+  to{transform:translateY(2px)}
+}
+@media(max-width:520px){
+  #about .achievement-toggle .achievement-chevron{flex-basis:22px!important;width:22px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #about .achievement-toggle .achievement-chevron{transition:none!important;animation:none!important}
+}
+</style>
