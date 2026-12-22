@@ -2619,3 +2619,24 @@ nav a{position:relative;transition:color .25s}nav a:after{content:"";position:ab
   #about .achievement-toggle .achievement-chevron{transition:none!important;animation:none!important}
 }
 </style>
+
+<style id="phoenix-hero-heading-clip-fix">
+/* Give the large hero heading enough top and line-box room so its glyphs never clip. */
+#home.hero{
+  padding-top:clamp(42px,6vw,76px)!important;
+  padding-bottom:clamp(48px,6vw,76px)!important;
+}
+#home h1{
+  line-height:1.12!important;
+  padding-top:.035em!important;
+  margin-top:0!important;
+}
+#home .hero-tagline{
+  line-height:1.12!important;
+  padding-top:.025em!important;
+}
+@media(max-width:760px){
+  #home.hero{padding-top:42px!important;padding-bottom:48px!important}
+  #home h1,#home .hero-tagline{line-height:1.1!important}
+}
+</style>
